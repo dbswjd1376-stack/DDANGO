@@ -1,0 +1,86 @@
+#music {
+    --music-cream: var(--cream, #f3f0e8);
+    --music-dark: var(--dark, #20221e);
+    --music-lime: var(--lime, #d9fa75);
+    --music-purple: var(--purple, #b7a5e8);
+    box-sizing: border-box;
+    max-width: 1500px;
+    margin: auto;
+    padding: clamp(48px, 7vw, 95px) 5%;
+    background: var(--music-cream);
+    color: var(--music-dark);
+    font-family: "DM Sans", "Noto Sans KR", sans-serif;
+}
+
+#music [hidden] { display: none !important; }
+#music h2 {
+    margin: 0 0 10px;
+    font-size: clamp(30px, 4vw, 49px);
+    font-weight: 900;
+    letter-spacing: -.04em;
+    line-height: 1.2;
+}
+#music .music-help { margin: 0; color: #66625a; line-height: 1.7; }
+#music .music-filters { display: grid; gap: 16px; margin: 28px 0; }
+#music fieldset {
+    min-width: 0;
+    margin: 0;
+    border: 1px solid var(--music-dark);
+    border-radius: 5px;
+    padding: 16px clamp(12px, 3vw, 26px) 22px;
+}
+#music legend { padding: 0 8px; font-size: 18px; font-weight: 800; }
+#music .music-chips, #music .music-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+#music button, #music select { font: inherit; color: inherit; }
+#music .music-chips button, #music .music-actions button {
+    min-height: 44px;
+    border: 1px solid var(--music-dark);
+    border-radius: 30px;
+    padding: 8px 15px;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 700;
+}
+#music .music-chips button[aria-pressed="true"],
+#music #recommend-playlists { background: var(--music-lime); }
+#music .music-genres button[aria-pressed="true"] { background: var(--music-purple); }
+#music .music-chips button[aria-pressed="false"] {
+    border-style: dashed;
+    color: #66625a;
+}
+#music .music-chips button:hover, #music .music-actions button:hover {
+    box-shadow: 0 0 0 1px var(--music-dark);
+}
+#music button:focus-visible, #music select:focus-visible {
+    outline: 3px solid #7c52e0;
+    outline-offset: 3px;
+}
+#music #target-mood-panel {
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid var( #d4d1c7);
+    border-radius: 5px;
+}
+#music #target-mood-panel label { display: block; margin-bottom: 8px; font-weight: 700; }
+#music select {
+    box-sizing: border-box;
+    width: min(100%, 360px);
+    border: 1px solid var(--music-dark);
+    border-radius: 5px;
+    background: var(--music-cream);
+    padding: 10px;
+}
+#music [role="status"]:not(:empty), #music ul:not(:empty) { margin-top: 16px; }
+#music ul { padding-inline-start: 24px; }
+#music li + li { margin-top: 8px; }
+#music #music-player {
+    display: block;
+    width: min(100%, 480px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}

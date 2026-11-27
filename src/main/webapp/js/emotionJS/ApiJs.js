@@ -309,7 +309,7 @@ resetButton.addEventListener("click", () => {
     [...moodButtons, ...genreButtons].forEach((button) => {
         button.hidden = false;
     });
-    
+
     targetMood.value = "";
     targetMoodPanel.hidden = true;
     targetMoodButton.setAttribute("aria-expanded", "false");
@@ -337,48 +337,143 @@ recommendButton.addEventListener("click", async () => {
 });
 
 updateRemaining();
+
 let playbackRequest = 0;
+let youtubeApiReady;
+let youtubePlayerReady;
+let activePlayback;
+const videoSearches = new Map();
 
-async function playFromTrack(songs, startIndex) {
-    // 다른 곡을 누르면 이전 검색 결과가 플레이어를 덮어쓰지 않게
+function getYouTubeApi() {
+    if (window.YT?.Player) return Promise.resolve();
+    if (!youtubeApiReady) {
+        youtubeApiReady = new Promise((resolve, reject) => {
+            const previous = window.onYouTubeIframeAPIReady;
+            window.onYouTubeIframeAPIReady = () => {
+                resolve();
+                if (typeof previous === "function") previous();
+            };
+            const script = document.createElement("script");
+            script.src = "https://www.youtube.com/iframe_api";
+            script.onerror = () => {
+                script.remove();
+                reject(new Error("YouTube 플레이어를 불러오지 못했어요."));
+            };
+            document.head.appendChild(script);
+        }).catch((error) => {
+            youtubeApiReady = undefined;
+            throw error;
+        });
+    }
+    return youtubeApiReady;
+}
+
+function searchVideo(song) {
+    const query = song.artist.name + " " + song.name;
+    if (!videoSearches.has(query)) {
+        const search = fetchMusic("/video", { q: query })
+            .then((data) => {
+                const id = data.items?.[0]?.id?.videoId;
+                if (!id) throw new Error("이 곡의 재생 가능한 영상을 찾지 못했어요.");
+                return id;
+            })
+            .catch((error) => {
+                videoSearches.delete(query);
+                throw error;
+            });
+        videoSearches.set(query, search);
+    }
+    return videoSearches.get(query);
+}
+
+function getPlaybackPlayer(videoId) {
+    if (!youtubePlayerReady) {
+        const params = new URLSearchParams({
+            enablejsapi: "1",
+            origin: location.origin
+        });
+        player.allow = "autoplay; encrypted-media";
+        player.src = "https://www.youtube.com/embed/" + encodeURIComponent(videoId) + "?" + params;
+        player.hidden = false;
+        youtubePlayerReady = new Promise((resolve) => {
+            new window.YT.Player(player, {
+                events: {
+                    onReady: (event) => resolve(event.target),
+                    onStateChange: (event) => {
+                        if (event.data !== window.YT.PlayerState.ENDED || !activePlayback) return;
+                        const { songs, index } = activePlayback;
+                        playFromTrack(songs, index + 1);
+                    },
+                    onAutoplayBlocked: () => {
+                        if (activePlayback) statusText.textContent = "플레이어에서 ▶를 눌러 주세요.";
+                    }
+                }
+            });
+        });
+    }
+    return youtubePlayerReady;
+}
+
+async function playFromTrack(songs, index) {
     const request = ++playbackRequest;
-    statusText.textContent = "재생할 영상들을 찾는 중…";
+    activePlayback = undefined;
+    if (index >= songs.length) {
+        statusText.textContent = "플레이리스트 재생이 끝났어요.";
+        return;
+    }
 
+    statusText.textContent = "재생할 영상을 찾는 중…";
     try {
-        const videoIds = [];
-
-        for (const song of songs.slice(startIndex)) {
-            if (request !== playbackRequest) return;
-
-            const query = song.artist.name + " " + song.name;
-            const data = await fetchMusic("/video", { q: query });
-            const videoId = data.items?.[0]?.id?.videoId;
-
-            if (videoId) videoIds.push(videoId);
-        }
-
+        const song = songs[index];
+        const [, videoId] = await Promise.all([getYouTubeApi(), searchVideo(song)]);
+        if (request !== playbackRequest) return;
+        const youtube = await getPlaybackPlayer(videoId);
         if (request !== playbackRequest) return;
 
-        if (!videoIds.length) {
-            statusText.textContent = "재생 가능한 영상을 찾지 못했어요.";
-            return;
-        }
-
-        const [firstVideo, ...nextVideos] = videoIds;
-        const params = new URLSearchParams();
-
-        // 첫 곡은 URL에, 이후 곡은 playlist 파라미터에 순서대로
-        if (nextVideos.length) {
-            params.set("playlist", nextVideos.join(","));
-        }
-
-        player.src = "https://www.youtube.com/embed/"
-            + encodeURIComponent(firstVideo) + "?" + params.toString();
-        player.hidden = false;
-        statusText.textContent = "▶를 누르면 준비된 " + videoIds.length + "곡이 순서대로 재생돼요.";
+        activePlayback = { songs, index };
+        youtube.loadVideoById(videoId);
+        statusText.textContent = song.name + " — " + song.artist.name;
     } catch (error) {
         if (request === playbackRequest) {
-            statusText.textContent = "재생 목록을 준비하지 못했어요. " + error.message;
+            statusText.textContent = "재생을 시작하지 못했어요. " + error.message;
         }
     }
 }
+
+(() => {
+    const music = document.getElementById("music");
+    const filters = music.querySelector(".music-filters");
+    const buttons = [...filters.querySelectorAll("button[data-mood], button[data-genre]")];
+    const targetToggle = music.querySelector("#toggle-target-mood");
+    const targetPanel = music.querySelector("#target-mood-panel");
+    const targetMood = music.querySelector("#target-mood");
+
+    for (const button of buttons) {
+        if (button.dataset.mood) {
+            targetMood.add(new Option(button.textContent.trim(), button.dataset.mood));
+        }
+    }
+
+    filters.addEventListener("click", (event) => {
+        const button = event.target.closest("button[aria-pressed]");
+        if (button) {
+            const selected = button.getAttribute("aria-pressed") === "true";
+            button.setAttribute("aria-pressed", String(!selected));
+        }
+    });
+
+    targetToggle.addEventListener("click", () => {
+        targetPanel.hidden = !targetPanel.hidden;
+        targetToggle.setAttribute("aria-expanded", String(!targetPanel.hidden));
+        if (!targetPanel.hidden) targetMood.focus();
+    });
+
+    music.querySelector("#reset-music-filters").addEventListener("click", () => {
+        for (const button of buttons) {
+            button.setAttribute("aria-pressed", "true");
+        }
+        targetMood.value = "";
+        targetPanel.hidden = true;
+        targetToggle.setAttribute("aria-expanded", "false");
+    });
+})();
