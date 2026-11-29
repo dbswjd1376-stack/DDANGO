@@ -4,3 +4,7 @@ function delPlayList(no) {
         location.href = "/plDel-c?no=" + no
     }
 }
+
+function updatePlayList(no) {
+    location.href = "/plUpdate-c?no=" + no
+}

@@ -1,5 +1,8 @@
 package com.yj.secondproject.playlist;
 
+import com.cloudinary.Cloudinary;
+import com.cloudinary.Transformation;
+import com.cloudinary.utils.ObjectUtils;
 import com.oreilly.servlet.MultipartRequest;
 import com.oreilly.servlet.multipart.DefaultFileRenamePolicy;
 import com.yj.secondproject.DdangoDB;
@@ -8,7 +11,10 @@ import org.apache.ibatis.session.SqlSession;
 
 import javax.servlet.http.HttpServletRequest;
 import java.io.File;
+import java.io.IOException;
 import java.util.List;
+import java.util.Map;
+
 
 public class PlayListDAO {
 
@@ -49,6 +55,25 @@ public class PlayListDAO {
     }
 
     /**
+     * 수정 화면에 기존 내용을 채우기 위해 p_id(no)로 플레이리스트 1건을 조회해 "pl" 속성에 저장한다.
+     */
+    public static void selOnePlayList(HttpServletRequest request) {
+
+        SqlSession sqlSession = null;
+
+        try {
+            int no = Integer.parseInt(request.getParameter("no"));
+            sqlSession = DdangoDB.connect();
+            PlayListDTO pl = sqlSession.selectOne("ddango_pl.selectOnePlayList", no);
+            request.setAttribute("pl", pl);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (sqlSession != null) sqlSession.close();
+        }
+    }
+
+    /**
      * multipart/form-data 요청으로 전달된 이미지와 플레이리스트 정보를 저장하고 DB에 등록한다.
      */
     public static void addPlayList(HttpServletRequest request) {
@@ -75,10 +100,8 @@ public class PlayListDAO {
             String pName = mr.getParameter("pl_name");
             String pDesc = mr.getParameter("pl_desc");
 
-            String fileName = mr.getFilesystemName("pl_img");
-            String pImg = (fileName != null)
-                    ? "image/playlist/" + fileName
-                    : "";
+            File file = mr.getFile("pl_img");
+            String pImg = (file != null) ? uploadToCloudinary(file) : "";
 
             // 세션에 저장된 로그인 유저의 u_id를 FK 값으로 사용
             UserDTO loginUser = (UserDTO) request.getSession().getAttribute("loginUser");
@@ -112,8 +135,118 @@ public class PlayListDAO {
 
         } catch (Exception e) {
             e.printStackTrace();
-        }finally  {
+        } finally {
             if (sqlSession != null) sqlSession.close();
         }
     }
+
+    /**
+     * 수정 폼에서 넘어온 데이터와 이미지를 반영해 DB의 플레이리스트 정보를 수정한다.
+     */
+    public static void updatePlayList(HttpServletRequest request) {
+        SqlSession sqlSession = null;
+
+        try {
+            // 이미지가 저장될 배포 폴더 경로 확인 및 생성
+            String savePath = request.getServletContext().getRealPath("/image/playlist");
+            File dir = new File(savePath);
+            if (!dir.exists()) {
+                dir.mkdirs();
+            }
+
+            // multipart 요청이므로 MultipartRequest로 파라미터와 파일을 함께 받음
+            MultipartRequest mr = new MultipartRequest(
+                    request,
+                    savePath,
+                    1024 * 1024 * 30,
+                    "UTF-8",
+                    new DefaultFileRenamePolicy()
+            );
+
+            int pId = Integer.parseInt(mr.getParameter("no"));
+            String pName = mr.getParameter("pl_name");
+            String pDesc = mr.getParameter("pl_desc");
+            String oldImg = mr.getParameter("old_img");
+
+            // 새 이미지를 올렸으면 Cloudinary에 업로드한 URL 사용, 안 올렸으면 기존 이미지 경로(oldImg) 유지
+            File file = mr.getFile("pl_img");
+            String pImg = (file != null)
+                    ? uploadToCloudinary(file)
+                    : (oldImg != null ? oldImg : "");
+
+            // 세션에서 로그인한 본인 u_id를 꺼내 본인 글만 수정되도록 전달
+            UserDTO loginUser = (UserDTO) request.getSession().getAttribute("loginUser");
+            int uId = loginUser.getU_id();
+
+            PlayListDTO dto = new PlayListDTO(pId, pImg, pName, pDesc, null, uId);
+
+            sqlSession = DdangoDB.connect();
+            if (sqlSession.update("ddango_pl.updatePlayList", dto) == 1) {
+                sqlSession.commit(); // MyBatis UPDATE는 commit 필수
+                System.out.println("플레이리스트 수정 성공");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (sqlSession != null) sqlSession.close();
+        }
+    }
+
+    private static String uploadToCloudinary(File file) throws IOException {
+        // 1. Tomcat 환경변수에서 키 3개 읽어오기
+        Cloudinary cloudinary = new Cloudinary(ObjectUtils.asMap(
+                "cloud_name", System.getenv("CLOUDINARY_CLOUD_NAME"),
+                "api_key", System.getenv("CLOUDINARY_API_KEY"),
+                "api_secret", System.getenv("CLOUDINARY_API_SECRET")
+        ));
+
+        // 2. 이미지 사이즈를 여기서 규격화시킴
+        Map uploadResult = cloudinary.uploader().upload(file, ObjectUtils.asMap(
+                "folder", "ddango/playlist",
+                "transformation", new Transformation()
+                        .width(500).height(500).crop("fill").gravity("auto").quality("auto")
+        ));
+
+        // 3. 클라우드에 올렸으니 내 pc 임시파일은 삭제
+
+        file.delete();
+
+        // 4. DB에 저장할 이미지 url 반환
+        return (String) uploadResult.get("secure_url");
+    }
+
+    /**
+     * 01 / EDITOR'S PICK: 특정 u_id(에디터)가 올린 최신 플레이리스트 3개를 "editorPlayLists" 속성에 저장한다.
+     */
+    public static void selEditorPlayList(HttpServletRequest request, int uId) {
+        SqlSession sqlSession = null;
+
+        try {
+            sqlSession = DdangoDB.connect();
+            List<PlayListDTO> list = sqlSession.selectList("ddango_pl.selectEditorPlayList", uId);
+            request.setAttribute("editorPlayLists", list);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (sqlSession != null) sqlSession.close();
+        }
+    }
+
+    /**
+     * 02 / FROM OUR PEOPLE: 특정 u_id를 제외한 유저들의 랜덤 플레이리스트 3개를 "randomPlayLists" 속성에 저장한다.
+     */
+    public static void selRandomPlayList(HttpServletRequest request, int excludeUId) {
+        SqlSession sqlSession = null;
+
+        try {
+            sqlSession = DdangoDB.connect();
+            List<PlayListDTO> list = sqlSession.selectList("ddango_pl.selectRandomPlayList", excludeUId);
+            request.setAttribute("randomPlayLists", list);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (sqlSession != null) sqlSession.close();
+        }
+    }
+
 }
