@@ -1,57 +1,34 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 
-<script defer src="/js/playlist/playListUser.js"></script>
-
 <section class="music-section playlist-page">
-    <div class="section-top">
-        <div>
-            <span class="section-number">MY PLAYLIST</span>
-            <h2>내가 만든 딴거</h2>
-            <p>나만의 취향이 담긴 플레이리스트를 구경해 보세요.</p>
-        </div>
-        <button type="button" class="more" onclick=location.href="/plAdd-c">플리 만들기 +</button>
+    <div class="add-playlist">
+        <h1>플레이 리스트 수정하기</h1>
+        <br>
+
+        <!-- 파일 업로드를 포함하므로 POST + multipart/form-data 사용 -->
+        <form action="${pageContext.request.contextPath}/plUpdate-c" method="POST" enctype="multipart/form-data">
+            <!-- 수정 대상 번호(no)와 이미지 미변경 시 유지할 기존 경로(old_img) 전달 -->
+            <input type="hidden" name="no" value="${pl.p_id}">
+            <input type="hidden" name="old_img" value="${pl.p_img}">
+
+            <!-- 기존 대표 사진이 있으면 미리보기로 표시 -->
+            <c:if test="${not empty pl.p_img}">
+                <div>
+                    현재 대표 사진<br>
+                    <img src="${fn:startsWith(pl.p_img, 'http') ? pl.p_img : pageContext.request.contextPath.concat('/').concat(pl.p_img)}" alt="${pl.p_name}" style="max-width: 200px;">
+                </div>
+                <br>
+            </c:if>
+
+            <!-- 새 사진을 선택하지 않아도 기존 사진이 유지되도록 required 생략 -->
+            플레이 리스트 대표 사진 <input type="file" name="pl_img" accept="image/*"> <br>
+            플레이 리스트 제목 <input name="pl_name" value="${pl.p_name}" placeholder="제목을 입력해주세요" required> <br>
+            플레이 리스트 설명 <textarea name="pl_desc" placeholder="플레이 리스트 설명을 입력해주세요" required>${pl.p_desc}</textarea> <br>
+
+            <button type="submit">수정 완료</button>
+            <button type="button" onclick="location.href='${pageContext.request.contextPath}/plUser-c'">취소</button>
+        </form>
     </div>
-
-    <c:choose>
-        <c:when test="${empty playLists}">
-            <div class="playlist-empty">
-                아직 등록된 플레이리스트가 없습니다.
-            </div>
-        </c:when>
-        <c:otherwise>
-            <div class="playlist-grid">
-                <c:forEach items="${playLists}" var="p">
-                    <article class="playlist" data-id="${p.p_id}" data-title="${p.p_name}">
-                        <div class="cover cover-peach has-image">
-                            <c:if test="${not empty p.p_img}">
-                                <img class="cover-img" src="${p.p_img}" alt="${p.p_name}">
-                            </c:if>
-
-                            <span class="tag">PLAYLIST</span>
-
-                            <span class="cover-bottom">NO. ${p.p_id}</span>
-                            <button type="button" class="play-circle" aria-label="플리 보기">▶</button>
-                        </div>
-
-                        <h3><c:out value="${p.p_name}" /></h3>
-                        <p class="playlist-desc"><c:out value="${p.p_desc}" /></p>
-                        <p class="playlist-meta">
-                            @<c:out value="${sessionScope.loginUser.u_nickname}" /> ·
-                            <fmt:formatDate value="${p.p_date}" pattern="yyyy.MM.dd" />
-                            <div>
-
-                        <button onclick="updatePlayList('${p.p_id}')">수정하기</button>
-
-                        <button onclick="delPlayList('${p.p_id}')">삭제하기</button>
-
-
-                    </div>
-                        </p>
-                    </article>
-                </c:forEach>
-            </div>
-        </c:otherwise>
-    </c:choose>
 </section>

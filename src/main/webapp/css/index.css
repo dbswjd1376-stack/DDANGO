@@ -863,3 +863,82 @@ footer span {
     background-color: var(--orange);
     border-color: var(--orange);
 }
+
+
+/* =========================
+   플레이리스트 전체 / 내 플리 (이미지 커버)
+========================= */
+
+.cover.has-image {
+    position: relative;
+}
+
+.cover-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* 이미지 위에서도 태그와 번호가 잘 보이도록 그라데이션 오버레이 */
+.cover.has-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.2) 0%,
+        rgba(0, 0, 0, 0) 45%,
+        rgba(0, 0, 0, 0.45) 100%
+    );
+    z-index: 1;
+}
+
+.cover.has-image .tag,
+.cover.has-image .cover-bottom {
+    position: relative;
+    z-index: 2;
+}
+
+.cover.has-image .tag {
+    align-self: flex-start;
+    background-color: var(--white);
+    color: var(--black);
+    border: 1px solid var(--black);
+    padding: 4px 10px;
+}
+
+.cover.has-image .cover-bottom {
+    color: var(--white);
+}
+
+.cover.has-image .play-circle {
+    position: absolute;
+    z-index: 2;
+}
+
+.playlist-desc {
+    color: var(--black);
+    font-size: 14px;
+    margin-top: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.playlist-meta {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 6px;
+}
+
+.playlist-empty {
+    border: 1px solid var(--black);
+    padding: 60px 20px;
+    text-align: center;
+    font-size: 15px;
+    color: var(--gray);
+}
