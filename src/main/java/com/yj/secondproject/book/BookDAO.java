@@ -22,8 +22,6 @@ public class BookDAO {
 //                    ss.getConnection().getMetaData().getUserName());
 
 
-
-
             // 입력한 도서 제목이랑 문구 가져오기
             String keyword = request.getParameter("keyword");
             String quote = request.getParameter("quote");
@@ -69,7 +67,7 @@ public class BookDAO {
 
         } catch (Exception e) {
             e.printStackTrace();
-        }finally {
+        } finally {
             if (ss != null) ss.close();
         }
     }
@@ -83,43 +81,27 @@ public class BookDAO {
             int bId = Integer.parseInt(request.getParameter("bId"));
             List<BookChapterDTO> chapters =
                     ss.selectList("ddango.getChaptersByBookId", bId);
-           
+
             request.setAttribute("chapters", chapters);
 
         } catch (Exception e) {
             e.printStackTrace();
-        }finally {
+        } finally {
             if (ss != null) ss.close();
+        }
+
+
+
+
+    }
+
+    // 책 제목으로 챕터 목록 가져오기 (챕터 없으면 빈 리스트)
+    public  static List<BookChapterDTO> getChaptersByTitle(String title) {
+        try (SqlSession ss = DdangoDB.connect()) {
+            return ss.selectList("ddango.selectChaptersByTitle", title);
         }
     }
 
-
-//    public static void addBook(HttpServletRequest request) {
-//        SqlSession ss = null;
-//
-//        try {
-//            ss = DdangoDB.connect();
-//
-//            // 값 받기
-//            String bookQuote = request.getParameter("bookQuote");
-//            String keyword = request.getParameter("keyword");
-//
-//
-//            BookDTO book = new BookDTO();
-//            book.setBookQuote(bookQuote);
-//            book.setKeyword(keyword);
-//
-//            if(ss.insert("hkqqq.insertCoffee",coffee)==1) {
-//                System.out.println("add success");
-//                ss.commit(); // batis가 커밋 수동으로 돌려놓음
-//            }
-//
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        } finally {
-//            ss.close();
-//        }
-//    }
 }
 
 

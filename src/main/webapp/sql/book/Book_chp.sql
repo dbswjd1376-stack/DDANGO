@@ -25,7 +25,7 @@ insert into book_chapter
 values (book_chapter_seq.nextval,
         (select b_id from book where b_title = '변신'),
         1, '제1장','어느 날 아침, 그레고르 잠자는 잠에서 깨어나 자신이 흉측한 벌레로 변해 있는 것을 발견한다. 그는 자신의 모습에 당황하면서도 출근 기차를 놓친 일과 회사에서 받을 질책을 먼저 걱정한다. 침대에서 일어나려 하지만 마음대로 움직이지 않는 수많은 다리 때문에 어려움을 겪고, 가족들은 문밖에서 그를 재촉한다. 결국 결근을 추궁하기 위해 회사 지배인까지 찾아오자 그레고르는 서둘러 문을 열려고 애쓴다. 그는 열쇠를 입으로 돌려 문을 열고 가족과 지배인 앞에 모습을 드러내지만, 사람들은 그의 말을 알아듣지 못하고 벌레로 변한 모습에 크게 놀란다. 어머니는 충격을 받아 쓰러지고 지배인은 도망친다. 그레고르가 지배인을 뒤쫓으려 하자 아버지는 지팡이와 신문으로 그를 방 안으로 몰아넣는다. 그 과정에서 그레고르는 문틈에 몸이 끼어 옆구리를 다치고 피를 흘린 채 방에 갇힌다.');
-COMMIT;
+
 
 insert into book_chapter
 values (book_chapter_seq.nextval,
@@ -86,6 +86,8 @@ insert into book_chapter
 values (book_chapter_seq.nextval,
         (select b_id from book where b_title = '지킬 박사와 하이드 씨'),
         10, '제10장 헨리 지킬의 사건 전말 진술', '지킬은 인간에게 선과 악의 두 본성이 공존한다고 생각하고, 이를 분리하는 약을 개발한다. 약을 마신 그는 악한 본성이 드러난 에드워드 하이드로 변하고, 다시 약을 마셔 본래 모습으로 돌아오는 데 성공한다. 이후 지킬은 하이드의 모습으로 욕망을 즐기며 그의 악행을 자신과 별개로 여기고 죄책감에서 벗어난다. 그러나 점차 변신을 통제하기 어려워지고, 잠에서 깨어났을 때 자신도 모르게 하이드가 되어 있는 일까지 발생한다. 지킬은 하이드의 힘이 강해지고 있음을 깨닫고 변신을 멈추려 하지만, 결국 유혹에 굴복해 커루 경을 살해한다. 이후 선한 삶을 살려고 노력하지만 다시 하이드로 변하고, 래니언에게 도움을 요청한다. 약의 효과가 우연히 불순물이 섞인 염에서 비롯되었다는 사실을 알게 된 지킬은 같은 재료를 구하지 못해 점점 하이드로 머무는 시간이 길어진다. 마침내 약마저 바닥나자 영원히 하이드로 남을지도 모른다는 절망 속에서 자신의 고백을 마무리한다.');
+COMMIT;
+
 
 
 select b.b_title, c.bc_number
@@ -155,3 +157,11 @@ SELECT
 FROM book_chapter
 WHERE b_id = (SELECT b_id FROM book WHERE b_title = '변신')
 ORDER BY bc_number;
+
+SELECT *
+FROM book_chapter
+WHERE bc_content IS NULL;
+
+DELETE FROM book_chapter
+WHERE bc_content IS NULL;
+COMMIT;

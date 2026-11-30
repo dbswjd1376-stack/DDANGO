@@ -12,7 +12,7 @@ public class BookChapterDTO {
     private int b_id;
     private int bc_number;
     private String bc_title;
-    private String bc_description;
+    private String bc_content;
     private String b_quote;
     private String b_image;
     private String b_content;

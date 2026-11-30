@@ -84,4 +84,31 @@
     <select id="getAllMoods" resultType="com.yj.secondproject.book.MoodDTO">
         SELECT m_id, m_name_kor, m_name_eng FROM mood_test ORDER BY m_id
     </select>
+
+
+    <!-- 책 한 권의 챕터 전체 : AI 분석 대상 -->
+<!--    책번호로 그 책의 챕터 전부 조회, 받는값: 책 번호-->
+
+    <select id="selectChaptersByBook" parameterType="int"
+            resultType="com.yj.secondproject.book.BookChapterDTO">
+        SELECT bc_id, b_id, bc_number, bc_title, bc_content
+        FROM book_chapter
+        WHERE b_id = #{b_id}
+        ORDER BY bc_number
+    </select>
+
+
+    <!-- 제목으로 챕터 조회 (공백 제거 후 비교) -->
+<!--    책 제목으로 챕터 전부 조회 , 받는값: 첵 제목-->
+
+    <select id="selectChaptersByTitle" parameterType="string"
+            resultType="com.yj.secondproject.book.BookChapterDTO">
+        SELECT c.bc_id, c.b_id, c.bc_number, c.bc_title, c.bc_content
+        FROM book_chapter c
+        JOIN book b ON b.b_id = c.b_id
+        WHERE REPLACE(b.b_title, ' ', '') = REPLACE(#{title}, ' ', '')
+        ORDER BY c.bc_number
+    </select>
+
+
 </mapper>

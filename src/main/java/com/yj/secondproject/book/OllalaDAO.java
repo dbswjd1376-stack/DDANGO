@@ -189,4 +189,45 @@ public class OllalaDAO {
         System.out.println(content);   // 확인용 출력 (필요 없으면 지워도 됨)
         return parseAndValidate(content, moods);
     }
+
+
+    
+    // [7] 챕터별 분석: 제목으로 챕터를 조회해 챕터마다 감정 3개를 뽑음
+    public List<ChapterMoodDTO> extractByChapters(String title) throws Exception {
+
+        // 1) 챕터 목록 조회 (챕터가 없는 책이면 빈 리스트)
+        List<BookChapterDTO> chapters = BookDAO.getChaptersByTitle(title);
+
+        List<ChapterMoodDTO> results = new ArrayList<>();
+        if (chapters.isEmpty()) return results;
+
+        // 2) 감정 목록은 한 번만 읽어서 모든 챕터에 재사용 (DB 조회 반복 방지)
+        Map<String, MoodDTO> moods = loadMoods();
+
+        // 3) 챕터마다 반복
+        for (BookChapterDTO c : chapters) {
+            List<MoodDTO> picked = new ArrayList<>();
+
+            try {
+                String text = c.getBc_content() == null ? "" : c.getBc_content().trim();
+                if (text.length() > 5000) text = text.substring(0, 5000);
+
+                if (!text.isEmpty()) {
+                    String content = callModel(text, moods);            // 기존 재사용
+                    System.out.println(c.getBc_title() + " -> " + content);
+                    picked = parseAndValidate(content, moods);          // 기존 재사용
+                }
+            } catch (Exception e) {
+                // 한 챕터가 실패해도 나머지 챕터는 계속 진행 (해당 챕터만 빈 감정)
+                System.out.println("챕터 분석 실패 bc_id=" + c.getBc_id());
+                e.printStackTrace();
+            }
+
+            results.add(new ChapterMoodDTO(
+                    c.getBc_id(), c.getBc_number(), c.getBc_title(), picked));
+        }
+        return results;
+    }
+
+
 }   // ← 클래스 끝
