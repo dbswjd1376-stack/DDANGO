@@ -1,0 +1,495 @@
+/* ============================== */
+/* 1. 공지사항 전체 영역 */
+/* ============================== */
+
+.notice-page {
+    width: 100%;
+    max-width: 1200px;
+
+    min-height: 60vh;
+
+    margin: 0 auto;
+    padding: 80px 40px 100px;
+
+    box-sizing: border-box;
+
+    color: var(--black, #252722);
+}
+
+
+/* ============================== */
+/* 2. 페이지 제목 */
+/* ============================== */
+
+.notice-title {
+    margin-bottom: 55px;
+}
+
+.notice-kicker {
+    display: block;
+
+    margin-bottom: 15px;
+
+    color: #788b68;
+
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.notice-title h1 {
+    margin: 0 0 18px;
+
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1.3;
+}
+
+.notice-title h1 em {
+    font-style: normal;
+    color: #788b68;
+}
+
+.notice-title p {
+    margin: 0;
+
+    color: #77776e;
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* ============================== */
+/* 3. 공지사항 목록 상단 */
+/* ============================== */
+
+.notice-list-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+}
+
+.notice-list-top h2 {
+    margin: 0;
+
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.notice-list-top span {
+    color: #88887e;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+/* ============================== */
+/* 4. 공지사항 목록 */
+/* ============================== */
+
+.notice-list {
+    background-color: #fffdf7;
+
+    border-top: 2px solid var(--black, #252722);
+    border-bottom: 1px solid var(--black, #252722);
+}
+
+
+/* 목록 헤더 및 공지사항 행 */
+
+.notice-list-header,
+.notice-item summary {
+    display: grid;
+
+    grid-template-columns: 90px minmax(0, 1fr) 120px 25px;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 20px 25px;
+}
+
+.notice-list-header {
+    background-color: #e8e5da;
+
+    color: #55564f;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.notice-list-header span:nth-child(3) {
+    text-align: center;
+}
+
+
+/* ============================== */
+/* 5. 개별 공지사항 */
+/* ============================== */
+
+.notice-item {
+    border-top: 1px solid #d6d3ca;
+}
+
+.notice-item summary {
+    min-height: 80px;
+
+    box-sizing: border-box;
+
+    list-style: none;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.notice-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.notice-item summary:hover {
+    background-color: #f0eee5;
+}
+
+.notice-item summary strong {
+    font-size: 15px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.notice-item[open] summary {
+    background-color: #f0eee5;
+}
+
+
+/* ============================== */
+/* 6. 공지사항 구분 태그 */
+/* ============================== */
+
+.notice-tag {
+    width: fit-content;
+
+    padding: 7px 12px;
+
+    border-radius: 4px;
+
+    color: #33362e;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-align: center;
+}
+
+
+/* 중요 공지 - 파스텔 그린 */
+
+.notice-tag.tag-important {
+    background-color: #ced9bd;
+}
+
+
+/* 서비스 - 버터 옐로우 */
+
+.notice-tag.tag-service {
+    background-color: #e7d4b4;
+}
+
+
+/* 도서 추천 - 라벤더 */
+
+.notice-tag.tag-book {
+    background-color: #ddd0e6;
+}
+
+
+/* 일반 안내 - 소프트 피치 */
+
+.notice-tag.tag-info {
+    background-color: #efd5c8;
+}
+
+
+/* ============================== */
+/* 7. 등록일 및 펼치기 아이콘 */
+/* ============================== */
+
+.notice-date {
+    color: #88887e;
+
+    font-size: 13px;
+
+    text-align: center;
+}
+
+.notice-toggle {
+    color: #55564f;
+
+    font-size: 22px;
+    font-weight: 400;
+
+    text-align: center;
+}
+
+.notice-toggle::after {
+    content: "+";
+}
+
+.notice-item[open] .notice-toggle::after {
+    content: "−";
+}
+
+
+/* ============================== */
+/* 8. 공지사항 상세 내용 */
+/* ============================== */
+
+.notice-content {
+    padding: 30px 35px 30px 135px;
+
+    background-color: #f5f3ec;
+
+    border-top: 1px dashed #d6d3ca;
+
+    color: #55564f;
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.notice-content p {
+    margin: 0 0 14px;
+}
+
+.notice-content p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ============================== */
+/* 9. 페이지 번호 */
+/* ============================== */
+
+.notice-pagination {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 35px;
+}
+
+.notice-current-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    background-color: var(--black, #252722);
+
+    border-radius: 50%;
+
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* ============================== */
+/* 10. 반응형 화면 */
+/* ============================== */
+
+@media (max-width: 768px) {
+
+    .notice-page {
+        padding: 50px 20px 70px;
+    }
+
+    .notice-title {
+        margin-bottom: 35px;
+    }
+
+    .notice-title h1 {
+        font-size: 34px;
+    }
+
+    .notice-title p {
+        font-size: 13px;
+    }
+
+    .notice-list-header,
+    .notice-item summary {
+        grid-template-columns: 55px minmax(0, 1fr) 80px 15px;
+
+        gap: 10px;
+
+        padding: 15px 12px;
+    }
+
+    .notice-item summary strong {
+        font-size: 13px;
+    }
+
+    .notice-tag {
+        padding: 5px 8px;
+
+        font-size: 10px;
+    }
+
+    .notice-date {
+        font-size: 11px;
+    }
+
+    .notice-content {
+        padding: 20px;
+
+        font-size: 13px;
+    }
+
+    .notice-toggle {
+        font-size: 18px;
+    }
+
+}
+
+/* ============================== */
+/* 11. 공통 언어 선택 */
+/* ============================== */
+
+.notice-language-selector {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 25px;
+}
+
+
+/* LANGUAGE 문구 */
+
+.notice-language-label {
+    margin-right: 10px;
+
+    color: #88887e;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+
+/* 언어 선택 버튼 */
+
+.notice-lang-button {
+    padding: 8px 18px;
+
+    background-color: #fffdf7;
+
+    border: 1px solid #d6d3ca;
+    border-radius: 30px;
+
+    color: #55564f;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+
+/* 마우스 호버 효과 */
+
+.notice-lang-button:hover {
+    background-color: #e3e9d9;
+
+    border-color: #a8b69a;
+}
+
+
+/* 현재 선택된 언어 */
+
+.notice-lang-button.active {
+    background-color: #ced9bd;
+
+    border-color: #788b68;
+
+    color: #353a30;
+
+    font-weight: 700;
+}
+
+
+/* 키보드 접근 */
+
+.notice-lang-button:focus-visible {
+    outline: 2px solid #788b68;
+    outline-offset: 3px;
+}
+
+
+/* 다국어 제목 및 태그 */
+
+.notice-tag {
+    max-width: 100%;
+
+    box-sizing: border-box;
+
+    overflow-wrap: anywhere;
+}
+
+.notice-title h1,
+.notice-item summary strong {
+    overflow-wrap: anywhere;
+}
+
+
+/* 다국어 본문 */
+
+.notice-content {
+    word-break: normal;
+    overflow-wrap: anywhere;
+}
+
+
+/* 모바일 화면 */
+
+@media (max-width: 768px) {
+
+    .notice-language-selector {
+        justify-content: flex-start;
+
+        gap: 6px;
+
+        margin-bottom: 25px;
+    }
+
+    .notice-language-label {
+        width: 100%;
+
+        margin-bottom: 5px;
+    }
+
+    .notice-lang-button {
+        padding: 7px 12px;
+
+        font-size: 11px;
+    }
+
+}
