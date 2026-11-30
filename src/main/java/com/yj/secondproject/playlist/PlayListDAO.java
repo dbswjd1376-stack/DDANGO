@@ -62,7 +62,12 @@ public class PlayListDAO {
         SqlSession sqlSession = null;
 
         try {
-            int no = Integer.parseInt(request.getParameter("no"));
+            // 수정(no)과 상세조회(p_id) 파라미터를 모두 지원
+            String idParam = request.getParameter("no");
+            if (idParam == null) {
+                idParam = request.getParameter("p_id");
+            }
+            int no = Integer.parseInt(idParam);
             sqlSession = DdangoDB.connect();
             PlayListDTO pl = sqlSession.selectOne("ddango_pl.selectOnePlayList", no);
             request.setAttribute("pl", pl);
