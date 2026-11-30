@@ -4,6 +4,7 @@ import com.yj.secondproject.DdangoDB;
 import org.apache.ibatis.session.SqlSession;
 
 import javax.servlet.http.HttpServletRequest;
+import java.text.SimpleDateFormat;
 import java.util.List;
 
 public class BookDAO {
@@ -14,13 +15,11 @@ public class BookDAO {
         try {
             ss = DdangoDB.connect();
 
-            System.out.println("DB 접속 확인 : " +
-                    ss.getConnection().getMetaData().getURL());
-
-            System.out.println("DB 계정 확인 : " +
-                    ss.getConnection().getMetaData().getUserName());
-
-
+//            System.out.println("DB 접속 확인 : " +
+//                    ss.getConnection().getMetaData().getURL());
+//
+//            System.out.println("DB 계정 확인 : " +
+//                    ss.getConnection().getMetaData().getUserName());
 
 
             // 입력한 도서 제목이랑 문구 가져오기
@@ -68,7 +67,7 @@ public class BookDAO {
 
         } catch (Exception e) {
             e.printStackTrace();
-        }finally {
+        } finally {
             if (ss != null) ss.close();
         }
     }
@@ -82,16 +81,26 @@ public class BookDAO {
             int bId = Integer.parseInt(request.getParameter("bId"));
             List<BookChapterDTO> chapters =
                     ss.selectList("ddango.getChaptersByBookId", bId);
-           
+
             request.setAttribute("chapters", chapters);
 
         } catch (Exception e) {
             e.printStackTrace();
-        }finally {
+        } finally {
             if (ss != null) ss.close();
         }
+
+
+
+
     }
 
+    // 책 제목으로 챕터 목록 가져오기 (챕터 없으면 빈 리스트)
+    public  static List<BookChapterDTO> getChaptersByTitle(String title) {
+        try (SqlSession ss = DdangoDB.connect()) {
+            return ss.selectList("ddango.selectChaptersByTitle", title);
+        }
+    }
 
 }
 

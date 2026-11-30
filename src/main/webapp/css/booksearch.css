@@ -716,3 +716,43 @@ header {
         font-size: 11px;
     }
 }
+/* =========================
+   MOOD RESULT (AI 감정 분석)
+========================= */
+
+#moodResult {
+    width: 100%;
+
+    margin-top: 27px;
+    padding: 16px 20px;
+
+    border: 1px solid #d9d3c8;
+    border-radius: 17px;
+
+    background: #e9e3d9;
+    color: var(--dark);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 비어 있을 땐 칸 자체를 숨김 (테두리만 남는 것 방지) */
+#moodResult:empty {
+    display: none;
+}
+
+.mood-tag {
+    display: inline-block;
+
+    margin: 4px 6px 4px 0;
+    padding: 8px 14px;
+
+    border-radius: 20px;
+
+    background: #f6d4bd;
+    border: 1px solid #e99a70;
+    color: var(--dark);
+
+    font-size: 12px;
+    font-weight: 700;
+}
