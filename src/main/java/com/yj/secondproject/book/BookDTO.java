@@ -20,5 +20,6 @@ public class BookDTO {
     private String b_content;
     private int hasChapter;
     private List<MoodDTO> moods;
-
+    private String bookQuote;
+    private String keyword;
 }

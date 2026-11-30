@@ -197,8 +197,17 @@
     </div>
 
 
+    <!-- 감정 분석 결과 (AI) -->
+    <div id="moodResult"></div>
+
     <!-- 검색 결과 -->
     <div id="searchResult"></div>
+    
+
+    <!-- 검색 결과 -->
+    <div id="searchResult"></div>
+
+
 
 </main>
 

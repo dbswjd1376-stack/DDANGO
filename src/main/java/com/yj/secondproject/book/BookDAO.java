@@ -4,6 +4,7 @@ import com.yj.secondproject.DdangoDB;
 import org.apache.ibatis.session.SqlSession;
 
 import javax.servlet.http.HttpServletRequest;
+import java.text.SimpleDateFormat;
 import java.util.List;
 
 public class BookDAO {
@@ -14,11 +15,11 @@ public class BookDAO {
         try {
             ss = DdangoDB.connect();
 
-            System.out.println("DB 접속 확인 : " +
-                    ss.getConnection().getMetaData().getURL());
-
-            System.out.println("DB 계정 확인 : " +
-                    ss.getConnection().getMetaData().getUserName());
+//            System.out.println("DB 접속 확인 : " +
+//                    ss.getConnection().getMetaData().getURL());
+//
+//            System.out.println("DB 계정 확인 : " +
+//                    ss.getConnection().getMetaData().getUserName());
 
 
 
@@ -93,6 +94,32 @@ public class BookDAO {
     }
 
 
+//    public static void addBook(HttpServletRequest request) {
+//        SqlSession ss = null;
+//
+//        try {
+//            ss = DdangoDB.connect();
+//
+//            // 값 받기
+//            String bookQuote = request.getParameter("bookQuote");
+//            String keyword = request.getParameter("keyword");
+//
+//
+//            BookDTO book = new BookDTO();
+//            book.setBookQuote(bookQuote);
+//            book.setKeyword(keyword);
+//
+//            if(ss.insert("hkqqq.insertCoffee",coffee)==1) {
+//                System.out.println("add success");
+//                ss.commit(); // batis가 커밋 수동으로 돌려놓음
+//            }
+//
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        } finally {
+//            ss.close();
+//        }
+//    }
 }
 
 
