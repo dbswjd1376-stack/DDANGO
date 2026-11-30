@@ -37,6 +37,8 @@
               href="${pageContext.request.contextPath}/css/notice.css">
     </c:if>
 
+
+
 </head>
 
 <body>
@@ -217,11 +219,6 @@
 </script>
 
 <script src="${pageContext.request.contextPath}/js/main/index.js"></script>
-
-<!-- 공지사항 JavaScript -->
-<c:if test="${content == '/jsp/notice/notice.jsp'}">
-    <script src="${pageContext.request.contextPath}/js/main/notice.js"></script>
-</c:if>
 
 </body>
 </html>

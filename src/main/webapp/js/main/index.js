@@ -34,9 +34,6 @@ document.addEventListener("click", function(event) {
     // 푸터 클릭 허용
     if (target.closest(".dd-footer")) return;
 
-    // 공지사항 언어 선택 허용
-    if (target.closest(".notice-language-selector")) return;
-
     // 비로그인 사용자 접근 제한
     if (!checkLogin()) {
 
