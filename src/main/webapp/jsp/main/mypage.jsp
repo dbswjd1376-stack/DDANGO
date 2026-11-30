@@ -209,10 +209,9 @@
                             <input type="password"
                                    id="newPassword"
                                    name="newPassword"
-                                   placeholder="새 비밀번호 (8자 이상)"
-                                   minlength="8"
+                                   placeholder="새 비밀번호 (5자 이상)"
+                                   minlength="5"
                                    maxlength="255"
-                                   autocomplete="new-password"
                                    required>
 
                         </div>
@@ -329,7 +328,7 @@
             <p>나만의 플레이리스트를 만나보세요.</p>
 
             <button type="button"
-                    onclick="location.href='/jsp/playlist/playListUser.jsp'">
+                    onclick="location.href='/plUser-c'">
                 내 플레이리스트 보기 ↗
             </button>
 
