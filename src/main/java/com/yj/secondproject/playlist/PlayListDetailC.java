@@ -11,15 +11,13 @@ import java.io.IOException;
 public class PlayListDetailC extends HttpServlet {
 
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
-        // 전체 플레이 리스트를 보여줘야함
-        PlayListDAO.selAllPlayList(request);
-        // 어디로?
-        request.setAttribute("content", "/jsp/playlist/playListMain.jsp");
+        // 선택한 플레이리스트 1건 조회 후 상세 페이지로 이동
+        PlayListDAO.selOnePlayList(request);
+        request.setAttribute("content", "/jsp/playlist/playListDetail.jsp");
         request.getRequestDispatcher("/jsp/main/index.jsp").forward(request, response);
     }
 
     public void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
 
-        
     }
 }
