@@ -1,0 +1,55 @@
+@charset "UTF-8";
+
+/* 감정 태그 영역 */
+.emotion-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+/* 감정 태그 */
+.emotion-tag {
+    padding: 10px 18px;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    background: white;
+    color: #555;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.emotion-tag:hover {
+    background: #eee;
+}
+
+/* 선택된 감정 */
+.emotion-tag.active {
+    background: #333;
+    color: white;
+    border-color: #333;
+}
+
+/* 음악 콘텐츠 */
+.music-content {
+    display: none;
+}
+
+.music-content.active {
+    display: block;
+}
+
+/* 음악 아이템 */
+.ai-item {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.ai {
+    color: #333;
+    text-decoration: none;
+}
+
+.ai:hover {
+    color: #888;
+}

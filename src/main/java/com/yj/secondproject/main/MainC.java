@@ -17,7 +17,7 @@ public class MainC extends HttpServlet {
         // 01 / EDITOR'S PICK(u_id = 2)과 02 / FROM OUR PEOPLE(u_id != 2 랜덤) 조회
         PlayListDAO.selEditorPlayList(request, 2);
         PlayListDAO.selRandomPlayList(request, 2);
-
+        PlayListDAO.selAIPlayList(request);
         request.setAttribute("content", "/jsp/main/home.jsp");
         request.getRequestDispatcher("/jsp/main/index.jsp").forward(request, response);
     }
