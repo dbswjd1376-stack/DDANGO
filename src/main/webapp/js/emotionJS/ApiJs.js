@@ -10,6 +10,33 @@ const selectedPlaylist = document.getElementById("music-selected-playlist");
 const backToPlaylists = document.getElementById("music-back-to-playlists");
 let playlistRequest = 0;
 let openedCard;
+let playlistCoverJob = Promise.resolve();
+let coverSearchPausedUntil = 0;
+
+function loadMissingPlaylistCovers(queries, request) {
+    playlistCoverJob = playlistCoverJob.then(async () => {
+        let searched = false;
+        for (const query of new Set(queries)) {
+            if (request !== playlistRequest || Date.now() < coverSearchPausedUntil) return;
+            if (!query || readPlaylistThumbnails().some((entry) => entry.query === query)) continue;
+            if (searched) {
+                await new Promise((resolve) => setTimeout(resolve, 1800));
+                if (request !== playlistRequest || Date.now() < coverSearchPausedUntil) return;
+            }
+            searched = true;
+            try {
+                // Use the same search promise as playback, but do not start the player.
+                await searchVideoByQuery(query);
+            } catch (error) {
+                if (error.httpStatus === 429 || error.httpStatus === 403 || error.httpStatus >= 500) {
+                    coverSearchPausedUntil = Date.now() + Math.max(60000, error.retryAfterMs || 0);
+                    return;
+                }
+                // When there is no matching video, leave this card's fallback artwork.
+            }
+        }
+    });
+}
 
 const playlistTitlePatterns = [
     (mood) => mood + "이 머무는 밤",
@@ -150,8 +177,10 @@ async function loadStoredPlaylists(moodCodes, genreCode) {
         const results = await fetchMusic("/db-playlists", params);
         if (request !== playlistRequest) return;
 
+        const coverQueries = [];
         for (const [index, entry] of results.entries()) {
             const playlist = displayPlaylist(entry, moodCodes, genreCode, index);
+            coverQueries.push(playlist.firstTrackQuery);
             const item = document.createElement("li");
             const button = document.createElement("button");
             button.type = "button";
@@ -174,6 +203,7 @@ async function loadStoredPlaylists(moodCodes, genreCode) {
         playlistStatus.textContent = results.length
             ? "플리를 선택해 주세요."
             : "이 감정과 장르 조합으로 저장된 플리가 없어요.";
+        loadMissingPlaylistCovers(coverQueries, request);
     } catch (error) {
         if (request === playlistRequest) playlistStatus.textContent = error.message;
     }
@@ -232,7 +262,15 @@ async function fetchMusic(path, params) {
     const response = await fetch(url);
 
     if (!response.ok) {
-        throw new Error("요청 실패 (HTTP " + response.status + ")");
+        const error = new Error("요청 실패 (HTTP " + response.status + ")");
+        error.httpStatus = response.status;
+        const retryAfter = response.headers.get("Retry-After");
+        if (retryAfter) {
+            const seconds = Number(retryAfter);
+            error.retryAfterMs = Number.isFinite(seconds)
+                ? seconds * 1000 : Math.max(0, Date.parse(retryAfter) - Date.now());
+        }
+        throw error;
     }
 
     const data = await response.json();
@@ -405,33 +443,53 @@ const resetButton = document.getElementById("reset-music-filters");
 const filterStatus = document.getElementById("music-filter-status");
 const playlistQuery = document.getElementById("music-playlist-query");
 
-const excludedMoods = document.getElementById("excluded-moods");
-const excludedMoodButtons = document.getElementById("excluded-mood-buttons");
+function isSelected(button) {
+    return button.getAttribute("aria-pressed") === "true";
+}
+const moodGroups = [...music.querySelectorAll("[data-mood-group]")].map((group) => ({
+    label: group.querySelector("h3").textContent.trim(),
+    toggle: group.querySelector(".music-mood-group-toggle"),
+    moods: [...group.querySelectorAll("button[data-mood]")]
+}));
 
-function renderExcludedMoods() {
-    excludedMoodButtons.replaceChildren();
-    for (const mood of moodButtons.filter((button) => button.hidden)) {
-        const restore = document.createElement("button");
-        restore.type = "button";
-        restore.textContent = "+ " + mood.textContent.trim();
-        restore.setAttribute("aria-label", mood.textContent.trim() + " 다시 넣기");
-        restore.addEventListener("click", () => {
-            mood.hidden = false;
-            mood.setAttribute("aria-pressed", "true");
-            resetRecommendations();
-            updateRemaining();
-            mood.focus();
-        });
-        excludedMoodButtons.appendChild(restore);
+function updateMoodGroups() {
+    for (const { label, toggle, moods } of moodGroups) {
+        const remaining = moods.filter(isSelected).length;
+        const action = remaining ? "전체 빼기" : "전체 다시 넣기";
+        toggle.textContent = action;
+        toggle.setAttribute("aria-label", label + " 감정 " + action);
+        toggle.closest(".music-mood-group").classList.toggle("is-excluded", !remaining);
     }
-    excludedMoods.hidden = !excludedMoodButtons.childElementCount;
+}
+
+for (const { label, toggle, moods } of moodGroups) {
+    toggle.addEventListener("click", () => {
+        const remaining = moods.filter(isSelected).length;
+        const exclude = remaining > 0;
+
+        // 추천에 사용할 감정을 최소 하나 남깁니다.
+        if (exclude && moodButtons.filter(isSelected).length === remaining) {
+            filterStatus.textContent = "감정을 하나 이상 남겨 주세요. " + label + "에서 개별 감정을 빼거나 다른 분류를 먼저 다시 넣을 수 있어요.";
+            return;
+        }
+
+        for (const mood of moods) {
+            mood.setAttribute("aria-pressed", String(!exclude));
+        }
+
+        resetRecommendations();
+        updateRemaining();
+    });
+}
+
+function selectedGenres() {
+    return genreButtons.filter(isSelected);
 }
 
 function updateRemaining() {
-    renderExcludedMoods();
-    // hidden이 false인 버튼만 아직 남아 있는 후보
-    const moodCount = moodButtons.filter((button) => !button.hidden).length;
-    const genreCount = genreButtons.filter((button) => !button.hidden).length;
+    updateMoodGroups();
+    const moodCount = moodButtons.filter(isSelected).length;
+    const genreCount = selectedGenres().length;
 
     filterStatus.textContent =
         "남은 감정 " + moodCount + "개 · 남은 장르 " + genreCount + "개";
@@ -449,31 +507,26 @@ function resetRecommendations() {
     playlistStatus.textContent = "";
 }
 
-function registerExclusion(buttons, label) {
+function registerFilterToggle(buttons, emptyMessage) {
     buttons.forEach((button) => {
         button.addEventListener("click", () => {
-            const remaining = buttons.filter((candidate) => !candidate.hidden);
-
-            // 감정과 장르가 각각 하나 이상 있어야 조합
-            if (remaining.length <= 1) {
-                filterStatus.textContent = label + "은(는) 하나 이상 남겨 주세요.";
+            const selected = isSelected(button);
+            if (selected && buttons.filter(isSelected).length === 1) {
+                filterStatus.textContent = emptyMessage;
                 return;
             }
 
-            button.hidden = true;
-            button.setAttribute("aria-pressed", "false");
+            button.setAttribute("aria-pressed", String(!selected));
             resetRecommendations();
             updateRemaining();
         });
     });
 }
 
-registerExclusion(moodButtons, "감정");
-registerExclusion(genreButtons, "장르");
-
+registerFilterToggle(moodButtons, "감정을 하나 이상 남겨 주세요.");
+registerFilterToggle(genreButtons, "장르는 하나 이상 남겨 주세요.");
 resetButton.addEventListener("click", () => {
     [...moodButtons, ...genreButtons].forEach((button) => {
-        button.hidden = false;
         button.setAttribute("aria-pressed", "true");
     });
 
@@ -489,10 +542,10 @@ recommendButton.addEventListener("click", async () => {
     // 목표 감정이 있으면 그 감정을, 없으면 남은 감정 전부를 사용해요.
     const moodCodes = targetMood.value
         ? [targetMood.value]
-        : moodButtons.filter((button) => !button.hidden)
+        : moodButtons.filter(isSelected)
             .map((button) => button.dataset.mood);
 
-    const genres = genreButtons.filter((button) => !button.hidden);
+    const genres = selectedGenres();
 
     if (!moodCodes.length || genres.length !== 1) {
         playlistStatus.textContent = "감정을 하나 이상, 장르를 하나 남겨 주세요.";
@@ -536,7 +589,10 @@ function getYouTubeApi() {
 }
 
 function searchVideo(song) {
-    const query = song.artist.name + " " + song.name;
+    return searchVideoByQuery(song.artist.name + " " + song.name);
+}
+
+function searchVideoByQuery(query) {
     if (!videoSearches.has(query)) {
         const search = fetchMusic("/video", { q: query })
             .then((data) => {
