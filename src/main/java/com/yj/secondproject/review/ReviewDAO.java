@@ -7,6 +7,7 @@ import org.apache.ibatis.session.SqlSession;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
+import java.util.List;
 
 public class ReviewDAO {
 
@@ -16,24 +17,15 @@ public class ReviewDAO {
         SqlSession ss = null;
 
         try {
+
             ss = DdangoDB.connect();
-
-            String loginId = request.getParameter("u_login_id");
-            String password = request.getParameter("u_password");
-            String nickname = request.getParameter("u_nickname");
-            String email = request.getParameter("u_email");
-
-            UserDTO user = new UserDTO(0, loginId, password, nickname, email, null);
-
-            if (ss.insert("ddango.insertUser", user) == 1) {
-                System.out.println("회원가입 성공");
-                ss.commit();
-                request.setAttribute("signupResult", "success");
-            }
+            List<ReviewDTO> reviews = ss.selectList("ddango.getAllReview");
+            request.setAttribute("reviews", reviews);
+            System.out.println("리뷰 전체 조회 성공");
 
         } catch (Exception e) {
             e.printStackTrace();
-            request.setAttribute("signupResult", "fail");
+            request.setAttribute("reviewError", "리뷰 조회 실패");
 
         } finally {
             if (ss != null) {
@@ -41,6 +33,5 @@ public class ReviewDAO {
             }
         }
     }
-
 
 }
