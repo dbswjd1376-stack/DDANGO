@@ -56,7 +56,7 @@
         <!-- 본인 플레이리스트일 때만 노래 추가 버튼 표시 -->
         <c:if test="${not empty sessionScope.loginUser and sessionScope.loginUser.u_id == pl.u_id}">
             <button type="button" class="more"
-                    onclick="location.href='${pageContext.request.contextPath}/plMusicAdd-c?p_id=${pl.p_id}'">
+                    onclick="location.href='${pageContext.request.contextPath}/plMusicMain-c'">
                 노래 추가 +
             </button>
         </c:if>

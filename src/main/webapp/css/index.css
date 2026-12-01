@@ -248,7 +248,7 @@ header nav a:hover {
 }
 
 .hero h1 em {
-    color: var(--orange);
+    color: #AB0412;
     font-style: normal;
 }
 
@@ -340,7 +340,7 @@ header nav a:hover {
     border-radius: 50%;
 
     background-color: var(--orange);
-    color: var(--white);
+    color: #F3ECE1;
 
     display: flex;
     align-items: center;
@@ -355,8 +355,9 @@ header nav a:hover {
     right: 0;
     bottom: 20px;
 
-    background-color: #e9d75e;
+    background-color: #6b574b;
     border: 2px solid var(--black);
+    color:#F3ECE1;
 
     padding: 18px;
 
@@ -385,7 +386,7 @@ header nav a:hover {
 .marquee {
     overflow: hidden;
 
-    background-color: var(--orange);
+    background-color: #6b574b;
     color: var(--black);
 
     border-top: 1px solid var(--black);
@@ -406,7 +407,7 @@ header nav a:hover {
     font-weight: 900;
     letter-spacing: 2px;
     white-space: nowrap;
-
+    color: #F3ECE1;
     padding-right: 25px;
 }
 
