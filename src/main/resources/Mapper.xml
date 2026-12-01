@@ -111,4 +111,15 @@
     </select>
 
 
+    <!-- REVIEW -->
+
+    <!-- 1. 전체 리뷰 조회 -->
+    <select id="getAllReview" resultType="com.yj.secondproject.review.ReviewDTO">
+        SELECT r.r_id, r.u_id, r.r_title, r.r_content, r.r_created_at, r.r_updated_at, u.u_nickname
+        FROM REVIEW r JOIN USERS u ON r.u_id = u.u_id ORDER BY r.r_id DESC
+    </select>
+
+
+
+
 </mapper>

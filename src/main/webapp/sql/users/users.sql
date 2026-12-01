@@ -20,3 +20,4 @@ INSERT INTO USERS (u_id, u_login_id, u_password, u_nickname, u_email) VALUES (US
 INSERT INTO USERS (u_id, u_login_id, u_password, u_nickname, u_email) VALUES (USERS_SEQ.NEXTVAL, 'hk', 'hk1004', 'hk', 'hk@test.com');
 
 SELECT * FROM USERS;
+
