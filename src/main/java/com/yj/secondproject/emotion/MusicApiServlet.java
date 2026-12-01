@@ -205,7 +205,7 @@ public class MusicApiServlet extends HttpServlet {
             int status = connection.getResponseCode();
             if (status != HttpURLConnection.HTTP_OK) {
                 log(path + " upstream HTTP status: " + status);
-                response.sendError(502, "External API request failed");
+                response.sendError(status == 429 ? 429 : 502, "YouTube API HTTP " + status);
                 return;
             }
 

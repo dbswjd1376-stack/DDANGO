@@ -5,7 +5,137 @@ const player = document.getElementById("music-player");
 const playlists = document.getElementById("music-playlists");
 const playlistStatus = document.getElementById("playlist-status");
 
+const playlistDetail = document.getElementById("music-playlist-detail");
+const selectedPlaylist = document.getElementById("music-selected-playlist");
+const backToPlaylists = document.getElementById("music-back-to-playlists");
+let playlistRequest = 0;
+let openedCard;
+
+const playlistTitlePatterns = [
+    (mood) => mood + "이 머무는 밤",
+    (mood) => mood + "에 물드는 시간",
+    (mood) => mood + "을 닮은 산책",
+    (mood) => "혼자 듣는 " + mood,
+    (mood) => mood + "을 꺼내는 새벽",
+    (mood) => mood + "을 안고 걷는 길",
+    (mood) => mood + "이 번지는 창가",
+    (mood) => mood + "의 잔상",
+    (mood) => mood + "과 함께한 하루",
+    (mood) => mood + "을 담아 둔 노래",
+    (mood) => mood + "을 적어 둔 밤",
+    (mood) => mood + "이 남긴 온도"
+];
+const thumbnailStorageKey = "ddango.playlist-thumbnails.v1";
+const thumbnailMaxAge = 7 * 24 * 60 * 60 * 1000;
+
+function readPlaylistThumbnails() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(thumbnailStorageKey) || "[]");
+        return Array.isArray(saved) ? saved.filter((entry) =>
+            entry && Date.now() - entry.savedAt < thumbnailMaxAge
+            && entry.url?.startsWith("https://i.ytimg.com/")) : [];
+    } catch {
+        return [];
+    }
+}
+
+function setPlaylistCover(cover, urls) {
+    const choices = [...new Set(urls.filter((url) => url?.startsWith("https://")))];
+    cover.querySelector("img")?.remove();
+    if (!choices.length) return;
+
+    const image = document.createElement("img");
+    image.alt = "";
+    image.loading = "lazy";
+    image.addEventListener("error", () => {
+        choices.shift();
+        if (choices.length) image.src = choices[0];
+        else image.remove();
+    });
+    image.src = choices[0];
+    cover.appendChild(image);
+}
+
+function rememberPlaylistThumbnail(query, thumbnail) {
+    if (!thumbnail?.startsWith("https://i.ytimg.com/")) return;
+    const entries = readPlaylistThumbnails().filter((entry) => entry.query !== query);
+    entries.unshift({ query, url: thumbnail, savedAt: Date.now() });
+    try {
+        localStorage.setItem(thumbnailStorageKey, JSON.stringify(entries.slice(0, 60)));
+    } catch {
+        // The open card can still use the thumbnail when storage is unavailable.
+    }
+    music.querySelectorAll(".music-playlist-cover[data-track-query]").forEach((cover) => {
+        if (cover.dataset.trackQuery === query) {
+            setPlaylistCover(cover, [thumbnail, cover.dataset.fallbackCover]);
+        }
+    });
+}
+
+function displayPlaylist(playlist, moodCodes, genreCode, index) {
+    const moodLabel = moodCodes.slice(0, 2).map((code) => {
+        const button = moodButtons.find((candidate) => candidate.dataset.mood === code);
+        return button?.textContent.trim() || code;
+    }).join("과 ");
+    const genre = genreButtons.find((button) => button.dataset.genre === genreCode);
+    const slot = Number(playlist.displayOrder) || index + 1;
+    const generated = /^(?:[a-z-]+\s*\+\s*)*(?:[a-z-]+\s+)?(?:jpop|kpop|pop|hiphop|ballad)\s+\d{1,2}$/i
+        .test(playlist.title);
+    return {
+        ...playlist,
+        title: generated ? playlistTitlePatterns[(slot - 1) % playlistTitlePatterns.length](moodLabel) : playlist.title,
+        genreLabel: genre?.textContent.trim() || genreCode,
+        slot,
+        firstTrackQuery: playlist.firstArtist && playlist.firstTrackName
+            ? playlist.firstArtist + " " + playlist.firstTrackName : ""
+    };
+}
+
+function playlistCardContent(playlist) {
+    const cover = document.createElement("span");
+    cover.className = "music-playlist-cover";
+    cover.style.setProperty("--cover-hue", String((playlist.slot * 41 + 175) % 360));
+    cover.style.setProperty("--cover-angle", (110 + playlist.slot * 17) + "deg");
+    cover.setAttribute("aria-hidden", "true");
+    cover.dataset.trackQuery = playlist.firstTrackQuery;
+    cover.dataset.fallbackCover = playlist.coverUrl || "";
+
+    const cached = readPlaylistThumbnails().find((entry) => entry.query === playlist.firstTrackQuery);
+    setPlaylistCover(cover, [cached?.url, playlist.coverUrl]);
+
+    const title = document.createElement("strong");
+    title.className = "music-playlist-title";
+    title.textContent = playlist.title;
+
+    const genre = document.createElement("span");
+    genre.className = "music-playlist-genre";
+    genre.textContent = playlist.genreLabel;
+    return [cover, title, genre];
+}
+function closePlaylistDetail(restoreFocus = false) {
+    ++trackRequest;
+    ++playbackRequest;
+    activePlayback = undefined;
+    youtubePlayerReady?.then((youtube) => {
+        if (!activePlayback) youtube.pauseVideo();
+    });
+    player.hidden = true;
+    tracks.replaceChildren();
+    statusText.textContent = "";
+    playlistDetail.hidden = true;
+    selectedPlaylist.replaceChildren();
+    playlists.hidden = false;
+    playlistStatus.hidden = false;
+
+    if (restoreFocus) openedCard?.focus();
+    openedCard = undefined;
+}
+
+backToPlaylists.addEventListener("click", () => closePlaylistDetail(true));
+
 async function loadStoredPlaylists(moodCodes, genreCode) {
+    const request = ++playlistRequest;
+    closePlaylistDetail();
     playlists.replaceChildren();
     tracks.replaceChildren();
     statusText.textContent = "";
@@ -18,13 +148,25 @@ async function loadStoredPlaylists(moodCodes, genreCode) {
         moodCodes.forEach((code) => params.append("mood", code));
 
         const results = await fetchMusic("/db-playlists", params);
+        if (request !== playlistRequest) return;
 
-        for (const playlist of results) {
+        for (const [index, entry] of results.entries()) {
+            const playlist = displayPlaylist(entry, moodCodes, genreCode, index);
             const item = document.createElement("li");
             const button = document.createElement("button");
             button.type = "button";
-            button.textContent = playlist.title;
-            button.addEventListener("click", () => loadStoredTracks(playlist));
+            button.className = "music-playlist-card";
+            button.append(...playlistCardContent(playlist));
+            button.addEventListener("click", () => {
+                closePlaylistDetail();
+                openedCard = button;
+                selectedPlaylist.append(...playlistCardContent(playlist));
+                playlists.hidden = true;
+                playlistStatus.hidden = true;
+                playlistDetail.hidden = false;
+                backToPlaylists.focus();
+                loadStoredTracks(playlist);
+            });
             item.appendChild(button);
             playlists.appendChild(item);
         }
@@ -33,7 +175,7 @@ async function loadStoredPlaylists(moodCodes, genreCode) {
             ? "플리를 선택해 주세요."
             : "이 감정과 장르 조합으로 저장된 플리가 없어요.";
     } catch (error) {
-        playlistStatus.textContent = error.message;
+        if (request === playlistRequest) playlistStatus.textContent = error.message;
     }
 }
 
@@ -263,9 +405,30 @@ const resetButton = document.getElementById("reset-music-filters");
 const filterStatus = document.getElementById("music-filter-status");
 const playlistQuery = document.getElementById("music-playlist-query");
 
-let nextPairIndex = 0;
+const excludedMoods = document.getElementById("excluded-moods");
+const excludedMoodButtons = document.getElementById("excluded-mood-buttons");
+
+function renderExcludedMoods() {
+    excludedMoodButtons.replaceChildren();
+    for (const mood of moodButtons.filter((button) => button.hidden)) {
+        const restore = document.createElement("button");
+        restore.type = "button";
+        restore.textContent = "+ " + mood.textContent.trim();
+        restore.setAttribute("aria-label", mood.textContent.trim() + " 다시 넣기");
+        restore.addEventListener("click", () => {
+            mood.hidden = false;
+            mood.setAttribute("aria-pressed", "true");
+            resetRecommendations();
+            updateRemaining();
+            mood.focus();
+        });
+        excludedMoodButtons.appendChild(restore);
+    }
+    excludedMoods.hidden = !excludedMoodButtons.childElementCount;
+}
 
 function updateRemaining() {
+    renderExcludedMoods();
     // hidden이 false인 버튼만 아직 남아 있는 후보
     const moodCount = moodButtons.filter((button) => !button.hidden).length;
     const genreCount = genreButtons.filter((button) => !button.hidden).length;
@@ -275,6 +438,8 @@ function updateRemaining() {
 }
 
 function resetRecommendations() {
+    ++playlistRequest;
+    closePlaylistDetail();
     // 후보가 달라지면 새 조합의 첫 번째부터 추천
     tracks.replaceChildren();
     statusText.textContent = "";
@@ -296,6 +461,7 @@ function registerExclusion(buttons, label) {
             }
 
             button.hidden = true;
+            button.setAttribute("aria-pressed", "false");
             resetRecommendations();
             updateRemaining();
         });
@@ -308,8 +474,9 @@ registerExclusion(genreButtons, "장르");
 resetButton.addEventListener("click", () => {
     [...moodButtons, ...genreButtons].forEach((button) => {
         button.hidden = false;
+        button.setAttribute("aria-pressed", "true");
     });
-    
+
     targetMood.value = "";
     targetMoodPanel.hidden = true;
     targetMoodButton.setAttribute("aria-expanded", "false");
@@ -337,48 +504,111 @@ recommendButton.addEventListener("click", async () => {
 });
 
 updateRemaining();
+
 let playbackRequest = 0;
+let youtubeApiReady;
+let youtubePlayerReady;
+let activePlayback;
+const videoSearches = new Map();
 
-async function playFromTrack(songs, startIndex) {
-    // 다른 곡을 누르면 이전 검색 결과가 플레이어를 덮어쓰지 않게
+function getYouTubeApi() {
+    if (window.YT?.Player) return Promise.resolve();
+    if (!youtubeApiReady) {
+        youtubeApiReady = new Promise((resolve, reject) => {
+            const previous = window.onYouTubeIframeAPIReady;
+            window.onYouTubeIframeAPIReady = () => {
+                resolve();
+                if (typeof previous === "function") previous();
+            };
+            const script = document.createElement("script");
+            script.src = "https://www.youtube.com/iframe_api";
+            script.onerror = () => {
+                script.remove();
+                reject(new Error("YouTube 플레이어를 불러오지 못했어요."));
+            };
+            document.head.appendChild(script);
+        }).catch((error) => {
+            youtubeApiReady = undefined;
+            throw error;
+        });
+    }
+    return youtubeApiReady;
+}
+
+function searchVideo(song) {
+    const query = song.artist.name + " " + song.name;
+    if (!videoSearches.has(query)) {
+        const search = fetchMusic("/video", { q: query })
+            .then((data) => {
+                const video = data.items?.[0];
+                const id = video?.id?.videoId;
+                const thumbs = video?.snippet?.thumbnails;
+                rememberPlaylistThumbnail(query,
+                    thumbs?.high?.url || thumbs?.medium?.url || thumbs?.default?.url);
+                if (!id) throw new Error("이 곡의 재생 가능한 영상을 찾지 못했어요.");
+                return id;
+            })
+            .catch((error) => {
+                videoSearches.delete(query);
+                throw error;
+            });
+        videoSearches.set(query, search);
+    }
+    return videoSearches.get(query);
+}
+
+function getPlaybackPlayer(videoId) {
+    if (!youtubePlayerReady) {
+        const params = new URLSearchParams({
+            enablejsapi: "1",
+            origin: location.origin
+        });
+        player.allow = "autoplay; encrypted-media";
+        player.src = "https://www.youtube.com/embed/" + encodeURIComponent(videoId) + "?" + params;
+        player.hidden = false;
+        youtubePlayerReady = new Promise((resolve) => {
+            new window.YT.Player(player, {
+                events: {
+                    onReady: (event) => resolve(event.target),
+                    onStateChange: (event) => {
+                        if (event.data !== window.YT.PlayerState.ENDED || !activePlayback) return;
+                        const { songs, index } = activePlayback;
+                        playFromTrack(songs, index + 1);
+                    },
+                    onAutoplayBlocked: () => {
+                        if (activePlayback) statusText.textContent = "플레이어에서 ▶를 눌러 주세요.";
+                    }
+                }
+            });
+        });
+    }
+    return youtubePlayerReady;
+}
+
+async function playFromTrack(songs, index) {
     const request = ++playbackRequest;
-    statusText.textContent = "재생할 영상들을 찾는 중…";
+    activePlayback = undefined;
+    if (index >= songs.length) {
+        statusText.textContent = "플레이리스트 재생이 끝났어요.";
+        return;
+    }
 
+    statusText.textContent = "재생할 영상을 찾는 중…";
     try {
-        const videoIds = [];
-
-        for (const song of songs.slice(startIndex)) {
-            if (request !== playbackRequest) return;
-
-            const query = song.artist.name + " " + song.name;
-            const data = await fetchMusic("/video", { q: query });
-            const videoId = data.items?.[0]?.id?.videoId;
-
-            if (videoId) videoIds.push(videoId);
-        }
-
+        const song = songs[index];
+        const [, videoId] = await Promise.all([getYouTubeApi(), searchVideo(song)]);
+        if (request !== playbackRequest) return;
+        player.hidden = false;
+        const youtube = await getPlaybackPlayer(videoId);
         if (request !== playbackRequest) return;
 
-        if (!videoIds.length) {
-            statusText.textContent = "재생 가능한 영상을 찾지 못했어요.";
-            return;
-        }
-
-        const [firstVideo, ...nextVideos] = videoIds;
-        const params = new URLSearchParams();
-
-        // 첫 곡은 URL에, 이후 곡은 playlist 파라미터에 순서대로
-        if (nextVideos.length) {
-            params.set("playlist", nextVideos.join(","));
-        }
-
-        player.src = "https://www.youtube.com/embed/"
-            + encodeURIComponent(firstVideo) + "?" + params.toString();
-        player.hidden = false;
-        statusText.textContent = "▶를 누르면 준비된 " + videoIds.length + "곡이 순서대로 재생돼요.";
+        activePlayback = { songs, index };
+        youtube.loadVideoById(videoId);
+        statusText.textContent = song.name + " — " + song.artist.name;
     } catch (error) {
         if (request === playbackRequest) {
-            statusText.textContent = "재생 목록을 준비하지 못했어요. " + error.message;
+            statusText.textContent = "재생을 시작하지 못했어요. " + error.message;
         }
     }
 }
+

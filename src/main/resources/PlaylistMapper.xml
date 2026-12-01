@@ -7,9 +7,16 @@
 
     <select id="findPlaylists" resultType="map">
         SELECT p.PLAYLIST_ID AS "playlistId",
-        p.TITLE AS "title"
+        p.TITLE AS "title",
+        p.DISPLAY_ORDER AS "displayOrder",
+        t.TRACK_NAME AS "firstTrackName",
+        t.ARTIST_NAME AS "firstArtist",
+        CASE WHEN t.IMAGE_URL NOT LIKE '%2a96cbd8b46e442fc41c2b86b821562f%'
+             THEN t.IMAGE_URL END AS "coverUrl"
         FROM COMBINATION c
         JOIN REC_PLAYLIST p ON p.COMBINATION_ID = c.COMBINATION_ID
+        LEFT JOIN REC_PLAYLIST_TRACK t
+          ON t.PLAYLIST_ID = p.PLAYLIST_ID AND t.TRACK_ORDER = 1
         WHERE c.GENRE_CODE = #{genre}
         AND (
         SELECT COUNT(*)
@@ -27,7 +34,7 @@
         </foreach>
         ) = #{moodCount}
         ORDER BY p.DISPLAY_ORDER, p.PLAYLIST_ID
-        FETCH FIRST 10 ROWS ONLY
+        FETCH FIRST 12 ROWS ONLY
     </select>
 
     <select id="findTracks" resultType="map">
