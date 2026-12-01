@@ -1343,6 +1343,8 @@ a {
 .search-buttons {
     margin-top: 15px;
     gap: 9px;
+    display: flex;
+    flex-wrap: wrap;
 }
 
 .search-submit,
@@ -1412,4 +1414,18 @@ a {
     .result-section {
         padding: 20px 17px;
     }
+}
+/* 감정 분석 중 안내 문구 */
+#moodLoading {
+    display: none;
+    width: 100%;
+    flex-basis: 100%;
+    box-sizing: border-box;
+
+    text-align: center;
+    margin: 12px 0 0;
+    padding: 10px 0;
+
+    font-size: 13px;
+    color: #8b8175;
 }

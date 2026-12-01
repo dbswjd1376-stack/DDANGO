@@ -3,6 +3,14 @@
 let currentMoods = [];
 
 
+// 처음 접속했을 때 감정 분석 영역 숨기기
+document.querySelector(".mood-section").style.display = "none";
+
+
+// 처음 접속했을 때 분석 중 안내 문구 숨기기
+document.getElementById("moodLoading").style.display = "none";
+
+
 // 추천 방식 선택
 function selectMode(mode, button) {
 
@@ -55,10 +63,20 @@ document.getElementById("searchForm").addEventListener("submit", function(event)
     const form = this;
     const params = new URLSearchParams(new FormData(form));
 
+    const title = document.getElementById("bookTitle").value.trim();
+
     // 이전 감정 및 플리 결과 초기화
     currentMoods = [];
 
     document.getElementById("moodResult").innerHTML = "";
+
+    // 새로운 분석 전 감정 영역 숨기기
+    document.querySelector(".mood-section").style.display = "none";
+
+    // 분석 중 안내 문구 초기화
+    document.getElementById("moodLoading").style.display = "none";
+
+    // 이전 플리 결과 숨기기
     document.getElementById("playlistBox").style.display = "none";
     document.getElementById("playlistMsg").textContent = "";
     document.getElementById("playlistList").innerHTML = "";
@@ -78,7 +96,7 @@ document.getElementById("searchForm").addEventListener("submit", function(event)
         });
 
     // 2) 감정 분석
-    loadMood(document.getElementById("bookTitle").value.trim());
+    loadMood(title);
 });
 
 
@@ -87,22 +105,28 @@ function loadMood(title) {
 
     const box = document.getElementById("moodResult");
     const playlistBox = document.getElementById("playlistBox");
+    const moodSection = document.querySelector(".mood-section");
+    const loading = document.getElementById("moodLoading");
 
     // 이전 감정 초기화
     currentMoods = [];
 
     if (!title) {
         box.innerHTML = "";
+        loading.style.display = "none";
+        moodSection.style.display = "none";
         playlistBox.style.display = "none";
-        loadPlaylist();
         return;
     }
 
-    // 이전 플리 결과 삭제
+    // 분석 중에는 03, 04 영역 숨기기
+    moodSection.style.display = "none";
     playlistBox.style.display = "none";
-    loadPlaylist();
 
-    box.textContent = "책의 분위기를 분석하고 있어요... (최대 30초 정도 걸려요)";
+    // 분석 중 안내 문구는 검색 버튼 아래에 표시
+    loading.textContent =
+        "책의 분위기를 분석하고 있어요... (최대 30초 정도 걸려요)";
+    loading.style.display = "block";
 
     // 주소를 form.action 기준으로 만들어 contextPath 문제를 피함
     const base = document.getElementById("searchForm").action
@@ -111,6 +135,7 @@ function loadMood(title) {
     fetch(base + "/ai/mood?title=" + encodeURIComponent(title))
         .then(function(res) {
 
+            // 기존 API 응답 처리 방식 유지
             return res.json().then(function(data) {
                 return {
                     ok: res.ok,
@@ -120,14 +145,24 @@ function loadMood(title) {
         })
         .then(function(r) {
 
+            // 분석이 끝났으므로 로딩 문구 숨기기
+            loading.style.display = "none";
+
             if (!r.ok) {
+
+                // 오류 내용은 크림색 결과 영역에 표시
+                moodSection.style.display = "block";
                 box.textContent = r.data.error || "감정 분석에 실패했어요.";
+
                 playlistBox.style.display = "none";
                 return;
             }
 
             if (!Array.isArray(r.data) || r.data.length === 0) {
+
+                moodSection.style.display = "block";
                 box.textContent = "어울리는 감정을 찾지 못했어요.";
+
                 playlistBox.style.display = "none";
                 return;
             }
@@ -150,20 +185,24 @@ function loadMood(title) {
                 return m.eng;
             });
 
-            // 감정 분석이 끝났으므로 플리 영역 표시
-            playlistBox.style.display = "block";
+            // 감정 분석 성공 후 03 MOOD 표시
+            moodSection.style.display = "block";
 
             // 분석된 감정으로 플리 검색
             loadPlaylist();
+
         })
         .catch(function(error) {
 
+            // 분석 실패 시 로딩 문구 숨기기
+            loading.style.display = "none";
+
+            // 오류 메시지는 감정 결과 영역에 표시
+            moodSection.style.display = "block";
             box.textContent = "감정 분석에 실패했어요.";
 
             currentMoods = [];
             playlistBox.style.display = "none";
-
-            loadPlaylist();
 
             console.log("감정 분석 오류 : ", error);
         });
@@ -248,6 +287,7 @@ function loadPlaylist() {
         return;
     }
 
+    // 감정 분석 성공 후 장르 영역 표시
     box.style.display = "block";
     msg.textContent = "저장된 플리를 찾는 중…";
 
@@ -352,6 +392,12 @@ function resetSearch() {
     // 검색 결과 + 감정 분석 결과 삭제
     document.getElementById("searchResult").innerHTML = "";
     document.getElementById("moodResult").innerHTML = "";
+
+    // 분석 중 안내 문구 숨기기
+    document.getElementById("moodLoading").style.display = "none";
+
+    // 감정 분석 영역 숨기기
+    document.querySelector(".mood-section").style.display = "none";
 
     // 감정 코드 초기화
     currentMoods = [];

@@ -77,10 +77,6 @@
                 <div class="section-heading">
                     <span class="section-label">01 / BOOK</span>
                     <h2>어떤 책을 읽고 있나요?</h2>
-                    <p class="section-description">
-                        도서 제목을 입력해 주세요.
-                        마음에 남은 문장은 선택 사항이에요.
-                    </p>
                 </div>
 
 
@@ -198,8 +194,14 @@
                         onclick="resetSearch()">
                     선택 초기화
                 </button>
+<br>
+                <!-- 분석 중 안내 문구 전용 -->
+                <p id="moodLoading" style="display: none;">
+                    책의 분위기를 분석하고 있어요... (최대 30초 정도 걸려요)
+                </p>
 
             </div>
+
 
         </form>
 
@@ -223,9 +225,12 @@
 
 
         <div class="mood-example">
+
             <span class="sub-label">AI 감정 추천</span>
-        <!-- 기존 AI 감정 결과 출력 위치 -->
-        <div id="moodResult"></div>
+
+            <!-- 실제 AI 감정 분석 결과 출력 위치 -->
+            <div id="moodResult" class="mood-tags"></div>
+
 
         </div>
 
@@ -255,10 +260,6 @@
             <span class="section-label">04 / GENRE</span>
 
             <h2>어떤 장르로 들을까요?</h2>
-
-            <p class="section-description">
-                원하는 음악 장르를 선택해 주세요.
-            </p>
 
         </div>
 
