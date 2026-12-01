@@ -105,10 +105,12 @@ function loadMood(title) {
     box.textContent = "책의 분위기를 분석하고 있어요... (최대 30초 정도 걸려요)";
 
     // 주소를 form.action 기준으로 만들어 contextPath 문제를 피함
-    const base = document.getElementById("searchForm").action.replace("/book-search", "");
+    const base = document.getElementById("searchForm").action
+        .replace("/book-search", "");
 
     fetch(base + "/ai/mood?title=" + encodeURIComponent(title))
         .then(function(res) {
+
             return res.json().then(function(data) {
                 return {
                     ok: res.ok,
@@ -177,14 +179,47 @@ function musicApi(path, params) {
     const base = document.getElementById("searchForm").action
         .replace("/book-search", "");
 
-    return fetch(base + "/api/music" + path + "?" + params.toString())
+    const url = base + "/api/music" + path + "?" + params.toString();
+
+    console.log("음악 API 요청 주소:", url);
+
+    return fetch(url)
         .then(function(res) {
 
-            if (!res.ok) {
-                throw new Error("요청 실패 (HTTP " + res.status + ")");
-            }
+            // 응답 내용을 먼저 문자열로 읽기
+            return res.text().then(function(body) {
 
-            return res.json();
+                // HTTP 오류가 발생한 경우
+                if (!res.ok) {
+
+                    console.error("음악 API HTTP 오류:", res.status);
+                    console.error("서버 응답 내용:", body);
+
+                    let detail = body;
+
+                    // 서버 응답이 JSON이면 error 또는 message 추출
+                    try {
+                        const errorData = JSON.parse(body);
+
+                        detail = errorData.error || errorData.message || body;
+
+                    } catch (e) {
+                        // JSON이 아니면 원래 응답 내용 사용
+                    }
+
+                    throw new Error(
+                        "요청 실패 (HTTP " + res.status + "): " + detail
+                    );
+                }
+
+                // 정상 응답 JSON 변환
+                try {
+                    return JSON.parse(body);
+                } catch (e) {
+                    console.error("JSON 변환 오류:", body);
+                    throw new Error("서버 응답을 JSON으로 변환할 수 없어요.");
+                }
+            });
         });
 }
 
@@ -301,7 +336,11 @@ function loadTracks(playlist) {
 
 
 // 장르를 변경하면 같은 감정으로 플리 다시 검색
-document.getElementById("genreSelect").addEventListener("change", loadPlaylist);
+const genreSelect = document.getElementById("genreSelect");
+
+if (genreSelect) {
+    genreSelect.addEventListener("change", loadPlaylist);
+}
 
 
 // 초기화 버튼 클릭 시 실행
