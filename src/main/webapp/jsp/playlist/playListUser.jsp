@@ -2,6 +2,8 @@
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 
+<script defer src="/js/playlist/playListUser.js"></script>
+
 <section class="music-section playlist-page">
     <div class="section-top">
         <div>
@@ -22,7 +24,7 @@
             <div class="playlist-grid">
                 <c:forEach items="${playLists}" var="p">
                     <article class="playlist" data-id="${p.p_id}" data-title="${p.p_name}">
-                        <div class="cover cover-peach has-image">
+                        <div class="cover cover-peach has-image" onclick="location.href='plDetail-c?p_id=${p.p_id}'">
                             <c:if test="${not empty p.p_img}">
                                 <img class="cover-img" src="${p.p_img}" alt="${p.p_name}">
                             </c:if>
@@ -36,8 +38,16 @@
                         <h3><c:out value="${p.p_name}" /></h3>
                         <p class="playlist-desc"><c:out value="${p.p_desc}" /></p>
                         <p class="playlist-meta">
-                            @<c:out value="${p.u_id}" /> ·
+                            @<c:out value="${sessionScope.loginUser.u_nickname}" /> ·
                             <fmt:formatDate value="${p.p_date}" pattern="yyyy.MM.dd" />
+                            <div>
+
+                        <button onclick="updatePlayList('${p.p_id}')">수정하기</button>
+
+                        <button onclick="delPlayList('${p.p_id}')">삭제하기</button>
+
+
+                    </div>
                         </p>
                     </article>
                 </c:forEach>

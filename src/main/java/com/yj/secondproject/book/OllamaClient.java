@@ -11,7 +11,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 
 public class OllamaClient {
-    private static final String URL = "http://192.168.1.146:11434/api/chat";
+    private static final String URL = "http://192.168.1.145:11434/api/chat";
     private static final String MODEL = "qwen2.5:7b";
     private final HttpClient http = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(5)).build();
@@ -26,6 +26,7 @@ public class OllamaClient {
 
         JsonObject options = new JsonObject();
         options.addProperty("temperature", 0.2);
+        options.addProperty("num_ctx", 8192); // 본문 한도 늘리기용
 
         JsonObject body = new JsonObject();
         body.addProperty("model", MODEL);

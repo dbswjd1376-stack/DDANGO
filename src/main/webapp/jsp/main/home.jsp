@@ -1,4 +1,5 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 
     <section class="hero">
@@ -27,7 +28,8 @@
             <div class="record">
                 <div class="record-center">딴거!</div>
             </div>
-            <span class="record-sticker">NEW<br>MOOD!</span>
+            <span class="record-sticker" id="ajax-test">NEW<br>MOOD!</span>
+            <script src="/js/test.js"></script>
         </div>
     </section>
 
@@ -50,41 +52,23 @@
         </div>
 
         <div class="playlist-grid">
-            <article class="playlist featured"
-                     data-title="퇴근길, 애매한 기분">
-                <div class="cover cover-peach">
-                    <span class="tag">EDITOR'S PICK</span>
-                    <strong class="cover-word">오늘은<br>그냥.</strong>
-                    <span class="cover-bottom">VOL. 001 / 12 TRACKS</span>
-                    <button class="play-circle" aria-label="플리 보기">▶</button>
-                </div>
-                <h3>퇴근길, 애매한 기분</h3>
-                <p>인디 · 어쿠스틱 · 12곡</p>
-            </article>
-
-            <article class="playlist"
-                     data-title="비 오는 날 창가">
-                <div class="cover cover-blue">
-                    <span class="tag">EDITOR'S PICK</span>
-                    <strong class="cover-word">비의<br>온도</strong>
-                    <span class="cover-bottom">VOL. 002</span>
-                    <button class="play-circle" aria-label="플리 보기">▶</button>
-                </div>
-                <h3>비 오는 날 창가</h3>
-                <p>로파이 · 15곡</p>
-            </article>
-
-            <article class="playlist"
-                     data-title="새벽 세 시의 잔상">
-                <div class="cover cover-purple">
-                    <span class="tag">EDITOR'S PICK</span>
-                    <strong class="cover-word">03:00<br>AM</strong>
-                    <span class="cover-bottom">VOL. 003</span>
-                    <button class="play-circle" aria-label="플리 보기">▶</button>
-                </div>
-                <h3>새벽 세 시의 잔상</h3>
-                <p>R&B · 14곡</p>
-            </article>
+            <c:forEach items="${editorPlayLists}" var="p">
+                <article class="playlist" data-id="${p.p_id}" data-title="${p.p_name}">
+                    <div class="cover cover-peach has-image">
+                        <c:if test="${not empty p.p_img}">
+                            <img class="cover-img" src="${p.p_img}" alt="${p.p_name}">
+                        </c:if>
+                        <span class="tag">EDITOR'S PICK</span>
+                        <span class="cover-bottom">NO. ${p.p_id}</span>
+                        <button class="play-circle" aria-label="플리 보기">▶</button>
+                    </div>
+                    <h3><c:out value="${p.p_name}" /></h3>
+                    <p class="playlist-desc"><c:out value="${p.p_desc}" /></p>
+                    <p class="playlist-meta">
+                        <fmt:formatDate value="${p.p_date}" pattern="yyyy.MM.dd" />
+                    </p>
+                </article>
+            </c:forEach>
         </div>
     </section>
 
@@ -106,43 +90,27 @@
                 <h2>남의 취향도 꽤 괜찮아.</h2>
                 <p>누군가의 하루가 담긴 플레이리스트.</p>
             </div>
-            <button class="more" onclick="comingSoon()">모두 보기 ↗</button>
+            <button class="more" onclick="location.href='${pageContext.request.contextPath}/pl-c'">모두 보기 ↗</button>
         </div>
 
         <div class="playlist-grid">
-            <article class="playlist" data-title="혼자 걷는 밤 산책">
-                <div class="cover cover-red">
-                    <span class="tag">USER MIX</span>
-                    <strong class="cover-word">혼자<br>걷기</strong>
-                    <span class="cover-bottom">BY @밤산책</span>
-                    <button class="play-circle" aria-label="플리 보기">▶</button>
-                </div>
-                <h3>혼자 걷는 밤 산책</h3>
-                <p>@밤산책 · 9곡</p>
-            </article>
-
-            <article class="playlist" data-title="시험 끝나고 첫 주말">
-                <div class="cover cover-yellow">
-                    <span class="tag">USER MIX</span>
-                    <strong class="cover-word">드디어<br>끝!</strong>
-                    <span class="cover-bottom">BY @금요일</span>
-                    <button class="play-circle" aria-label="플리 보기">▶</button>
-                </div>
-                <h3>시험 끝나고 첫 주말</h3>
-                <p>@금요일 · 18곡</p>
-            </article>
-
-            <article class="playlist featured"
-                     data-title="카페에서 책 읽을 때">
-                <div class="cover cover-mint">
-                    <span class="tag">USER MIX</span>
-                    <strong class="cover-word">책 한 권,<br>노래 한 곡.</strong>
-                    <span class="cover-bottom">BY @책갈피</span>
-                    <button class="play-circle" aria-label="플리 보기">▶</button>
-                </div>
-                <h3>카페에서 책 읽을 때</h3>
-                <p>@책갈피 · 13곡</p>
-            </article>
+            <c:forEach items="${randomPlayLists}" var="p">
+                <article class="playlist" data-id="${p.p_id}" data-title="${p.p_name}">
+                    <div class="cover cover-red has-image">
+                        <c:if test="${not empty p.p_img}">
+                            <img class="cover-img" src="${p.p_img}" alt="${p.p_name}">
+                        </c:if>
+                        <span class="tag">USER MIX</span>
+                        <span class="cover-bottom">NO. ${p.p_id}</span>
+                        <button class="play-circle" aria-label="플리 보기">▶</button>
+                    </div>
+                    <h3><c:out value="${p.p_name}" /></h3>
+                    <p class="playlist-desc"><c:out value="${p.p_desc}" /></p>
+                    <p class="playlist-meta">
+                        <fmt:formatDate value="${p.p_date}" pattern="yyyy.MM.dd" />
+                    </p>
+                </article>
+            </c:forEach>
         </div>
     </section>
 
