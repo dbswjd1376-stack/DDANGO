@@ -17,7 +17,7 @@
 <header class="header">
     <div class="header-inner">
 
-        <a href="${pageContext.request.contextPath}/index.jsp" class="logo">
+        <a href="/main" class="logo">
             DDANGO <span>●●●●</span>
         </a>
 
@@ -26,187 +26,287 @@
             <a href="#" class="nav-btn active">도서로 노래 추천</a>
         </nav>
 
-        <div class="header-account">
-            <button type="button" onclick="alert('로그인 기능은 추후 연결 예정입니다.')">
-                로그인
-            </button>
-            <button type="button" class="signup"
-                    onclick="alert('회원가입 기능은 추후 연결 예정입니다.')">
-                회원가입
-            </button>
-        </div>
-
     </div>
 </header>
 
-
 <main class="page-container">
 
-    <!-- 상단 2단 레이아웃 -->
-    <div class="top-layout">
+    <!-- 페이지 소개 -->
+    <section class="intro-area">
 
-        <!-- 왼쪽 소개 영역 -->
-        <aside class="intro-area">
+        <span class="intro-label">BOOK TO MUSIC</span>
 
-            <span class="intro-label">YOUR READING SPACE</span>
+        <h1>
+            책의 분위기를<br>
+            <span>음악으로 듣다.</span>
+        </h1>
 
-            <h1>
-                책의 분위기를<br>
-                <span>음악으로 듣다.</span>
-            </h1>
+        <p class="intro-description">
+            책 속에 남은 감정을 찾아,<br>
+            나만의 플레이리스트를 만들어 보세요.
+        </p>
 
-            <p class="intro-description">
-                제목이나 마음에 남은 문장을 적어 주세요.<br>
-                이야기의 분위기에 어울리는 음악을 찾아드려요.
-            </p>
+    </section>
 
-            <!-- 그라데이션 이미지 영역 -->
-            <div class="intro-art"></div>
 
-            <!-- 기존 JOURNEY 기능 유지 -->
-            <div class="journey">
+    <!-- YOUR BOOK JOURNEY -->
+    <section class="journey">
 
-                <h2>YOUR BOOK JOURNEY</h2>
+        <div class="journey-heading">
+            <span class="section-label">YOUR BOOK JOURNEY</span>
+            <span class="journey-number">01 — 04</span>
+        </div>
 
-                <p id="journeyText">
-                    책 선택 전 → 전체 플리
+        <p id="journeyText">
+            책 선택 전 → 전체 플리
+        </p>
+
+    </section>
+
+
+    <!-- 추천 입력 영역 -->
+    <section class="recommend-container">
+
+        <form id="searchForm"
+              action="${pageContext.request.contextPath}/book-search"
+              method="get">
+
+            <!-- 01 BOOK -->
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <span class="section-label">01 / BOOK</span>
+                    <h2>어떤 책을 읽고 있나요?</h2>
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="bookTitle">
+                        도서 제목 <span>필수</span>
+                    </label>
+
+                    <input type="text"
+                           name="keyword"
+                           id="bookTitle"
+                           placeholder="예: 운수 좋은 날"
+                           required>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="bookQuote">
+                        도서 문구 <span>선택 사항</span>
+                    </label>
+
+                    <textarea name="quote"
+                              id="bookQuote"
+                              placeholder="마음에 남은 문장을 입력해주세요."></textarea>
+
+                    <p class="input-notice">
+                        DB에 없는 책은 입력한 문구를 중심으로 감정을 분석해요.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <hr class="section-divider">
+
+
+            <!-- 02 MODE -->
+            <section class="form-section mode-section">
+
+                <div class="section-heading">
+                    <span class="section-label">02 / MODE</span>
+                    <h2>어떤 방식으로 추천받을까요?</h2>
+                </div>
+
+
+                <input type="hidden"
+                       name="mode"
+                       id="mode"
+                       value="all">
+
+
+                <div class="mode-buttons">
+
+                    <button type="button"
+                            class="mode-btn active"
+                            onclick="selectMode('all', this)">
+
+                        <span class="mode-number">01</span>
+                        <strong>전체 플리</strong>
+
+                        <small>
+                            책 전체의 분위기
+                        </small>
+
+                    </button>
+
+
+                    <button type="button"
+                            class="mode-btn"
+                            onclick="selectMode('chapter', this)">
+
+                        <span class="mode-number">02</span>
+                        <strong>챕터별 맞춤 플리</strong>
+
+                        <small>
+                            챕터마다 달라지는 분위기
+                        </small>
+
+                    </button>
+
+                </div>
+
+
+                <div class="supported-books">
+
+                    <h3>챕터별 추천 지원 도서</h3>
+
+                    <ul class="book-list">
+                        <li>변신</li>
+                        <li>지킬 박사와 하이드</li>
+                    </ul>
+
+                    <p class="input-notice">
+                        목록에 없는 책은 전체 플리로 추천할 수 있어요.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- 검색 버튼 -->
+            <div class="search-buttons">
+
+                <button type="submit" class="search-submit">
+                    감정 분석하기
+                </button>
+
+                <button type="button"
+                        class="search-reset"
+                        onclick="resetSearch()">
+                    선택 초기화
+                </button>
+<br>
+                <!-- 분석 중 안내 문구 전용 -->
+                <p id="moodLoading" style="display: none;">
+                    책의 분위기를 분석하고 있어요... (최대 30초 정도 걸려요)
                 </p>
 
             </div>
 
-        </aside>
+
+        </form>
+
+    </section>
 
 
-        <!-- 오른쪽 도서 검색 영역 -->
-        <section class="search-panel">
+    <!-- 03 MOOD -->
+    <section class="result-section mood-section">
 
-            <form id="searchForm"
-                  action="${pageContext.request.contextPath}/book-search"
-                  method="get">
+        <div class="section-heading">
 
-                <!-- 01 BOOK -->
-                <div class="form-section">
+            <span class="section-label">03 / MOOD</span>
 
-                    <span class="section-label">01 / BOOK</span>
+            <h2>AI가 감정을 분석했어요</h2>
 
-                    <h2>어떤 책을 읽고 있나요?</h2>
+            <p class="section-description">
+                책에서 느껴지는 분위기를 확인하고 원하는 감정을 선택해 보세요.
+            </p>
 
-                    <p class="section-description">
-                        도서 제목을 입력해 주세요. 마음에 남은 문장은 선택이에요.
-                    </p>
-
-                    <div class="input-group">
-
-                        <label for="bookTitle">
-                            도서 제목 <span>(필수)</span>
-                        </label>
-
-                        <input type="text"
-                               name="keyword"
-                               id="bookTitle"
-                               placeholder="도서 제목을 입력해주세요."
-                               required>
-
-                    </div>
-
-                    <div class="input-group">
-
-                        <label for="bookQuote">
-                            도서 문구 <span>(선택 사항)</span>
-                        </label>
-
-                        <textarea name="quote"
-                                  id="bookQuote"
-                                  placeholder="마음에 남은 문장을 입력해주세요."></textarea>
-
-                    </div>
-
-                </div>
+        </div>
 
 
-                <hr class="section-divider">
+        <div class="mood-example">
+
+            <span class="sub-label">AI 감정 추천</span>
+
+            <!-- 실제 AI 감정 분석 결과 출력 위치 -->
+            <div id="moodResult" class="mood-tags"></div>
 
 
-                <!-- 02 MODE -->
-                <div class="form-section mode-section">
-
-                    <span class="section-label">02 / MODE</span>
-
-                    <h2>어떤 방식으로 추천받을까요?</h2>
-
-                    <input type="hidden"
-                           name="mode"
-                           id="mode"
-                           value="all">
-
-                    <div class="mode-buttons">
-
-                        <button type="button"
-                                class="mode-btn active"
-                                onclick="selectMode('all', this)">
-
-                            <strong>플리 추천</strong>
-
-                            <small>
-                                책 전체의 분위기에 어울리는 플레이리스트
-                            </small>
-
-                        </button>
+        </div>
 
 
-                        <button type="button"
-                                class="mode-btn"
-                                onclick="selectMode('chapter', this)">
+        <div class="mood-custom">
 
-                            <strong>챕터별 맞춤 플리</strong>
+            <h3>원하는 분위기로 바꿔볼까요?</h3>
 
-                            <small>
-                                챕터마다 달라지는 분위기에 맞춘 플레이리스트
-                            </small>
+            <div class="mood-options">
+                <span class="mood-option active">AI 기본 추천</span>
+                <span class="mood-option">추천2</span>
+                <span class="mood-option">추천3</span>
+            </div>
 
-                        </button>
+        </div>
 
-                    </div>
-
-                    <p class="mode-notice">
-                        챕터별 맞춤 플리는 챕터 정보가 있는 책에서만 제공돼요.
-                    </p>
-
-                </div>
+    </section>
 
 
-                <!-- 검색 버튼 -->
-                <div class="search-buttons">
+    <!-- 04 GENRE + PLAYLIST -->
+    <section id="playlistBox"
+             class="result-section playlist-section"
+             style="display: none;">
 
-                    <button type="submit" class="search-submit">
-                        찾기
-                    </button>
+        <div class="section-heading">
 
-                    <button type="button"
-                            class="search-reset"
-                            onclick="resetSearch()">
-                        선택 초기화
-                    </button>
+            <span class="section-label">04 / GENRE</span>
 
-                </div>
+            <h2>어떤 장르로 들을까요?</h2>
 
-            </form>
-
-        </section>
-
-    </div>
+        </div>
 
 
-    <!-- 감정 분석 결과 (AI) -->
-    <div id="moodResult"></div>
+        <div class="genre-area">
 
-    <!-- 검색 결과 -->
-    <div id="searchResult"></div>
-    
+            <select id="genreSelect">
+                <option value="pop" selected>팝송</option>
+                <option value="jpop">J-pop</option>
+                <option value="kpop">K-pop</option>
+                <option value="hiphop">힙합</option>
+                <option value="ballad">발라드</option>
+            </select>
 
-    <!-- 검색 결과 -->
-    <div id="searchResult"></div>
+        </div>
 
+
+        <p class="input-notice">
+            장르를 변경하면 선택한 감정은 유지하고
+            해당 장르의 플리를 다시 검색해요.
+        </p>
+
+
+        <div class="playlist-area">
+
+            <p id="playlistMsg"></p>
+
+            <ul id="playlistList"></ul>
+
+            <p id="trackMsg"></p>
+
+            <ul id="trackList"></ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- 기존 도서 검색 결과 -->
+    <section id="searchResult"></section>
+
+
+    <!-- UI 시안 안내 -->
+    <p class="demo-notice">
+        현재 감정 선택 및 일부 추천 옵션은 UI 시안이며,
+        실제 AI 분석 및 음악 API와 연결되지 않은 항목이 포함되어 있어요.
+    </p>
 
 
 </main>
