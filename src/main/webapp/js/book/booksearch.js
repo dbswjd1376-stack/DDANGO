@@ -1,3 +1,8 @@
+
+// 마지막으로 분석된 감정 코드 저장
+let currentMoods = [];
+
+
 // 추천 방식 선택
 function selectMode(mode, button) {
 
@@ -41,7 +46,7 @@ function updateJourney() {
 document.getElementById("bookTitle").addEventListener("input", updateJourney);
 
 
-// 검색 버튼 클릭 시 AJAX 실행 (기존 검색 + 감정 분석을 동시에)
+// 검색 버튼 클릭 시 AJAX 실행 (기존 검색 + 감정 분석)
 document.getElementById("searchForm").addEventListener("submit", function(event) {
 
     // 기본 페이지 이동 막기
@@ -50,9 +55,21 @@ document.getElementById("searchForm").addEventListener("submit", function(event)
     const form = this;
     const params = new URLSearchParams(new FormData(form));
 
-    // 1) 기존 검색: 그대로 #searchResult에 출력
+    // 이전 감정 및 플리 결과 초기화
+    currentMoods = [];
+
+    document.getElementById("moodResult").innerHTML = "";
+    document.getElementById("playlistBox").style.display = "none";
+    document.getElementById("playlistMsg").textContent = "";
+    document.getElementById("playlistList").innerHTML = "";
+    document.getElementById("trackMsg").textContent = "";
+    document.getElementById("trackList").innerHTML = "";
+
+    // 1) 기존 도서 검색
     fetch(form.action + "?" + params.toString())
-        .then(function(response) { return response.text(); })
+        .then(function(response) {
+            return response.text();
+        })
         .then(function(result) {
             document.getElementById("searchResult").innerHTML = result;
         })
@@ -60,7 +77,7 @@ document.getElementById("searchForm").addEventListener("submit", function(event)
             console.log("검색 오류 : ", error);
         });
 
-    // 2) 감정 분석: 별도 칸 #moodResult에 출력 (느려도 위 검색을 막지 않음)
+    // 2) 감정 분석
     loadMood(document.getElementById("bookTitle").value.trim());
 });
 
@@ -69,40 +86,222 @@ document.getElementById("searchForm").addEventListener("submit", function(event)
 function loadMood(title) {
 
     const box = document.getElementById("moodResult");
+    const playlistBox = document.getElementById("playlistBox");
+
+    // 이전 감정 초기화
+    currentMoods = [];
+
     if (!title) {
         box.innerHTML = "";
+        playlistBox.style.display = "none";
+        loadPlaylist();
         return;
     }
 
+    // 이전 플리 결과 삭제
+    playlistBox.style.display = "none";
+    loadPlaylist();
+
     box.textContent = "책의 분위기를 분석하고 있어요... (최대 30초 정도 걸려요)";
 
-    // 주소를 form.action(/book-search) 기준으로 만들어 contextPath 문제를 피함
+    // 주소를 form.action 기준으로 만들어 contextPath 문제를 피함
     const base = document.getElementById("searchForm").action.replace("/book-search", "");
 
     fetch(base + "/ai/mood?title=" + encodeURIComponent(title))
         .then(function(res) {
             return res.json().then(function(data) {
-                return { ok: res.ok, data: data };
+                return {
+                    ok: res.ok,
+                    data: data
+                };
             });
         })
         .then(function(r) {
-            if (!r.ok) { box.textContent = r.data.error; return; }
-            if (r.data.length === 0) {
-                box.textContent = "어울리는 감정을 찾지 못했어요.";
+
+            if (!r.ok) {
+                box.textContent = r.data.error || "감정 분석에 실패했어요.";
+                playlistBox.style.display = "none";
                 return;
             }
+
+            if (!Array.isArray(r.data) || r.data.length === 0) {
+                box.textContent = "어울리는 감정을 찾지 못했어요.";
+                playlistBox.style.display = "none";
+                return;
+            }
+
+            // 기존 감정 태그 출력
             box.innerHTML = "";
+
             r.data.forEach(function(m) {
+
                 const span = document.createElement("span");
+
                 span.className = "mood-tag";
                 span.textContent = m.kor + " (" + m.eng + ")";
+
                 box.appendChild(span);
             });
+
+            // AI가 분석한 eng 코드 저장
+            currentMoods = r.data.map(function(m) {
+                return m.eng;
+            });
+
+            // 감정 분석이 끝났으므로 플리 영역 표시
+            playlistBox.style.display = "block";
+
+            // 분석된 감정으로 플리 검색
+            loadPlaylist();
         })
-        .catch(function() {
+        .catch(function(error) {
+
             box.textContent = "감정 분석에 실패했어요.";
+
+            currentMoods = [];
+            playlistBox.style.display = "none";
+
+            loadPlaylist();
+
+            console.log("감정 분석 오류 : ", error);
         });
 }
+
+
+// ===== 플리 추천 (팀원 API 호출) =====
+
+
+// 팀원 API 주소 호출
+function musicApi(path, params) {
+
+    const base = document.getElementById("searchForm").action
+        .replace("/book-search", "");
+
+    return fetch(base + "/api/music" + path + "?" + params.toString())
+        .then(function(res) {
+
+            if (!res.ok) {
+                throw new Error("요청 실패 (HTTP " + res.status + ")");
+            }
+
+            return res.json();
+        });
+}
+
+
+// 플리 검색
+function loadPlaylist() {
+
+    const box = document.getElementById("playlistBox");
+    const msg = document.getElementById("playlistMsg");
+    const list = document.getElementById("playlistList");
+
+    const trackMsg = document.getElementById("trackMsg");
+    const trackList = document.getElementById("trackList");
+
+    // 기존 플리 및 곡 목록 초기화
+    list.innerHTML = "";
+    trackList.innerHTML = "";
+    trackMsg.textContent = "";
+
+    // 감정이 없으면 플리 영역 숨기기
+    if (currentMoods.length === 0) {
+
+        msg.textContent = "";
+        box.style.display = "none";
+
+        return;
+    }
+
+    box.style.display = "block";
+    msg.textContent = "저장된 플리를 찾는 중…";
+
+    // 장르 전달
+    const params = new URLSearchParams({
+        genre: document.getElementById("genreSelect").value
+    });
+
+    // 감정 코드 여러 개 전달
+    // 예: mood=loneliness&mood=emptiness
+    currentMoods.forEach(function(code) {
+        params.append("mood", code);
+    });
+
+    musicApi("/db-playlists", params)
+        .then(function(results) {
+
+            results.forEach(function(p) {
+
+                const li = document.createElement("li");
+                const btn = document.createElement("button");
+
+                btn.type = "button";
+                btn.textContent = p.title;
+
+                // 플리 버튼을 클릭하면 곡 목록 불러오기
+                btn.addEventListener("click", function() {
+                    loadTracks(p);
+                });
+
+                li.appendChild(btn);
+                list.appendChild(li);
+            });
+
+            msg.textContent = results.length
+                ? "플리를 선택해 주세요."
+                : "이 감정과 장르 조합으로 저장된 플리가 없어요.";
+        })
+        .catch(function(error) {
+
+            msg.textContent = error.message;
+
+            console.log("플리 검색 오류 : ", error);
+        });
+}
+
+
+// 선택한 플리의 곡 목록 불러오기
+function loadTracks(playlist) {
+
+    const msg = document.getElementById("trackMsg");
+    const list = document.getElementById("trackList");
+
+    list.innerHTML = "";
+
+    msg.textContent = playlist.title + " 곡을 불러오는 중…";
+
+    musicApi(
+        "/db-playlist-tracks",
+        new URLSearchParams({
+            playlistId: playlist.playlistId
+        })
+    )
+        .then(function(rows) {
+
+            rows.forEach(function(row) {
+
+                const li = document.createElement("li");
+
+                li.textContent = row.name + " — " + row.artistName;
+
+                list.appendChild(li);
+            });
+
+            msg.textContent = rows.length
+                ? playlist.title + " · " + rows.length + "곡"
+                : "이 플리에 저장된 곡이 없어요.";
+        })
+        .catch(function(error) {
+
+            msg.textContent = error.message;
+
+            console.log("곡 목록 조회 오류 : ", error);
+        });
+}
+
+
+// 장르를 변경하면 같은 감정으로 플리 다시 검색
+document.getElementById("genreSelect").addEventListener("change", loadPlaylist);
 
 
 // 초기화 버튼 클릭 시 실행
@@ -114,6 +313,16 @@ function resetSearch() {
     // 검색 결과 + 감정 분석 결과 삭제
     document.getElementById("searchResult").innerHTML = "";
     document.getElementById("moodResult").innerHTML = "";
+
+    // 감정 코드 초기화
+    currentMoods = [];
+
+    // 플리 결과 초기화
+    document.getElementById("playlistBox").style.display = "none";
+    document.getElementById("playlistMsg").textContent = "";
+    document.getElementById("playlistList").innerHTML = "";
+    document.getElementById("trackMsg").textContent = "";
+    document.getElementById("trackList").innerHTML = "";
 
     // 추천 방식 버튼 선택 상태 초기화
     const buttons = document.querySelectorAll(".mode-btn");

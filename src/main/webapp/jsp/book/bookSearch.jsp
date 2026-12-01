@@ -17,7 +17,7 @@
 <header class="header">
     <div class="header-inner">
 
-        <a href="${pageContext.request.contextPath}/index.jsp" class="logo">
+        <a href="/main" class="logo">
             DDANGO <span>●●●●</span>
         </a>
 
@@ -25,16 +25,6 @@
             <a href="#" class="nav-btn">노래추천</a>
             <a href="#" class="nav-btn active">도서로 노래 추천</a>
         </nav>
-
-        <div class="header-account">
-            <button type="button" onclick="alert('로그인 기능은 추후 연결 예정입니다.')">
-                로그인
-            </button>
-            <button type="button" class="signup"
-                    onclick="alert('회원가입 기능은 추후 연결 예정입니다.')">
-                회원가입
-            </button>
-        </div>
 
     </div>
 </header>
@@ -200,12 +190,27 @@
     <!-- 감정 분석 결과 (AI) -->
     <div id="moodResult"></div>
 
-    <!-- 검색 결과 -->
-    <div id="searchResult"></div>
-    
+    <!-- 장르 선택 + 플리 -->
+    <div id="playlistBox" style="display: none;">
+        <select id="genreSelect">
+            <option value="pop" selected>팝송</option>
+            <option value="jpop">J-pop</option>
+            <option value="kpop">K-pop</option>
+            <option value="hiphop">힙합</option>
+            <option value="ballad">발라드</option>
+        </select>
+
+        <p id="playlistMsg"></p>
+        <ul id="playlistList"></ul>
+
+        <p id="trackMsg"></p>
+        <ul id="trackList"></ul>
+    </div>
 
     <!-- 검색 결과 -->
     <div id="searchResult"></div>
+    
+    
 
 
 
