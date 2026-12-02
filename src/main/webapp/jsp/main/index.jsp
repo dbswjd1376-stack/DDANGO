@@ -56,8 +56,8 @@
 
         <nav>
 
-            <a href="${pageContext.request.contextPath}/main">
-                DISCOVER
+            <a href="${pageContext.request.contextPath}/review">
+                REVIEW
             </a>
 
             <a href="${pageContext.request.contextPath}/emotion">

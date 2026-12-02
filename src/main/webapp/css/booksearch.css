@@ -1,32 +1,9 @@
 
-/* =========================
-   FONT
-========================= */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap');
-
-
-/* =========================
-   COLOR
-========================= */
-
-:root {
-    --cream: #f3f0e8;
-    --dark: #20221e;
-
-    --orange: #fd9071;
-    --peach: #f3a87c;
-    --purple: #b5a2e0;
-    --blue: #9ec7d2;
-
-    --line: #d4d1c7;
-    --gray: #79756e;
-}
-
-
-/* =========================
-   RESET
-========================= */
+/* =================================
+   1. 기본 설정
+================================= */
 
 * {
     box-sizing: border-box;
@@ -34,725 +11,1421 @@
     padding: 0;
 }
 
-body {
-    min-height: 100vh;
-
-    background: var(--cream);
-    color: var(--dark);
-
-    font-family: "DM Sans", "Noto Sans KR", sans-serif;
+:root {
+    --background: #f3f0e8;
+    --card: #eae4da;
+    --card-light: #f5f1e9;
+    --dark: #20211e;
+    --gray: #928b80;
+    --line: #d9d1c5;
+    --orange: #ff9164;
+    --orange-light: #f6d4bd;
+    --pink: #e97991;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
+body {
+    background: var(--background);
+    color: var(--dark);
+    font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
+    line-height: 1.6;
 }
 
 button,
 input,
-textarea {
+textarea,
+select {
     font: inherit;
 }
 
-button {
-    cursor: pointer;
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
 
-/* =========================
-   HEADER
-========================= */
+/* =================================
+   2. 상단 헤더
+================================= */
 
-header {
-    background: var(--cream);
-    border-bottom: 1px solid var(--dark);
+.header {
+    width: 100%;
+    height: 90px;
+    border-bottom: 1px solid #aaa49a;
+    background: var(--background);
 }
 
 .header-inner {
-    max-width: 1500px;
-    width: 90%;
-    height: 65px;
-
-    margin: auto;
+    position: relative;
+    width: calc(100% - 120px);
+    max-width: 1600px;
+    height: 100%;
+    margin: 0 auto;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    position: relative;
 }
 
-
-/* LOGO */
-
 .logo {
-    font-size: 20px;
-    font-weight: 900;
+    font-size: 26px;
+    font-weight: 800;
     letter-spacing: -1px;
 }
 
 .logo span {
-    margin-left: 5px;
-
-    font-size: 10px;
-    letter-spacing: 1px;
-
     color: var(--orange);
+    font-size: 17px;
+    letter-spacing: 1px;
 }
 
-
-/* 가운데 메뉴 */
-
 .header-nav {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
 
-    padding: 4px;
-
-    border: 1px solid #ded9ce;
-    border-radius: 30px;
-
-    background: #e9e5db;
-}
-
-.nav-tab {
-    padding: 9px 18px;
-
-    border-radius: 25px;
-
-    font-size: 11px;
-    font-weight: 700;
-
-    color: #79756e;
-}
-
-.nav-tab.active {
-    background: white;
-    color: var(--dark);
-
-    box-shadow: 0 2px 5px rgba(32,34,30,0.08);
-}
-
-
-/* 로그인 / 회원가입 */
-
-.header-account {
     display: flex;
-    gap: 8px;
-}
+    align-items: center;
+    gap: 0;
 
-.header-account button {
-    padding: 9px 17px;
-
+    padding: 7px 12px;
+    background: #eae5db;
+    border: 1px solid #ded8cd;
     border-radius: 30px;
+}
 
-    font-size: 11px;
-    font-weight: 700;
+.nav-btn {
+    padding: 2px 5px;
+    color: #777166;
+    font-size: 16px;
+    white-space: nowrap;
+}
 
-    border: 1px solid var(--dark);
-
-    background: transparent;
+.nav-btn.active {
     color: var(--dark);
-}
-
-.header-account .signup-btn {
-    background: var(--dark);
-    color: white;
+    font-weight: 700;
 }
 
 
-/* =========================
-   PAGE LAYOUT
-========================= */
+/* =================================
+   3. 메인 전체 레이아웃
+================================= */
 
 .page-container {
-    max-width: 1500px;
-    width: 90%;
+    width: calc(100% - 120px);
+    max-width: 1600px;
+    margin: 28px auto 80px;
 
-    margin: auto;
-    padding: 19px 0 70px;
-}
-
-
-/* 왼쪽 30% / 오른쪽 70% */
-
-.top-layout {
     display: grid;
-
-    grid-template-columns: 29% 1fr;
-
-    gap: 28px;
-
+    grid-template-columns: minmax(350px, 0.42fr) minmax(0, 1fr);
+    column-gap: 40px;
+    row-gap: 28px;
     align-items: start;
 }
 
 
-/* =========================
-   LEFT INTRO
-========================= */
+/* =================================
+   4. 왼쪽 소개 영역
+================================= */
 
 .intro-area {
+    grid-column: 1;
+    grid-row: 1;
+
     padding-top: 5px;
 }
 
 .intro-label {
     display: block;
+    margin-bottom: 20px;
 
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-
-    color: #a19c92;
+    color: #9c9589;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
 }
-
-
-/* 메인 제목 */
 
 .intro-area h1 {
-    margin-top: 15px;
-
-    font-size: clamp(28px, 3vw, 39px);
-    font-weight: 900;
-
-    line-height: 1.3;
-    letter-spacing: -1.8px;
+    font-size: clamp(38px, 3.4vw, 58px);
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -3px;
 }
 
-.intro-area h1 em {
-    font-style: normal;
-
-    background: linear-gradient(
-            100deg,
-            #e88b54,
-            #e77d91,
-            #9279c8
-    );
-
-    -webkit-background-clip: text;
-    background-clip: text;
-
-    color: transparent;
+.intro-area h1 span {
+    color: var(--dark);
 }
-
-
-/* 소개 문구 */
 
 .intro-description {
-    margin-top: 13px;
+    margin-top: 25px;
 
-    font-size: 11px;
-    line-height: 1.9;
-
-    color: #79756e;
+    color: #898276;
+    font-size: 15px;
+    line-height: 2;
 }
 
-
-/* =========================
-   INTRO ART
-========================= */
-
-.intro-art {
+/* 왼쪽 그라데이션 장식 */
+.intro-area::after {
+    content: "";
+    display: block;
     width: 100%;
-    aspect-ratio: 1.35 / 0.85;
+    height: 305px;
+    margin-top: 27px;
 
-    margin-top: 17px;
-
-    position: relative;
-    overflow: hidden;
-
-    border: 1px solid #ded5c7;
-    border-radius: 20px;
+    border: 1px solid rgba(210, 200, 185, 0.5);
+    border-radius: 28px;
 
     background:
             radial-gradient(
                     ellipse at 25% 60%,
-                    rgba(255,184,104,0.9),
+                    rgba(255, 178, 105, 0.95),
                     transparent 48%
             ),
             radial-gradient(
-                    ellipse at 80% 70%,
-                    rgba(181,162,224,0.75),
+                    ellipse at 80% 68%,
+                    rgba(185, 158, 218, 0.85),
                     transparent 48%
             ),
-            #e9d9c6;
-}
-
-.art-circle {
-    position: absolute;
-
-    width: 55%;
-    aspect-ratio: 1;
-
-    right: -10%;
-    bottom: -40%;
-
-    border-radius: 50%;
-
-    background: rgba(255,255,255,0.18);
+            linear-gradient(
+                    135deg,
+                    #eadbc5,
+                    #e9d9d0 55%,
+                    #d9cbd5
+            );
 }
 
 
-/* =========================
-   JOURNEY
-========================= */
+/* =================================
+   5. YOUR BOOK JOURNEY
+================================= */
 
 .journey {
-    margin-top: 12px;
+    grid-column: 1;
+    grid-row: 2;
 
-    padding: 15px 14px;
-
-    border: 1px solid #d9d3c8;
-    border-radius: 17px;
+    width: 100%;
+    padding: 20px 22px;
 
     background: #e9e3d8;
+    border: 1px solid #d9d1c5;
+    border-radius: 24px;
 }
 
-.journey h2 {
-    margin-bottom: 10px;
+.journey-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: 1px;
+.journey .section-label {
+    color: #777064;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
 
-    color: #79756e;
+.journey-number {
+    color: #aaa195;
+    font-size: 11px;
 }
 
 #journeyText {
-    font-size: 13px;
-    font-weight: 900;
+    margin-top: 10px;
 
-    color: #e4778b;
-
-    line-height: 1.6;
+    color: var(--pink);
+    font-size: 18px;
+    font-weight: 800;
 }
 
 
-/* =========================
-   RIGHT SEARCH PANEL
-========================= */
+/* =================================
+   6. 오른쪽 입력 카드
+================================= */
 
-.search-panel {
+.recommend-container {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+
     width: 100%;
+    min-width: 0;
+    padding: 32px 38px;
 
-    padding: 24px 26px 21px;
-
-    border: 1px solid #d9d3c8;
-    border-radius: 22px;
-
-    background: #e9e3d9;
+    background: var(--card);
+    border: 1px solid #dcd4c8;
+    border-radius: 34px;
 }
 
+.form-section {
+    width: 100%;
+}
 
-/* =========================
-   FORM SECTION
-========================= */
+.section-heading {
+    margin-bottom: 24px;
+}
 
 .section-label {
     display: block;
-
-    margin-bottom: 7px;
-
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: 1px;
-
-    color: #d17c43;
+    color: #e77d42;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
 }
 
-.form-section h2 {
-    font-size: 18px;
-    font-weight: 900;
+.section-heading h2 {
+    margin-top: 9px;
 
-    letter-spacing: -0.5px;
+    color: var(--dark);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
 }
 
 .section-description {
-    margin-top: 5px;
+    margin-top: 7px;
+    color: #91887c;
+    font-size: 14px;
+}
 
-    font-size: 11px;
-    color: #79756e;
+.section-divider {
+    width: 100%;
+    height: 1px;
+    margin: 38px 0 27px;
+
+    background: #d6cec2;
+    border: none;
 }
 
 
-/* =========================
-   INPUT
-========================= */
+/* =================================
+   7. 도서 제목 / 문구 입력
+================================= */
 
 .input-group {
-    margin-top: 15px;
+    margin-top: 21px;
 }
 
 .input-group label {
     display: block;
+    margin-bottom: 9px;
 
-    margin-bottom: 7px;
-
-    font-size: 11px;
-    font-weight: 800;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 700;
 }
 
 .input-group label span {
+    color: #a59b8e;
+    font-size: 13px;
     font-weight: 400;
-    color: #938a7e;
 }
 
 .input-group input,
 .input-group textarea {
+    display: block;
     width: 100%;
-
-    padding: 12px 15px;
-
-    border: 1px solid #d2cabe;
-    border-radius: 30px;
-
-    background: #f8f5ee;
+    padding: 13px 22px;
 
     color: var(--dark);
-    font-size: 12px;
+    background: #faf8f2;
+    border: 1px solid #d7cfc3;
+    border-radius: 35px;
 
     outline: none;
-
-    transition: 0.2s ease;
+    font-size: 15px;
+    transition: 0.2s;
 }
 
 .input-group input {
-    height: 40px;
+    height: 59px;
+    background: #e8f0ff;
 }
 
 .input-group textarea {
-    height: 40px;
-    min-height: 40px;
-
+    height: 59px;
+    min-height: 59px;
     resize: vertical;
+    border-radius: 35px;
 }
 
 .input-group input::placeholder,
 .input-group textarea::placeholder {
-    color: #aaa297;
+    color: #aaa195;
 }
 
 .input-group input:focus,
 .input-group textarea:focus {
     border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(255, 145, 100, 0.12);
+}
 
-    box-shadow: 0 0 0 3px rgba(253,144,113,0.13);
+.input-notice {
+    margin-top: 12px;
+    color: #9b9184;
+    font-size: 12px;
+    line-height: 1.7;
 }
 
 
-/* =========================
-   DIVIDER
-========================= */
+/* =================================
+   8. MODE 추천 방식 선택
+================================= */
 
-.section-divider {
-    margin: 22px 0 19px;
-
-    border: none;
-    border-top: 1px solid #d4cec3;
-}
-
-
-/* =========================
-   MODE BUTTONS
-========================= */
-
-.mode-section h2 {
-    margin-bottom: 7px;
+.mode-section .section-heading {
+    margin-bottom: 15px;
 }
 
 .mode-buttons {
-    display: flex;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
 }
 
 .mode-btn {
-    flex: 1;
     min-width: 0;
+    min-height: 105px;
+    padding: 17px 20px;
 
-    padding: 14px 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    color: #55544e;
+    background: #f2eee6;
+    border: 1px solid #d8d0c4;
+    border-radius: 23px;
 
     text-align: left;
-
-    border: 1px solid #d2cabe;
-    border-radius: 16px;
-
-    background: #f3eee5;
-
-    color: var(--dark);
-
-    transition: all 0.2s ease;
+    cursor: pointer;
+    transition: 0.2s;
 }
-
-
-/* 선택되지 않은 버튼 */
-
-.mode-btn:not(.active) {
-    opacity: 0.8;
-}
-
-
-/* 선택된 버튼 */
-
-.mode-btn.active {
-    background: #f6d4bd;
-
-    border: 1.5px solid #e99a70;
-
-    box-shadow: 0 3px 9px rgba(190,116,71,0.12);
-
-    opacity: 1;
-    transform: translateY(-2px);
-}
-
-
-/* 마우스 올렸을 때 */
 
 .mode-btn:hover {
-    border-color: #e99a70;
+    border-color: var(--orange);
+}
+
+.mode-btn.active {
+    color: var(--dark);
+    background: var(--orange-light);
+    border: 2px solid var(--orange);
+    box-shadow: 0 5px 12px rgba(210, 125, 83, 0.12);
+}
+
+.mode-number {
+    display: none;
 }
 
 .mode-btn strong {
-    display: block;
-
-    margin-bottom: 7px;
-
-    font-size: 12px;
-    font-weight: 900;
+    font-size: 16px;
+    font-weight: 800;
 }
 
 .mode-btn small {
-    display: block;
+    margin-top: 7px;
+    color: #968d81;
+    font-size: 13px;
+}
 
-    font-size: 10px;
-    line-height: 1.6;
-
-    color: #79756e;
+.mode-section > .input-notice,
+.supported-books .input-notice {
+    margin-top: 13px;
 }
 
 
-/* 안내 문구 */
+/* =================================
+   9. 챕터별 지원 도서
+================================= */
 
-.mode-notice {
+.supported-books {
+    margin-top: 20px;
+}
+
+.supported-books h3 {
+    color: #5e5a52;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.support-description {
+    margin-top: 4px;
+    color: #9a9185;
+    font-size: 12px;
+}
+
+.book-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
     margin-top: 10px;
+    list-style: none;
+}
 
-    font-size: 10px;
-    color: #938a7e;
+.book-list li {
+    padding: 6px 13px;
+
+    color: #777064;
+    background: #f7f3eb;
+    border: 1px solid #ddd5c9;
+    border-radius: 20px;
+
+    font-size: 12px;
 }
 
 
-/* =========================
-   SEARCH BUTTONS
-========================= */
+/* =================================
+   10. 검색 / 초기화 버튼
+================================= */
 
 .search-buttons {
     display: flex;
     align-items: center;
-    gap: 9px;
-
-    margin-top: 19px;
+    gap: 13px;
+    margin-top: 27px;
 }
-
-.search-buttons button {
-    height: 40px;
-
-    border-radius: 30px;
-
-    font-size: 12px;
-    font-weight: 900;
-
-    transition: 0.2s ease;
-}
-
-
-/* 찾기 */
 
 .search-submit {
     flex: 1;
+    height: 59px;
 
-    border: 1px solid var(--dark);
+    color: #fff;
+    background: #20211e;
+    border: none;
+    border-radius: 40px;
 
-    background: var(--dark);
-    color: white;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
 .search-submit:hover {
-    background: var(--orange);
-    border-color: var(--orange);
-    color: white;
+    background: #393a35;
+    transform: translateY(-1px);
 }
 
-
-/* 초기화 */
-
 .search-reset {
-    padding: 0 18px;
+    min-width: 140px;
+    height: 59px;
+    padding: 0 20px;
 
-    border: 1px solid #c9c1b5;
-
+    color: #777064;
     background: transparent;
+    border: 1px solid #cfc6b9;
+    border-radius: 40px;
 
-    color: #79756e;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
 .search-reset:hover {
-    background: #ded6ca;
     color: var(--dark);
+    background: #f3eee5;
 }
 
 
-/* =========================
-   SEARCH RESULT
-========================= */
+/* =================================
+   11. 감정 분석 영역
+================================= */
 
-#searchResult {
+.result-section {
+    grid-column: 2;
     width: 100%;
+    min-width: 0;
+    padding: 32px 38px;
 
-    margin-top: 27px;
-
-    color: var(--dark);
+    background: var(--card);
+    border: 1px solid #dcd4c8;
+    border-radius: 30px;
 }
 
-#searchResult h2 {
-    margin-bottom: 5px;
-
-    font-size: 22px;
-    font-weight: 900;
-
-    letter-spacing: -0.5px;
+.mood-section {
+    grid-row: 3;
+    margin-top: 0;
 }
 
-#searchResult h3 {
-    color: var(--dark);
+.result-section .section-heading {
+    margin-bottom: 22px;
 }
-
-#searchResult p {
-    color: #79756e;
-}
-
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media (max-width: 850px) {
-
-    .top-layout {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .intro-area {
-        max-width: 100%;
-    }
-
-    .intro-art {
-        max-width: 300px;
-    }
-
-    .search-panel {
-        padding: 22px;
-    }
-}
-
-
-@media (max-width: 600px) {
-
-    .header-inner {
-        height: auto;
-        min-height: 60px;
-
-        flex-wrap: wrap;
-        gap: 12px;
-
-        padding: 12px 0;
-    }
-
-    .header-nav {
-        position: static;
-
-        transform: none;
-
-        order: 3;
-
-        width: 100%;
-
-        justify-content: center;
-    }
-
-    .header-account button {
-        padding: 8px 11px;
-    }
-
-    .page-container {
-        width: 92%;
-        padding-top: 20px;
-    }
-
-    .intro-area h1 {
-        font-size: 29px;
-    }
-
-    .search-panel {
-        padding: 19px 15px;
-    }
-
-    .form-section h2 {
-        font-size: 16px;
-    }
-
-    .mode-buttons {
-        flex-direction: column;
-    }
-
-    .mode-btn {
-        width: 100%;
-    }
-
-    .search-buttons button {
-        font-size: 11px;
-    }
-}
-/* =========================
-   MOOD RESULT (AI 감정 분석)
-========================= */
 
 #moodResult {
-    width: 100%;
-
-    margin-top: 27px;
-    padding: 16px 20px;
-
-    border: 1px solid #d9d3c8;
-    border-radius: 17px;
-
-    background: #e9e3d9;
-    color: var(--dark);
-
-    font-size: 13px;
-    line-height: 1.8;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
 }
 
-/* 비어 있을 땐 칸 자체를 숨김 (테두리만 남는 것 방지) */
 #moodResult:empty {
     display: none;
 }
 
-.mood-tag {
+#moodResult .mood-tag,
+.mood-tags .mood-tag {
     display: inline-block;
+    padding: 9px 17px;
 
-    margin: 4px 6px 4px 0;
-    padding: 8px 14px;
+    color: #8b6170;
+    background: #f5dce0;
+    border: 1px solid #edc4ce;
+    border-radius: 30px;
 
-    border-radius: 20px;
+    font-size: 13px;
+}
 
-    background: #f6d4bd;
-    border: 1px solid #e99a70;
-    color: var(--dark);
+.mood-example {
+    padding: 20px;
+    background: #f1ece3;
+    border: 1px solid #ddd5c9;
+    border-radius: 18px;
+}
 
+.sub-label {
+    display: block;
+    margin-bottom: 13px;
+
+    color: #888074;
     font-size: 12px;
     font-weight: 700;
+}
+
+.mood-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+
+/* =================================
+   12. 감정 옵션
+================================= */
+
+.mood-custom {
+    margin-top: 25px;
+}
+
+.mood-custom h3 {
+    margin-bottom: 14px;
+    font-size: 16px;
+}
+
+.mood-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.mood-option {
+    padding: 9px 16px;
+
+    color: #81786d;
+    background: #f5f1e9;
+    border: 1px solid #d9d1c5;
+    border-radius: 30px;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.mood-option.active {
+    color: #fff;
+    background: linear-gradient(110deg, #e88a9b, #b18bc8);
+    border-color: transparent;
+}
+
+
+/* =================================
+   13. 장르 선택 영역
+================================= */
+
+.playlist-section {
+    grid-row: 4;
+    margin-top: 0;
+}
+
+.genre-area {
+    max-width: 400px;
+    margin-top: 20px;
+}
+
+.genre-area label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.genre-area select {
+    width: 100%;
+    height: 55px;
+    padding: 0 20px;
+
+    color: var(--dark);
+    background: #f8f5ee;
+    border: 1px solid #d7cfc3;
+    border-radius: 30px;
+
+    outline: none;
+    cursor: pointer;
+}
+
+.genre-area select:focus {
+    border-color: var(--orange);
+}
+
+
+/* =================================
+   14. 플레이리스트 / 곡 목록
+================================= */
+
+.playlist-area {
+    margin-top: 25px;
+}
+
+#playlistMsg,
+#trackMsg {
+    margin: 18px 0 12px;
+    color: #5e594f;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#playlistList,
+#trackList {
+    list-style: none;
+}
+
+#playlistList li,
+#trackList li {
+    padding: 15px 18px;
+    margin-bottom: 9px;
+
+    background: #f5f1e9;
+    border: 1px solid #ddd5c9;
+    border-radius: 14px;
+
+    font-size: 13px;
+}
+
+
+/* =================================
+   15. 도서 검색 결과
+================================= */
+
+#searchResult {
+    grid-column: 2;
+    grid-row: 5;
+    width: 100%;
+    min-width: 0;
+}
+
+#searchResult:empty {
+    display: none;
+}
+
+
+/* =================================
+   16. 하단 안내 문구
+================================= */
+
+.demo-notice {
+    grid-column: 2;
+    grid-row: 6;
+
+    color: #a39a8e;
+    font-size: 11px;
+    text-align: center;
+}
+
+
+/* =================================
+   17. 태블릿 / 작은 화면
+================================= */
+
+@media (max-width: 1000px) {
+
+    .header-inner,
+    .page-container {
+        width: calc(100% - 60px);
+    }
+
+    .page-container {
+        grid-template-columns: minmax(260px, 0.4fr) minmax(0, 1fr);
+        column-gap: 22px;
+    }
+
+    .recommend-container {
+        padding: 28px 25px;
+    }
+
+    .intro-area h1 {
+        font-size: 38px;
+    }
+
+    .intro-area::after {
+        height: 240px;
+    }
+
+    .mode-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =================================
+   18. 모바일
+================================= */
+
+@media (max-width: 700px) {
+
+    .header {
+        height: 70px;
+    }
+
+    .header-inner {
+        width: calc(100% - 36px);
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .header-nav {
+        position: static;
+        transform: none;
+        padding: 5px 8px;
+    }
+
+    .nav-btn {
+        font-size: 11px;
+    }
+
+    .page-container {
+        width: calc(100% - 32px);
+        margin-top: 30px;
+
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .intro-area {
+        width: 100%;
+        padding-top: 0;
+    }
+
+    .intro-area h1 {
+        font-size: 39px;
+    }
+
+    .intro-description {
+        font-size: 14px;
+    }
+
+    .intro-area::after {
+        height: 190px;
+        margin-top: 22px;
+    }
+
+    .journey {
+        width: 100%;
+        padding: 19px;
+    }
+
+    .recommend-container {
+        width: 100%;
+        padding: 26px 20px;
+        border-radius: 24px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .mode-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .mode-btn {
+        min-height: 95px;
+    }
+
+    .search-buttons {
+        flex-direction: column;
+    }
+
+    .search-submit,
+    .search-reset {
+        width: 100%;
+        flex: auto;
+    }
+
+    .result-section {
+        width: 100%;
+        padding: 26px 20px;
+        border-radius: 24px;
+    }
+
+    #searchResult,
+    .demo-notice {
+        width: 100%;
+    }
+}
+
+/* =================================
+   전체 크기 축소 및 간격 조정
+================================= */
+
+/* 전체 페이지 폭 */
+.page-container {
+    max-width: 1400px;
+    width: calc(100% - 140px);
+    margin-top: 25px;
+    grid-template-columns: minmax(300px, 0.38fr) minmax(0, 1fr);
+    column-gap: 30px;
+    row-gap: 20px;
+}
+
+/* 상단 헤더 */
+.header {
+    height: 76px;
+}
+
+.header-inner {
+    max-width: 1400px;
+    width: calc(100% - 140px);
+}
+
+.logo {
+    font-size: 22px;
+}
+
+.nav-btn {
+    font-size: 14px;
+}
+
+/* 왼쪽 소개 문구 */
+.intro-area {
+    padding-top: 3px;
+}
+
+.intro-label {
+    font-size: 11px;
+    margin-bottom: 14px;
+}
+
+.intro-area h1 {
+    font-size: 39px;
+    line-height: 1.3;
+    letter-spacing: -2px;
+}
+
+.intro-description {
+    margin-top: 17px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 왼쪽 그라데이션 이미지 */
+.intro-area::after {
+    height: 225px;
+    margin-top: 22px;
+    border-radius: 22px;
+}
+
+/* JOURNEY 카드 */
+.journey {
+    padding: 16px 19px;
+    border-radius: 19px;
+}
+
+.journey .section-label {
+    font-size: 10px;
+}
+
+#journeyText {
+    margin-top: 7px;
+    font-size: 15px;
+}
+
+/* 오른쪽 메인 카드 */
+.recommend-container {
+    padding: 27px 30px;
+    border-radius: 27px;
+}
+
+/* 섹션 제목 */
+.section-heading {
+    margin-bottom: 19px;
+}
+
+.section-label {
+    font-size: 10px;
+}
+
+.section-heading h2 {
+    margin-top: 7px;
+    font-size: 20px;
+}
+
+.section-description {
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.section-divider {
+    margin: 27px 0 23px;
+}
+
+/* 입력 영역 */
+.input-group {
+    margin-top: 16px;
+}
+
+.input-group label {
+    margin-bottom: 7px;
+    font-size: 12px;
+}
+
+.input-group label span {
+    font-size: 11px;
+}
+
+.input-group input,
+.input-group textarea {
+    padding: 11px 18px;
+    font-size: 13px;
+}
+
+.input-group input {
+    height: 48px;
+}
+
+.input-group textarea {
+    height: 48px;
+    min-height: 48px;
+}
+
+.input-notice {
+    margin-top: 8px;
+    font-size: 11px;
+}
+
+/* 추천 방식 버튼 */
+.mode-buttons {
+    gap: 11px;
+}
+
+.mode-btn {
+    min-height: 88px;
+    padding: 14px 17px;
+    border-radius: 18px;
+}
+
+.mode-btn strong {
+    font-size: 14px;
+}
+
+.mode-btn small {
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+/* 지원 도서 */
+.supported-books {
+    margin-top: 15px;
+}
+
+.supported-books h3 {
+    font-size: 12px;
+}
+
+.support-description,
+.book-list li {
+    font-size: 11px;
+}
+
+.book-list {
+    margin-top: 8px;
+    gap: 6px;
+}
+
+.book-list li {
+    padding: 5px 11px;
+}
+
+.supported-books .input-notice {
+    margin-top: 8px;
+}
+
+/* 검색 버튼 */
+.search-buttons {
+    margin-top: 21px;
+    gap: 10px;
+}
+
+.search-submit,
+.search-reset {
+    height: 49px;
+    font-size: 13px;
+}
+
+.search-reset {
+    min-width: 120px;
+}
+
+/* 감정 / 장르 결과 카드 */
+.result-section {
+    padding: 27px 30px;
+    border-radius: 25px;
+}
+
+.result-section .section-heading {
+    margin-bottom: 18px;
+}
+
+.mood-example {
+    padding: 16px;
+    border-radius: 15px;
+}
+
+.sub-label {
+    font-size: 11px;
+}
+
+#moodResult .mood-tag,
+.mood-tags .mood-tag {
+    padding: 7px 13px;
+    font-size: 11px;
+}
+
+.mood-custom {
+    margin-top: 20px;
+}
+
+.mood-custom h3 {
+    font-size: 14px;
+}
+
+.mood-option {
+    padding: 7px 13px;
+    font-size: 11px;
+}
+
+.genre-area {
+    max-width: 320px;
+    margin-top: 15px;
+}
+
+.genre-area label {
+    font-size: 12px;
+}
+
+.genre-area select {
+    height: 45px;
+    font-size: 13px;
+}
+
+/* 플레이리스트 */
+.playlist-area {
+    margin-top: 20px;
+}
+
+#playlistMsg,
+#trackMsg {
+    font-size: 12px;
+}
+
+#playlistList li,
+#trackList li {
+    padding: 12px 15px;
+    font-size: 12px;
+}
+
+/* 하단 안내 */
+.demo-notice {
+    font-size: 10px;
+}
+
+
+/* =================================
+   작은 화면
+================================= */
+
+@media (max-width: 1000px) {
+    .page-container {
+        width: calc(100% - 60px);
+    }
+
+    .intro-area h1 {
+        font-size: 32px;
+    }
+
+    .intro-area::after {
+        height: 190px;
+    }
+
+    .recommend-container {
+        padding: 23px 20px;
+    }
+}
+
+/* =================================
+   세로 길이 집중 축소
+================================= */
+
+/* 전체 왼쪽 영역 간격 */
+.page-container {
+    margin-top: 20px;
+    row-gap: 10px;
+}
+
+/* 왼쪽 소개 글씨 */
+.intro-label {
+    margin-bottom: 10px;
+    font-size: 10px;
+}
+
+.intro-area h1 {
+    font-size: 34px;
+    line-height: 1.22;
+    letter-spacing: -1.8px;
+}
+
+.intro-description {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+/* 왼쪽 네모 그라데이션 이미지 */
+.intro-area::after {
+    height: 145px;
+    margin-top: 16px;
+    border-radius: 19px;
+}
+
+/* JOURNEY 카드 */
+.journey {
+    padding: 11px 17px;
+    border-radius: 16px;
+}
+
+/* JOURNEY 제목과 숫자 */
+.journey-heading {
+    align-items: center;
+    line-height: 1.2;
+}
+
+.journey .section-label {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+}
+
+.journey-number {
+    font-size: 9px;
+}
+
+/* 책 제목과 추천 방식 문구를 제목에 더 가깝게 */
+#journeyText {
+    margin-top: 3px;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+/* 오른쪽 큰 카드 */
+.recommend-container {
+    padding: 21px 27px;
+    border-radius: 25px;
+}
+
+/* BOOK / MODE 제목 영역 */
+.section-heading {
+    margin-bottom: 13px;
+}
+
+.section-heading h2 {
+    margin-top: 5px;
+    font-size: 18px;
+}
+
+.section-description {
+    margin-top: 4px;
+    font-size: 11px;
+}
+
+/* 입력창 간격과 높이 */
+.input-group {
+    margin-top: 12px;
+}
+
+.input-group label {
+    margin-bottom: 5px;
+    font-size: 11px;
+}
+
+.input-group input {
+    height: 41px;
+    padding: 9px 17px;
+    font-size: 12px;
+}
+
+.input-group textarea {
+    height: 41px;
+    min-height: 41px;
+    padding: 9px 17px;
+    font-size: 12px;
+}
+
+.input-notice {
+    margin-top: 6px;
+    font-size: 10px;
+}
+
+/* BOOK과 MODE 사이 */
+.section-divider {
+    margin: 20px 0 17px;
+}
+
+/* 추천 방식 */
+.mode-section .section-heading {
+    margin-bottom: 11px;
+}
+
+.mode-buttons {
+    gap: 10px;
+}
+
+.mode-btn {
+    min-height: 69px;
+    padding: 10px 15px;
+    border-radius: 15px;
+}
+
+.mode-btn strong {
+    font-size: 13px;
+}
+
+.mode-btn small {
+    margin-top: 3px;
+    font-size: 10px;
+}
+
+/* 지원 도서 */
+.supported-books {
+    margin-top: 10px;
+}
+
+.supported-books h3 {
+    font-size: 11px;
+}
+
+.support-description {
+    margin-top: 2px;
+    font-size: 10px;
+}
+
+.book-list {
+    margin-top: 6px;
+    gap: 5px;
+}
+
+.book-list li {
+    padding: 4px 10px;
+    font-size: 10px;
+}
+
+.supported-books .input-notice {
+    margin-top: 5px;
+}
+
+/* 하단 버튼 */
+.search-buttons {
+    margin-top: 15px;
+    gap: 9px;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.search-submit,
+.search-reset {
+    height: 43px;
+    font-size: 12px;
+}
+
+.search-reset {
+    min-width: 110px;
+}
+
+/* 감정 및 장르 카드 */
+.result-section {
+    padding: 22px 27px;
+}
+
+.result-section .section-heading {
+    margin-bottom: 13px;
+}
+
+.mood-example {
+    padding: 13px;
+}
+
+.mood-custom {
+    margin-top: 15px;
+}
+
+.genre-area {
+    margin-top: 10px;
+}
+
+.genre-area select {
+    height: 40px;
+}
+
+.playlist-area {
+    margin-top: 14px;
+}
+
+/* =================================
+   모바일에서도 세로 간격 축소
+================================= */
+
+@media (max-width: 700px) {
+    .page-container {
+        row-gap: 14px;
+    }
+
+    .intro-area h1 {
+        font-size: 32px;
+    }
+
+    .intro-area::after {
+        height: 125px;
+    }
+
+    .journey {
+        padding: 11px 15px;
+    }
+
+    .recommend-container {
+        padding: 20px 17px;
+    }
+
+    .result-section {
+        padding: 20px 17px;
+    }
+}
+/* 감정 분석 중 안내 문구 */
+#moodLoading {
+    display: none;
+    width: 100%;
+    flex-basis: 100%;
+    box-sizing: border-box;
+
+    text-align: center;
+    margin: 12px 0 0;
+    padding: 10px 0;
+
+    font-size: 13px;
+    color: #8b8175;
 }

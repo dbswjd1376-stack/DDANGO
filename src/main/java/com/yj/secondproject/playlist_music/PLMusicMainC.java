@@ -14,11 +14,9 @@ public class PLMusicMainC extends HttpServlet {
 
     @Override
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        // 선택한 플레이리스트의 내용 조회
-//        PlayListDAO.selMyPlayList(request, );
+        // 선택한 플리에 노래추가를 할 곳으로 보내야함
 
-
-        request.setAttribute("content", "/jsp/main/home.jsp");
+        request.setAttribute("content", "/jsp/playlist_Music/playListAddMusic.jsp");
         request.getRequestDispatcher("/jsp/main/index.jsp").forward(request, response);
     }
 
