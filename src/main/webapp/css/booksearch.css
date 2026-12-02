@@ -1429,3 +1429,18 @@ a {
     font-size: 13px;
     color: #8b8175;
 }
+
+/* 기존 추천 선택 요소 클릭 보장 */
+.mood-options {
+    position: relative;
+    z-index: 2;
+}
+
+.mood-option {
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+    pointer-events: auto;
+    user-select: none;
+}
+
