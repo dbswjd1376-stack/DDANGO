@@ -7,6 +7,7 @@ const playlistStatus = document.getElementById("playlist-status");
 
 const playlistDetail = document.getElementById("music-playlist-detail");
 const selectedPlaylist = document.getElementById("music-selected-playlist");
+const selectedPlaylistCover = document.getElementById("music-selected-cover");
 const backToPlaylists = document.getElementById("music-back-to-playlists");
 let playlistRequest = 0;
 let openedCard;
@@ -151,6 +152,7 @@ function closePlaylistDetail(restoreFocus = false) {
     statusText.textContent = "";
     playlistDetail.hidden = true;
     selectedPlaylist.replaceChildren();
+    selectedPlaylistCover.replaceChildren();
     playlists.hidden = false;
     playlistStatus.hidden = false;
 
@@ -160,7 +162,8 @@ function closePlaylistDetail(restoreFocus = false) {
 
 backToPlaylists.addEventListener("click", () => closePlaylistDetail(true));
 
-async function loadStoredPlaylists(moodCodes, genreCode) {
+async function loadStoredPlaylists(selectedMoods, genreCode) {
+    const moodCodes = selectedMoods.map((button) => button.dataset.mood);
     const request = ++playlistRequest;
     closePlaylistDetail();
     playlists.replaceChildren();
@@ -172,7 +175,10 @@ async function loadStoredPlaylists(moodCodes, genreCode) {
         const params = new URLSearchParams({ genre: genreCode });
 
         // mood=unrequited-love&mood=loneliness처럼 같은 이름으로 여러 번 보내요.
-        moodCodes.forEach((code) => params.append("mood", code));
+        selectedMoods.forEach((button) => {
+            params.append("mood", button.dataset.mood);
+            if (button.dataset.tag) params.append("tag", button.dataset.tag);
+        });
 
         const results = await fetchMusic("/db-playlists", params);
         if (request !== playlistRequest) return;
@@ -189,7 +195,9 @@ async function loadStoredPlaylists(moodCodes, genreCode) {
             button.addEventListener("click", () => {
                 closePlaylistDetail();
                 openedCard = button;
-                selectedPlaylist.append(...playlistCardContent(playlist));
+                const [cover, ...description] = playlistCardContent(playlist);
+                selectedPlaylistCover.replaceChildren(cover);
+                selectedPlaylist.replaceChildren(...description);
                 playlists.hidden = true;
                 playlistStatus.hidden = true;
                 playlistDetail.hidden = false;
@@ -211,14 +219,14 @@ async function loadStoredPlaylists(moodCodes, genreCode) {
 
 let trackRequest = 0;
 
-async function loadStoredTracks(playlist) {
+async function loadStoredTracks(playlist, mode = "mood") {
     const request = ++trackRequest;
     tracks.replaceChildren();
     statusText.textContent = playlist.title + " 곡을 불러오는 중…";
 
     try {
         const rows = await fetchMusic("/db-playlist-tracks", {
-            playlistId: playlist.playlistId
+            playlistId: playlist.playlistId, mode
         });
         if (request !== trackRequest) return;
 
@@ -243,15 +251,48 @@ async function loadStoredTracks(playlist) {
                 button.appendChild(image);
             }
 
-            button.append(song.name + " — " + song.artist.name);
+            const label = document.createElement("span");
+            label.textContent = song.name + " — " + song.artist.name;
+            if (song.releaseDate) {
+                const date = document.createElement("small");
+                date.style.display = "block";
+                date.textContent = "발매 " + song.releaseDate;
+                label.appendChild(date);
+            }
+            if (song.moodCodes) {
+                const moods = document.createElement("small");
+                moods.style.display = "block";
+                moods.textContent = song.moodCodes.split(",").map((code) => {
+                    const mood = moodButtons.find((candidate) => candidate.dataset.mood === code);
+                    return mood?.textContent.trim() || code;
+                }).join(" · ");
+                label.appendChild(moods);
+            }
+            button.append(label);
             button.addEventListener("click", () => playFromTrack(songs, index));
             item.appendChild(button);
             tracks.appendChild(item);
         });
 
-        statusText.textContent = songs.length
-            ? playlist.title + " · " + songs.length + "곡"
-            : "이 플리에 저장된 곡이 없어요.";
+        if (mode === "mood") {
+            statusText.textContent = songs.length === 20
+                ? playlist.title + " · 감정 랜덤 20곡"
+                : "선택한 영어 감정 태그와 장르에 일치하는 곡이 " + songs.length + "개예요.";
+            const saved = document.createElement("button");
+            saved.type = "button";
+            saved.textContent = "저장된 수록곡 보기";
+            saved.addEventListener("click", () => loadStoredTracks(playlist, "saved"));
+            statusText.append(" ", saved);
+        } else {
+            statusText.textContent = songs.length
+                ? playlist.title + " · 저장된 수록곡 " + songs.length + "개"
+                : "이 플리에 저장된 곡이 없어요.";
+            const random = document.createElement("button");
+            random.type = "button";
+            random.textContent = "감정 랜덤곡 보기";
+            random.addEventListener("click", () => loadStoredTracks(playlist));
+            statusText.append(" ", random);
+        }
     } catch (error) {
         if (request === trackRequest) statusText.textContent = error.message;
     }
@@ -540,20 +581,19 @@ resetButton.addEventListener("click", () => {
 
 recommendButton.addEventListener("click", async () => {
     // 목표 감정이 있으면 그 감정을, 없으면 남은 감정 전부를 사용해요.
-    const moodCodes = targetMood.value
-        ? [targetMood.value]
-        : moodButtons.filter(isSelected)
-            .map((button) => button.dataset.mood);
+    const selectedMoods = targetMood.value
+        ? moodButtons.filter((button) => button.dataset.mood === targetMood.value)
+        : moodButtons.filter(isSelected);
 
     const genres = selectedGenres();
 
-    if (!moodCodes.length || genres.length !== 1) {
+    if (!selectedMoods.length || genres.length !== 1) {
         playlistStatus.textContent = "감정을 하나 이상, 장르를 하나 남겨 주세요.";
         return;
     }
 
     playlistQuery.textContent = "";
-    await loadStoredPlaylists(moodCodes, genres[0].dataset.genre);
+    await loadStoredPlaylists(selectedMoods, genres[0].dataset.genre);
 });
 
 updateRemaining();

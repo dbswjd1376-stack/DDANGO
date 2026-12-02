@@ -91,18 +91,22 @@ public class MusicApiServlet extends HttpServlet {
         if ("/db-playlists".equals(path)) {
             String genre = request.getParameter("genre");
             String[] moodValues = request.getParameterValues("mood");
+            String[] tagValues = request.getParameterValues("tag");
 
             if (genre == null || !genre.matches("pop|jpop|kpop|hiphop|ballad")
-                    || moodValues == null || moodValues.length > 53) {
+                    || moodValues == null || moodValues.length > 53
+                    || (tagValues != null && tagValues.length != moodValues.length)) {
                 response.sendError(400, "Invalid moods or genre");
                 return;
             }
 
             // 같은 감정이 두 번 넘어오면 한 번만 사용합니다.
             Set<String> moods = new LinkedHashSet<>();
-            for (String mood : moodValues) {
-                if (!MOOD_TO_TAG.containsKey(mood)) {
-                    response.sendError(400, "Unknown mood");
+            for (int i = 0; i < moodValues.length; i++) {
+                String mood = moodValues[i];
+                String expectedTag = MOOD_TO_TAG.get(mood);
+                if (expectedTag == null || (tagValues != null && !expectedTag.equals(tagValues[i]))) {
+                    response.sendError(400, "Unknown mood or mismatched tag");
                     return;
                 }
                 moods.add(mood);
@@ -136,7 +140,10 @@ public class MusicApiServlet extends HttpServlet {
             params.put("playlistId", playlistId);
 
             try (SqlSession session = DdangoDB.connect()) {
-                writeJson(response, session.selectList("PlaylistMapper.findTracks", params));
+                String query = "mood".equals(request.getParameter("mode"))
+                        ? "PlaylistMapper.findMoodTracks"
+                        : "PlaylistMapper.findTracks";
+                writeJson(response, session.selectList(query, params));
             }
             return;
         }
