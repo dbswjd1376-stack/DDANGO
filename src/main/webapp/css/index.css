@@ -206,8 +206,8 @@ header nav a:hover {
 }
 
 .hero h1 em {
-    color: #AB0412;
-    font-style: normal;
+	color: #AB0412;
+	font-style: normal;
 }
 
 .hero-description {
@@ -289,24 +289,21 @@ header nav a:hover {
 }
 
 .record-sticker {
-    position: absolute;
-    right: 0;
-    bottom: 20px;
-
-    background-color: #6b574b;
-    border: 2px solid var(--black);
-    color:#F3ECE1;
-
-    padding: 18px;
-
-    font-size: 24px;
-    font-weight: 900;
-    line-height: 1.1;
-
-    transform: rotate(12deg);
+	position: absolute;
+	right: 0;
+	bottom: 20px;
+	background-color: #6b574b;
+	border: 2px solid var(--black);
+	color: #F3ECE1;
+	padding: 18px;
+	font-size: 24px;
+	font-weight: 900;
+	line-height: 1.1;
+	transform: rotate(12deg);
 }
 
-@keyframes record-spin {from { transform:rotate(0deg);
+@
+keyframes record-spin {from { transform:rotate(0deg);
 	
 }
 
@@ -320,15 +317,12 @@ to {
    움직이는 텍스트 배너
 ========================= */
 .marquee {
-    overflow: hidden;
-
-    background-color: #6b574b;
-    color: var(--black);
-
-    border-top: 1px solid var(--black);
-    border-bottom: 1px solid var(--black);
-
-    padding: 13px 0;
+	overflow: hidden;
+	background-color: #6b574b;
+	color: var(--black);
+	border-top: 1px solid var(--black);
+	border-bottom: 1px solid var(--black);
+	padding: 13px 0;
 }
 
 .marquee-track {
@@ -338,15 +332,16 @@ to {
 }
 
 .marquee-track span {
-    font-size: 18px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    white-space: nowrap;
-    color: #F3ECE1;
-    padding-right: 25px;
+	font-size: 18px;
+	font-weight: 900;
+	letter-spacing: 2px;
+	white-space: nowrap;
+	color: #F3ECE1;
+	padding-right: 25px;
 }
 
-@keyframes marquee-scroll {from { transform:translateX(0);
+@
+keyframes marquee-scroll {from { transform:translateX(0);
 	
 }
 

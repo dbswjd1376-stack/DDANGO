@@ -3,6 +3,7 @@ package com.yj.secondproject.playlist;
 import com.cloudinary.Cloudinary;
 import com.cloudinary.Transformation;
 import com.cloudinary.utils.ObjectUtils;
+import com.google.gson.Gson;
 import com.oreilly.servlet.MultipartRequest;
 import com.oreilly.servlet.multipart.DefaultFileRenamePolicy;
 import com.yj.secondproject.DdangoDB;
@@ -231,6 +232,7 @@ public class PlayListDAO {
             sqlSession = DdangoDB.connect();
             List<PlayListDTO> list = sqlSession.selectList("ddango_pl.selectEditorPlayList", uId);
             request.setAttribute("editorPlayLists", list);
+            System.out.println(list);
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
@@ -248,6 +250,7 @@ public class PlayListDAO {
             sqlSession = DdangoDB.connect();
             List<PlayListDTO> list = sqlSession.selectList("ddango_pl.selectRandomPlayList", excludeUId);
             request.setAttribute("randomPlayLists", list);
+            System.out.println(list);
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
@@ -274,6 +277,21 @@ public class PlayListDAO {
 	            if (sqlSession != null) sqlSession.close();
 	        }
 		
+	}
+
+	public static String searchMusic(HttpServletRequest request) {
+		
+			System.out.println(request.getParameter("title"));
+	        try(SqlSession sqlSession = DdangoDB.connect()) {
+	            List<TrackDTO> list = sqlSession.selectList("ddango_pl.searchMusic", request.getParameter("title"));
+	            Gson g = new Gson();
+	            return g.toJson(list);	
+	            
+	            //	            return list;
+	        } catch (Exception e) {
+	            e.printStackTrace();
+	        }
+		return null;
 	}
 
 }
