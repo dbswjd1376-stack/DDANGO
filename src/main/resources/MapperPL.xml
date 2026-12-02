@@ -87,4 +87,21 @@
 		FROM ai_music
 		where e_id = #{id}
 	</select>
+	
+	<select id="searchMusic" resultType="com.yj.secondproject.playlist.TrackDTO">
+SELECT t.track_name,
+       t.artist_name,
+       t.image_url,
+       t.lastfm_url
+FROM (
+    SELECT t.*,
+           ROW_NUMBER() OVER (
+               PARTITION BY track_name, artist_name
+               ORDER BY track_key
+           ) AS rn
+    FROM rec_playlist_track t
+    WHERE UPPER(track_name) LIKE UPPER(#{title}) || '%'
+) t
+WHERE t.rn = 1
+	</select>
 </mapper>
