@@ -119,6 +119,11 @@
         FROM REVIEW r JOIN USERS u ON r.u_id = u.u_id ORDER BY r.r_id DESC
     </select>
 
+    <!-- 2. 리뷰 등록 -->
+    <insert id="addReview">
+        insert into review ( r_id, u_id, r_title, r_content) values (REVIEW_SEQ.NEXTVAL, #{u_id}, #{r_title}, #{r_content})
+    </insert>
+
 
 
 
