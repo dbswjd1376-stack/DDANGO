@@ -161,14 +161,19 @@
         <section id="music-playlist-detail" hidden aria-labelledby="music-detail-title">
             <button id="music-back-to-playlists" type="button">← 전체 플레이리스트</button>
             <div class="music-detail-layout">
-                <div id="music-selected-playlist"></div>
+                <div class="music-selected-column">
+                    <div class="music-selected-stage">
+                        <div id="music-selected-cover"></div>
+                        <iframe id="music-player" title="YouTube 음악 플레이어"
+                                width="480" height="270" allowfullscreen
+                                referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+                    </div>
+                    <div id="music-selected-playlist"></div>
+                </div>
                 <div class="music-detail-tracks">
                     <h2 id="music-detail-title">수록곡</h2>
                     <p id="music-status" role="status"></p>
                     <ol id="music-tracks"></ol>
-                    <iframe id="music-player" title="YouTube 음악 플레이어"
-                            width="480" height="270" allowfullscreen
-                            referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
                 </div>
             </div>
         </section>
