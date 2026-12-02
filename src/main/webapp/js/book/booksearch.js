@@ -1,7 +1,7 @@
 
 // 마지막으로 분석된 감정 코드 저장
 let currentMoods = [];
-let currentRecommendations=[];
+let currentRecommendations = [];
 
 
 // 처음 접속했을 때 감정 분석 영역 숨기기
@@ -158,12 +158,12 @@ function loadMood(title) {
                 throw new Error("추천 조합 3개를 받아오지 못했어요.");
             }
 
-            // 각 조합에 감정 태그가 2~3개 있는지 확인
+            // 각 조합에 감정 태그가 1~2개 있는지 확인
             recommendations.forEach(function(recommendation) {
 
                 if (!Array.isArray(recommendation.moods)
-                    || recommendation.moods.length < 2
-                    || recommendation.moods.length > 3) {
+                    || recommendation.moods.length < 1
+                    || recommendation.moods.length > 2) {
 
                     throw new Error(
                         "추천 " + (recommendations.indexOf(recommendation) + 1)
@@ -224,88 +224,39 @@ function selectRecommendation(index) {
 
     const recommendation = currentRecommendations[index];
 
-    if (!recommendation) {
+    if (!recommendation || !Array.isArray(recommendation.moods)) {
         console.error("선택한 추천 조합이 없습니다.", index);
+        return;
+    }
+
+    // 감정 태그 1~2개인지 확인
+    if (recommendation.moods.length < 1
+        || recommendation.moods.length > 2) {
+        console.error("감정 태그 개수가 올바르지 않습니다.");
         return;
     }
 
     const options = document.querySelectorAll(".mood-option");
 
     if (!options[index]) {
-        console.error("추천 버튼을 찾을 수 없습니다.", index);
+        console.error("추천 선택 요소를 찾을 수 없습니다.");
         return;
     }
 
-    // 기존 버튼의 선택 효과 초기화
-    options.forEach(function(option) {
-        option.classList.remove("active");
-    });
-
-    // 선택한 버튼만 활성화
-    options[index].classList.add("active");
-
-    // 선택한 감정 조합의 영문 코드 저장
-    currentMoods = recommendation.moods.map(function(mood) {
-        return mood.eng;
-    });
-
-    // 기존 감정 태그 영역 비우기
-    const box = document.getElementById("moodResult");
-    box.innerHTML = "";
-
-    // 선택한 조합의 감정 태그 모두 출력
-    recommendation.moods.forEach(function(mood) {
-
-        const tag = document.createElement("span");
-
-        tag.className = "mood-tag";
-        tag.textContent = mood.kor;
-
-        box.appendChild(tag);
-
-    });
-
-    console.log("선택한 추천 번호:", index + 1);
-    console.log("선택한 감정 태그:", recommendation.moods);
-    console.log("전달할 영문 감정 코드:", currentMoods);
-
-    // 선택한 감정 조합으로 플레이리스트 검색
-    loadPlaylist();
-}
-
-
-// 추천 조합 선택
-function selectRecommendation(index) {
-
-    const recommendation = currentRecommendations[index];
-
-    if (!recommendation || !Array.isArray(recommendation.moods)) {
-        return;
-    }
-
-    // 감정 태그가 2~3개인지 확인
-    if (recommendation.moods.length < 2
-        || recommendation.moods.length > 3) {
-        return;
-    }
-
-    // 기존 JSP의 추천 선택 영역에서 선택 상태 변경
-    const options = document.querySelectorAll(".mood-option");
-
+    // 선택 상태 초기화
     options.forEach(function(option) {
         option.classList.remove("active");
     });
 
     options[index].classList.add("active");
 
-    // 선택한 감정 조합의 영문 코드 저장
+    // 선택한 감정 조합 저장
     currentMoods = recommendation.moods.map(function(mood) {
         return mood.eng;
     });
 
-    // 기존 AI 감정 추천 영역에 태그 표시
+    // 감정 태그 출력
     const box = document.getElementById("moodResult");
-
     box.innerHTML = "";
 
     recommendation.moods.forEach(function(mood) {
@@ -318,9 +269,10 @@ function selectRecommendation(index) {
         box.appendChild(tag);
     });
 
-    console.log("선택한 감정 조합:", currentMoods);
+    console.log("선택한 추천:", index + 1);
+    console.log("선택한 감정:", currentMoods);
 
-    // 선택한 감정 조합으로 플레이리스트 검색
+    // 선택한 감정으로 플리 검색
     loadPlaylist();
 }
 
