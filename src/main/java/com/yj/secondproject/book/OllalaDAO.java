@@ -165,6 +165,158 @@ public class OllalaDAO {
         return result.size() > 3 ? result.subList(0, 3) : result;
     }   // ← parseAndValidate() 끝
 
+
+
+
+    // [5-2] AI가 추천 감정 조합 3개를 생성하도록 요청
+    private String callRecommendationModel(String text, Map<String, MoodDTO> moods)
+            throws Exception {
+
+        // DB에 등록된 감정 목록 만들기
+        String moodList = moods.values().stream()
+                .map(m -> "- " + m.getM_name_kor() + " (" + m.getM_name_eng() + ")")
+                .collect(Collectors.joining("\n"));
+
+        String prompt = "다음은 책 소개글입니다.\n\n"
+                + text + "\n\n"
+
+                + "아래 감정 목록을 이용해 이 책의 분위기를 표현하는 감정 조합을 3개 추천하세요.\n\n"
+
+                + "[반드시 지켜야 하는 규칙]\n"
+                + "1. recommendations 안에는 반드시 추천 조합 3개를 넣으세요.\n"
+                + "2. 각 추천 조합의 moods 배열에는 감정을 반드시 2개 또는 3개 넣으세요.\n"
+                + "3. moods 배열에 감정이 1개만 들어가는 것은 절대 허용하지 않습니다.\n"
+                + "4. 각 추천 조합은 서로 다른 분위기가 느껴지도록 구성하세요.\n"
+                + "5. 모든 감정은 아래 DB 감정 목록에서만 선택하세요.\n"
+                + "6. 한글 이름과 영문 이름은 DB 목록의 값을 그대로 사용하세요.\n"
+                + "7. 감정 조합을 만들기 어렵더라도 감정을 1개만 반환하지 마세요.\n"
+                + "8. JSON 이외의 설명이나 문장은 출력하지 마세요.\n\n"
+
+                + "[DB 감정 목록]\n"
+                + moodList + "\n\n"
+
+                + "[올바른 응답 형식]\n"
+                + "{\n"
+                + "  \"recommendations\": [\n"
+                + "    {\"moods\": [\n"
+                + "      {\"kor\": \"DB에 있는 감정명1\", \"eng\": \"DB에 있는 영문명1\"},\n"
+                + "      {\"kor\": \"DB에 있는 감정명2\", \"eng\": \"DB에 있는 영문명2\"}\n"
+                + "    ]},\n"
+                + "    {\"moods\": [\n"
+                + "      {\"kor\": \"DB에 있는 감정명3\", \"eng\": \"DB에 있는 영문명3\"},\n"
+                + "      {\"kor\": \"DB에 있는 감정명4\", \"eng\": \"DB에 있는 영문명4\"}\n"
+                + "    ]},\n"
+                + "    {\"moods\": [\n"
+                + "      {\"kor\": \"DB에 있는 감정명5\", \"eng\": \"DB에 있는 영문명5\"},\n"
+                + "      {\"kor\": \"DB에 있는 감정명6\", \"eng\": \"DB에 있는 영문명6\"}\n"
+                + "    ]}\n"
+                + "  ]\n"
+                + "}";
+
+        return ollamaClient.chat(prompt);
+    }
+
+
+
+    // [5-3] AI가 반환한 추천 조합을 검증
+    private List<List<MoodDTO>> parseRecommendations(
+            String content, Map<String, MoodDTO> moods) {
+
+        JsonElement root = JsonParser.parseString(content);
+
+        if (!root.isJsonObject()) {
+            throw new IllegalArgumentException("추천 결과 JSON 형식이 올바르지 않습니다.");
+        }
+
+        JsonObject obj = root.getAsJsonObject();
+
+        if (!obj.has("recommendations")
+                || !obj.get("recommendations").isJsonArray()) {
+            throw new IllegalArgumentException("추천 조합이 없습니다.");
+        }
+
+        JsonArray recommendations = obj.getAsJsonArray("recommendations");
+
+        List<List<MoodDTO>> results = new ArrayList<>();
+        Set<String> combinationKeys = new HashSet<>();
+
+        for (JsonElement element : recommendations) {
+
+            if (!element.isJsonObject()) continue;
+
+            JsonObject recommendation = element.getAsJsonObject();
+
+            if (!recommendation.has("moods")
+                    || !recommendation.get("moods").isJsonArray()) {
+                continue;
+            }
+
+            JsonArray moodArray = recommendation.getAsJsonArray("moods");
+
+            // 감정 태그가 2~3개인 조합만 사용
+            if (moodArray.size() < 2 || moodArray.size() > 3) {
+                continue;
+            }
+
+            // 기존 감정 검증 메서드 재사용
+            List<MoodDTO> selected = parseAndValidate(
+                    moodArray.toString(), moods);
+
+
+
+
+            if (selected.size() < 2 || selected.size() > 3) {
+                continue;
+            }
+
+            // 중복 추천 조합 방지
+            String key = selected.stream()
+                    .map(MoodDTO::getM_name_eng)
+                    .sorted()
+                    .collect(Collectors.joining(","));
+
+            if (!combinationKeys.contains(key)) {
+                combinationKeys.add(key);
+                results.add(selected);
+            }
+
+            if (results.size() == 3) {
+                break;
+            }
+        }
+
+        if (results.size() != 3) {
+            throw new IllegalArgumentException(
+                    "AI가 서로 다른 감정 추천 조합 3개를 생성하지 못했습니다.");
+        }
+
+        return results;
+    }
+
+
+    // [5-4] 책 전체 감정 추천 조합 3개 생성
+    public List<List<MoodDTO>> extractRecommendations(String fileName)
+            throws Exception {
+
+        String text = readResource(fileName).trim();
+
+        if (text.length() > 5000) {
+            text = text.substring(0, 5000);
+        }
+
+        Map<String, MoodDTO> moods = loadMoods();
+
+        String content = callRecommendationModel(text, moods);
+
+        System.out.println("AI 감정 추천 조합: " + content);
+
+        return parseRecommendations(content, moods);
+    }
+
+
+
+
+
     // [6-1] 테스트용: test.txt 고정, 모델의 원본 JSON 문자열을 그대로 반환
     public String extract() throws Exception {
         String text = readResource("test.txt").trim();   // trim() : 앞뒤 공백/줄바꿈 제거
