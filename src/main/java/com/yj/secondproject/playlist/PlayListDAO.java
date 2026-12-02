@@ -12,6 +12,7 @@ import org.apache.ibatis.session.SqlSession;
 import javax.servlet.http.HttpServletRequest;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -253,5 +254,26 @@ public class PlayListDAO {
             if (sqlSession != null) sqlSession.close();
         }
     }
+
+	public static void selAIPlayList(HttpServletRequest request) {
+		 SqlSession sqlSession = null;
+
+	        try {
+	            sqlSession = DdangoDB.connect();
+	            
+	            List<AIEmotionDTO> list = sqlSession.selectList("ddango_pl.selectAIEmotion");
+	            for (AIEmotionDTO emotion : list) {
+	            	System.out.println(emotion.getE_id());
+	            	emotion.setMusics(sqlSession.selectList("ddango_pl.selectAIPlayList", emotion.getE_id()));
+				}
+
+	            request.setAttribute("emotionList", list);
+	        } catch (Exception e) {
+	            e.printStackTrace();
+	        } finally {
+	            if (sqlSession != null) sqlSession.close();
+	        }
+		
+	}
 
 }

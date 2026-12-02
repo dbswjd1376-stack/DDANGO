@@ -14,6 +14,8 @@
     <!-- 공통 CSS -->
     <link rel="stylesheet"
           href="/css/index.css">
+    <link rel="stylesheet"
+          href="/css/ai.css">
 
     <!-- 로그인 페이지 CSS -->
     <c:if test="${content == '/jsp/main/login.jsp'}">
