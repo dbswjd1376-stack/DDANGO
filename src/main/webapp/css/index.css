@@ -82,7 +82,7 @@ header nav a {
 }
 
 header nav a:hover {
-	color: #e65338;
+	color: #6b574b;
 }
 
 /* 회원가입, 로그인, 로그아웃 영역 */
@@ -302,8 +302,9 @@ header nav a:hover {
 	transform: rotate(12deg);
 }
 
-@
-keyframes record-spin {from { transform:rotate(0deg);
+
+
+@keyframes record-spin {from { transform:rotate(0deg);
 	
 }
 
@@ -340,8 +341,7 @@ to {
 	padding-right: 25px;
 }
 
-@
-keyframes marquee-scroll {from { transform:translateX(0);
+@keyframes marquee-scroll {from { transform:translateX(0);
 	
 }
 
@@ -645,6 +645,7 @@ to {
 	font-size: 32px;
 	font-weight: 900;
 	letter-spacing: -1.5px;
+	color: #AB0412;
 }
 
 .dd-footer-logo span {
@@ -702,6 +703,7 @@ to {
 	font-weight: 900;
 	line-height: 1.1;
 	letter-spacing: -0.8px;
+	color: #AB0412;
 }
 
 .dd-footer-slogan span {
@@ -1022,4 +1024,403 @@ to {
 	text-align: center;
 	font-size: 15px;
 	color: var(--gray);
+}
+
+
+/* ==============================
+   HEADER - 노래 검색
+============================== */
+
+.header-search {
+	position: relative;
+
+	width: 220px;
+	min-width: 150px;
+
+	flex-shrink: 1;
+}
+
+
+/* ==============================
+   1. 검색창 영역
+============================== */
+
+.search-input-wrap {
+	display: flex;
+	align-items: center;
+
+	gap: 10px;
+
+	width: 100%;
+	height: 42px;
+
+	padding: 0 16px;
+
+	background-color: #fffdf7;
+
+	border: 1px solid #d3cdc2;
+	border-radius: 40px;
+
+	transition: 0.2s ease;
+}
+
+
+/* 검색창에 마우스를 올렸을 때 */
+
+.search-input-wrap:hover {
+	border-color: #AB0412;
+}
+
+
+/* 검색창에 글자를 입력할 때 */
+
+.search-input-wrap:focus-within {
+	border-color: #AB0412;
+
+	box-shadow: 0 0 0 3px rgba(171, 4, 18, 0.06);
+}
+
+
+/* 돋보기 아이콘 */
+
+.search-icon {
+	color: #AB0412;
+
+	flex-shrink: 0;
+}
+
+
+/* 검색 입력창 */
+
+.header-search #search {
+	width: 100%;
+	min-width: 0;
+
+	padding: 0;
+
+	background-color: transparent;
+
+	border: none;
+	outline: none;
+
+	color: var(--black);
+
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 500;
+}
+
+
+/* 검색창 안내 문구 */
+
+.header-search #search::placeholder {
+	color: #99948c;
+
+	font-size: 12px;
+}
+
+
+/* ==============================
+   2. 검색 결과 드롭다운
+============================== */
+
+.header-search #search-result {
+	position: absolute;
+
+	top: calc(100% + 12px);
+	left: 0;
+
+	width: 320px;
+	max-width: calc(100vw - 40px);
+	max-height: 340px;
+
+	padding: 10px;
+
+	background-color: #fffdf7;
+
+	border: 1px solid #d3cdc2;
+	border-radius: 14px;
+
+	box-shadow: 0 10px 30px rgba(32, 34, 30, 0.12);
+
+	color: var(--black);
+
+	font-size: 13px;
+
+	overflow-y: auto;
+
+	z-index: 1000;
+}
+
+
+/* 검색 결과가 없을 때 영역 숨기기 */
+
+.header-search #search-result:empty {
+	display: none;
+}
+
+
+/* ==============================
+   3. 검색 결과 상단
+============================== */
+
+.header-search #search-result {
+	width: 340px;
+	max-height: 420px;
+
+	padding: 12px;
+
+	border-radius: 16px;
+}
+
+
+/* 검색 결과 개수 */
+
+.search-result-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+
+	padding: 8px 8px 14px;
+
+	border-bottom: 1px solid #e3ded5;
+
+	margin-bottom: 5px;
+
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 1px;
+}
+
+.search-result-heading span:first-child {
+	color: #AB0412;
+}
+
+.search-result-heading span:last-child {
+	color: var(--gray);
+}
+
+
+/* ==============================
+   4. 개별 음악 검색 결과
+============================== */
+
+.search-music-item {
+	display: flex;
+	align-items: center;
+
+	gap: 12px;
+
+	padding: 12px 8px;
+
+	border-bottom: 1px solid #eae5dc;
+	border-radius: 6px;
+
+	transition: background-color 0.2s ease;
+}
+
+
+/* 마지막 음악 구분선 제거 */
+
+.search-music-item:last-child {
+	border-bottom: none;
+}
+
+
+/* 마우스 Hover */
+
+.search-music-item:hover {
+	background-color: #f0e5df;
+}
+
+
+/* ==============================
+   5. 앨범 이미지
+============================== */
+
+.search-album-img {
+	display: block;
+
+	width: 48px;
+	height: 48px;
+
+	object-fit: cover;
+
+	background-color: #e3ded5;
+
+	border-radius: 6px;
+
+	flex-shrink: 0;
+}
+
+
+/* ==============================
+   6. 음악 제목 및 아티스트
+============================== */
+
+.search-music-info {
+	display: flex;
+	flex-direction: column;
+
+	flex: 1;
+
+	gap: 4px;
+
+	min-width: 0;
+}
+
+
+/* 노래 제목 */
+
+.search-track-name {
+	color: var(--black);
+
+	font-size: 14px;
+	font-weight: 700;
+
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+
+/* 아티스트 이름 */
+
+.search-artist-name {
+	color: var(--gray);
+
+	font-size: 12px;
+	font-weight: 500;
+
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+
+/* 제목 Hover 효과 */
+
+.search-music-item:hover .search-track-name {
+	color: #AB0412;
+}
+
+
+/* ==============================
+   7. 오른쪽 음표 아이콘
+============================== */
+
+.search-music-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 30px;
+	height: 30px;
+
+	background-color: #f3ece1;
+
+	border-radius: 50%;
+
+	color: #AB0412;
+
+	font-size: 16px;
+
+	flex-shrink: 0;
+
+	transition: 0.2s ease;
+}
+
+.search-music-item:hover .search-music-icon {
+	background-color: #AB0412;
+
+	color: #fffdf7;
+}
+
+
+/* ==============================
+   8. 검색 결과가 없는 경우
+============================== */
+
+.search-empty {
+	padding: 30px 10px;
+
+	color: var(--gray);
+
+	font-size: 13px;
+	text-align: center;
+}
+
+
+/* ==============================
+   9. 반응형 디자인
+============================== */
+
+@media (max-width: 768px) {
+
+	.header-search #search-result {
+		width: 100%;
+	}
+
+	.search-album-img {
+		width: 42px;
+		height: 42px;
+	}
+
+	.search-track-name {
+		font-size: 13px;
+	}
+
+	.search-artist-name {
+		font-size: 11px;
+	}
+
+}
+
+/* ==============================
+   4. 검색 결과 스크롤바
+============================== */
+
+.header-search #search-result::-webkit-scrollbar {
+	width: 5px;
+}
+
+.header-search #search-result::-webkit-scrollbar-thumb {
+	background-color: #c5b7aa;
+
+	border-radius: 10px;
+}
+
+.header-search #search-result::-webkit-scrollbar-track {
+	background-color: transparent;
+}
+
+
+/* ==============================
+   5. 반응형 디자인
+============================== */
+
+@media (max-width: 1200px) {
+
+	.header-search {
+		width: 180px;
+	}
+
+}
+
+@media (max-width: 768px) {
+
+	.header-search {
+		width: 100%;
+
+		order: 2;
+	}
+
+	.header-search #search-result {
+		width: 100%;
+	}
+
+	.search-input-wrap {
+		height: 38px;
+	}
+
 }

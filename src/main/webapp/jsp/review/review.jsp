@@ -10,9 +10,9 @@
         <span class="review-kicker">
             DDANGO COMMUNITY / REVIEW
         </span>
-        <h1>우리의 취향을 나눠보아용</h1>
+        <h1>히히 여기 뭐라고 쓰지 의견 좀</h1>
         <p>
-            음악에 대한 감상과 나만의 이야기를 자유롭게 남겨보세용
+            음악에 대한 감상과 나만의 이야기를 자유롭게 남겨보세요!
         </p>
     </div>
 
@@ -25,7 +25,7 @@
 
         <button type="button"
                 class="review-write-button"
-                onclick="comingSoon(event)">
+                onclick="">
             리뷰 작성 +
         </button>
 

@@ -8,6 +8,7 @@ import org.apache.ibatis.session.SqlSession;
 import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ReviewDAO {
 
@@ -27,6 +28,62 @@ public class ReviewDAO {
             e.printStackTrace();
             request.setAttribute("reviewError", "리뷰 조회 실패");
 
+        } finally {
+            if (ss != null) {
+                ss.close();
+            }
+        }
+    }
+
+    // 2. 리뷰 등록
+    public static void addReview(HttpServletRequest request) {
+
+        SqlSession ss = null;
+
+        try {
+            // 로그인 회원 정보 가져오기
+            UserDTO loginUser = (UserDTO) request.getSession().getAttribute("loginUser");
+            // 작성자 회원번호
+            int u_id = loginUser.getU_id();
+            // 입력받은 리뷰 제목과 내용
+            String r_title = request.getParameter("r_title");
+            String r_content = request.getParameter("r_content");
+
+            // 제목 및 내용 입력 여부 검사
+            if (r_title == null || r_title.trim().isEmpty() || r_content == null
+                    || r_content.trim().isEmpty()) {
+                request.setAttribute("reviewAddResult", "empty");
+                return;
+            }
+            // 제목 및 내용 공백 제거
+            r_title = r_title.trim();
+            r_content = r_content.trim();
+
+            // 제목 및 내용 글자 수 검사
+            if (r_title.length() > 100 || r_content.length() > 1000) {
+                request.setAttribute("reviewAddResult", "length");
+                return;
+            }
+
+            // MyBatis에 전달할 데이터
+            Map<String, Object> review = new HashMap<>();
+            review.put("u_id", u_id);
+            review.put("r_title", r_title);
+            review.put("r_content", r_content);
+            ss = DdangoDB.connect();
+
+            // 리뷰 등록
+            if (ss.insert("ddango.addReview", review) == 1) {
+                ss.commit();
+                request.setAttribute("reviewAddResult", "success");
+                System.out.println("리뷰 등록 성공");
+            } else {
+                request.setAttribute("reviewAddResult", "fail");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            request.setAttribute("reviewAddResult", "fail");
         } finally {
             if (ss != null) {
                 ss.close();

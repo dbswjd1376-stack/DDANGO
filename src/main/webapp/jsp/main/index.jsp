@@ -38,6 +38,12 @@
 		href="${pageContext.request.contextPath}/css/notice.css">
 </c:if>
 
+	<!-- 리뷰 CSS -->
+	<c:if test="${content == '/jsp/review/review.jsp'}">
+		<link rel="stylesheet"
+			  href="${pageContext.request.contextPath}/css/review.css">
+	</c:if>
+
 
 
 </head>
@@ -52,12 +58,42 @@
 				DDANGO<span>딴거</span>
 			</a>
 
-				<div style="position: relative;">
-					<div>
-						<input id="search" placeholder="title">
-					</div>
-					<div id="search-result">wow</div>
+			<!-- 헤더 노래 검색 -->
+			<div class="header-search">
+
+				<div class="search-input-wrap">
+
+					<!-- 돋보기 아이콘 -->
+					<svg class="search-icon"
+						 xmlns="http://www.w3.org/2000/svg"
+						 width="18"
+						 height="18"
+						 viewBox="0 0 24 24"
+						 fill="none"
+						 stroke="currentColor"
+						 stroke-width="2"
+						 stroke-linecap="round"
+						 aria-hidden="true">
+
+						<circle cx="10.5" cy="10.5" r="7"/>
+
+						<line x1="16" y1="16" x2="21" y2="21"/>
+
+					</svg>
+
+					<!-- 검색창 -->
+					<input type="text"
+						   id="search"
+						   placeholder="노래 제목 검색"
+						   aria-label="노래 제목 검색"
+						   autocomplete="off">
+
 				</div>
+
+				<!-- 검색 결과 -->
+				<div id="search-result"></div>
+
+			</div>
 
 			<nav>
 				<a href="${pageContext.request.contextPath}/review"> REVIEW </a> <a
