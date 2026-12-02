@@ -19,7 +19,7 @@ public class UserMypageC extends HttpServlet {
 
         // 비로그인 사용자 접근 제한
         if (session.getAttribute("loginUser") == null) {
-            response.sendRedirect(request.getContextPath() + "/signup");
+            response.sendRedirect(request.getContextPath() + "/login");
             return;
         }
 
@@ -53,7 +53,7 @@ public class UserMypageC extends HttpServlet {
 
         // 비로그인 사용자 접근 제한
         if (session == null || session.getAttribute("loginUser") == null) {
-            response.sendRedirect(request.getContextPath() + "/signup");
+            response.sendRedirect(request.getContextPath() + "/login");
             return;
         }
 
