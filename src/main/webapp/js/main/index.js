@@ -23,7 +23,7 @@ document.addEventListener("click", function(event) {
     if (target == null) return;
 
     // 헤더의 회원가입 및 로그인 및 로고 버튼 제외
-    if (target.matches(".header-signup, a.login, a.logo a.ai")) return;
+    if (target.matches(".header-signup, a.login, a.logo")) return;
 
     // 로그인 및 회원가입 입력 폼 제외
     if (target.closest(".signup-form")) return;

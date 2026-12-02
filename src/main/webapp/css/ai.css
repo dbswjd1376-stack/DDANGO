@@ -1,55 +1,312 @@
 @charset "UTF-8";
 
-/* 감정 태그 영역 */
-.emotion-tags {
+/* ==============================
+   AI 자작곡 - NEW SOUND LAB
+============================== */
+
+.ai-section {
+    --ai-accent: #AB0412;
+    --ai-brown: #6b574b;
+    --ai-line: #d3cdc2;
+}
+
+
+/* ==============================
+   1. 감정 선택 영역
+============================== */
+
+.ai-section .emotion-tags {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
+
     gap: 10px;
+
     margin-bottom: 25px;
+    padding-top: 25px;
+
+    border-top: 1px solid var(--ai-line);
 }
 
-/* 감정 태그 */
-.emotion-tag {
-    padding: 10px 18px;
-    border: 1px solid #ddd;
-    border-radius: 30px;
-    background: white;
-    color: #555;
+
+/* 감정 선택 버튼 */
+
+.ai-section .emotion-tag {
+    padding: 10px 23px;
+
+    background-color: #fffdf7;
+
+    border: 1px solid var(--ai-line);
+    border-radius: 40px;
+
+    color: var(--ai-brown);
+
+    font-size: 14px;
+    font-weight: 600;
+
     cursor: pointer;
-    transition: 0.2s;
+
+    transition: 0.2s ease;
 }
 
-.emotion-tag:hover {
-    background: #eee;
+
+/* 감정 버튼 호버 */
+
+.ai-section .emotion-tag:hover {
+    background-color: #eadbd4;
+    border-color: var(--ai-brown);
 }
+
 
 /* 선택된 감정 */
-.emotion-tag.active {
-    background: #333;
-    color: white;
-    border-color: #333;
+
+.ai-section .emotion-tag.active {
+    background-color: var(--ai-accent);
+    border-color: var(--ai-accent);
+
+    color: #fffdf7;
 }
 
-/* 음악 콘텐츠 */
-.music-content {
+
+/* ==============================
+   2. 음악 목록 영역
+============================== */
+
+.ai-section .emotion-content {
+    width: 100%;
+
+    padding: 20px 30px;
+
+    background-color: #fffdf7;
+
+    border: 1px solid var(--ai-line);
+    border-radius: 8px;
+}
+
+
+/* 선택되지 않은 음악 목록 숨기기 */
+
+.ai-section .music-content {
     display: none;
 }
 
-.music-content.active {
+
+/* 선택된 음악 목록 표시 */
+
+.ai-section .music-content.active {
     display: block;
 }
 
-/* 음악 아이템 */
-.ai-item {
-    padding: 12px 15px;
-    border-bottom: 1px solid #eee;
-}
 
-.ai {
-    color: #333;
+/* 음악 링크 */
+
+.ai-section .ai {
+    display: block;
+
+    width: 100%;
+
+    color: var(--black);
     text-decoration: none;
 }
 
-.ai:hover {
-    color: #888;
+
+/* ==============================
+   3. 개별 음악 아이템
+============================== */
+
+.ai-section .ai-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+
+    width: 100%;
+    min-height: 85px;
+
+    margin: 0;
+    padding: 15px 10px;
+
+    background-color: transparent;
+
+    border-bottom: 1px solid #e2ddd2;
+
+    color: var(--black);
+
+    transition: background-color 0.2s ease;
+}
+
+
+/* 마지막 음악 구분선 제거 */
+
+.ai-section .ai:last-child .ai-item {
+    border-bottom: none;
+}
+
+
+/* 음악 아이템 호버 */
+
+.ai-section .ai-item:hover {
+    background-color: #f3efe7;
+    cursor: pointer;
+}
+
+
+/* ==============================
+   4. 왼쪽 음악 아이콘
+============================== */
+
+.ai-section .ai-item > div:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    background-color: #e8d7cc;
+
+    border-radius: 8px;
+
+    flex-shrink: 0;
+}
+
+.ai-section .ai-item > div:first-child svg {
+    fill: var(--ai-brown);
+}
+
+
+/* 음악 아이콘 색상 변경 */
+
+.ai-section .ai:nth-child(3n + 2)
+.ai-item > div:first-child {
+    background-color: #ded8e8;
+}
+
+.ai-section .ai:nth-child(3n)
+.ai-item > div:first-child {
+    background-color: #d9e2d0;
+}
+
+
+/* ==============================
+   5. 음악 제목 및 설명
+============================== */
+
+.ai-section .ai-song-info {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.ai-section .ai-song-info strong {
+    color: var(--black);
+
+    font-size: 16px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.ai-section .ai-song-info span {
+    color: var(--gray);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* ==============================
+   6. 오른쪽 재생 아이콘
+============================== */
+
+.ai-section .ai-item > div:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    background-color: transparent;
+
+    border: 1px solid var(--ai-accent);
+    border-radius: 50%;
+
+    flex-shrink: 0;
+
+    transition: 0.2s ease;
+}
+
+.ai-section .ai-item > div:last-child svg {
+    fill: var(--ai-accent);
+}
+
+
+/* 음악 아이템 호버 시 재생 버튼 변경 */
+
+.ai-section .ai:hover .ai-item > div:last-child {
+    background-color: var(--ai-accent);
+
+    transform: scale(1.05);
+}
+
+.ai-section .ai:hover .ai-item > div:last-child svg {
+    fill: #fffdf7;
+}
+
+
+/* ==============================
+   7. 반응형 디자인
+============================== */
+
+@media (max-width: 768px) {
+
+    .ai-section .emotion-tags {
+        gap: 8px;
+    }
+
+    .ai-section .emotion-tag {
+        padding: 8px 16px;
+
+        font-size: 12px;
+    }
+
+    .ai-section .emotion-content {
+        padding: 10px 15px;
+    }
+
+    .ai-section .ai-item {
+        gap: 12px;
+
+        min-height: 75px;
+
+        padding: 12px 5px;
+    }
+
+    .ai-section .ai-item > div:first-child {
+        width: 42px;
+        height: 42px;
+    }
+
+    .ai-section .ai-song-info strong {
+        font-size: 14px;
+    }
+
+    .ai-section .ai-song-info span {
+        font-size: 10px;
+    }
+
+    .ai-section .ai-item > div:last-child {
+        width: 35px;
+        height: 35px;
+    }
+
 }

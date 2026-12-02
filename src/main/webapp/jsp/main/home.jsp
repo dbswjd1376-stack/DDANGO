@@ -125,15 +125,15 @@
 	</div>
 </section>
 
-<!-- AI 자작곡 -->
-<section class="music-section">
+
+	<!-- AI 자작곡 -->
+	<section class="music-section ai-section">
 	<div class="section-top">
 		<div>
 			<span class="section-number">03 / NEW SOUND LAB</span>
 			<h2>세상에 없던 소리.</h2>
 			<p>AI로 만든 새로운 자작곡 플레이리스트.</p>
 		</div>
-		<button class="more" onclick="comingSoon()">모두 보기 ↗</button>
 	</div>
 
 	<!-- 감정 태그 영역 -->
@@ -162,7 +162,10 @@
 
 				<c:forEach items="${emotion.musics}" var="music">
 
-					<a class="ai" href="${music.a_url }" target="_blank">
+						<a class="ai"
+						   href="${music.a_url}"
+						   target="_blank"
+						   rel="noopener noreferrer">
 						<div class="ai-item">
 							<div>
 								<svg xmlns="http://www.w3.org/2000/svg" height="24px"
@@ -171,7 +174,15 @@
 									<path
 										d="M12 3l.01 10.55c-.59-.34-1.27-.55-2-.55C7.79 13 6 14.79 6 17s1.79 4 4.01 4S14 19.21 14 17V7h4V3h-6zm-1.99 16c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" /></svg>
 							</div>
-							<div>${music.a_title}</div>
+							<div class="ai-song-info">
+
+								<strong>
+									<c:out value="${music.a_title}"/>
+								</strong>
+
+								<span>DDANGO · AI ORIGINAL</span>
+
+							</div>
 							<div>
 								<svg xmlns="http://www.w3.org/2000/svg" height="24px"
 									viewBox="0 0 24 24" width="24px" fill="#1f1f1f">
@@ -239,4 +250,4 @@
 		</article>
 	</div> -->
 </section>
-<script src="js/ai.js"></script>
+<script src="${pageContext.request.contextPath}/js/ai.js"></script>
