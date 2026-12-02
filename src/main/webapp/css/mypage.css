@@ -26,7 +26,7 @@
 
     margin-bottom: 12px;
 
-    color: var(--orange, #e65338);
+    color: #AB0412;
 
     font-size: 13px;
     font-weight: 800;
@@ -45,7 +45,7 @@
 }
 
 .mypage-title h1 em {
-    color: var(--orange, #e65338);
+    color: #AB0412;
     font-style: normal;
 }
 
@@ -305,9 +305,9 @@
 /* 입력창 클릭 시 */
 
 .account-field input:focus {
-    outline: 1px solid var(--orange, #e65338);
+    outline: 1px solid #AB0412;
 
-    border-color: var(--orange, #e65338);
+    border-color: #AB0412;
 }
 
 
@@ -338,9 +338,9 @@
 }
 
 .account-submit:hover {
-    background-color: var(--orange, #e65338);
+    background-color: #AB0412;
 
-    border-color: var(--orange, #e65338);
+    border-color: #AB0412;
 }
 
 
