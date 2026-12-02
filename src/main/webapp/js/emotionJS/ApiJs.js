@@ -191,6 +191,7 @@ async function loadStoredPlaylists(selectedMoods, genreCode) {
             const button = document.createElement("button");
             button.type = "button";
             button.className = "music-playlist-card";
+            button.setAttribute("aria-label", playlist.title + " 재생");
             button.append(...playlistCardContent(playlist));
             button.addEventListener("click", () => {
                 closePlaylistDetail();
@@ -202,7 +203,7 @@ async function loadStoredPlaylists(selectedMoods, genreCode) {
                 playlistStatus.hidden = true;
                 playlistDetail.hidden = false;
                 backToPlaylists.focus();
-                loadStoredTracks(playlist);
+                loadStoredTracks(playlist, "mood", true);
             });
             item.appendChild(button);
             playlists.appendChild(item);
@@ -219,7 +220,7 @@ async function loadStoredPlaylists(selectedMoods, genreCode) {
 
 let trackRequest = 0;
 
-async function loadStoredTracks(playlist, mode = "mood") {
+async function loadStoredTracks(playlist, mode = "mood", autoplay = false) {
     const request = ++trackRequest;
     tracks.replaceChildren();
     statusText.textContent = playlist.title + " 곡을 불러오는 중…";
@@ -229,6 +230,10 @@ async function loadStoredTracks(playlist, mode = "mood") {
             playlistId: playlist.playlistId, mode
         });
         if (request !== trackRequest) return;
+
+        if (autoplay && mode === "mood" && rows.length === 0) {
+            return loadStoredTracks(playlist, "saved", true);
+        }
 
         // 기존 playFromTrack()이 쓰는 song.artist.name 형태에 맞춰요.
         const songs = rows.map((row) => ({
@@ -293,6 +298,8 @@ async function loadStoredTracks(playlist, mode = "mood") {
             random.addEventListener("click", () => loadStoredTracks(playlist));
             statusText.append(" ", random);
         }
+
+        if (autoplay && songs.length) void playFromTrack(songs, 0);
     } catch (error) {
         if (request === trackRequest) statusText.textContent = error.message;
     }
