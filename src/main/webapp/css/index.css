@@ -23,7 +23,7 @@ body {
 }
 
 a {
-	color: inherit;
+	color: #AB0412;
 	text-decoration: none;
 }
 
@@ -128,7 +128,7 @@ header nav a:hover {
 }
 
 .login:hover {
-	background-color: #e65338;
+	background-color: #AB0412;
 	border-color: #e65338;
 }
 
@@ -154,7 +154,7 @@ header nav a:hover {
 }
 
 .logout:hover {
-	background-color: #20221e;
+	background-color: #AB0412;
 	color: #fffdf7;
 }
 
@@ -240,8 +240,8 @@ header nav a:hover {
 }
 
 .hero-actions button:hover {
-	background-color: var(--orange);
-	border-color: var(--orange);
+	background-color: #AB0412;
+	border-color: #AB0412;
 	color: white;
 }
 
@@ -277,7 +277,7 @@ header nav a:hover {
     height: 115px;
     border-radius: 50%;
 
-    background-color: var(--orange);
+    background-color: #AB0412;
     color: #F3ECE1;
 
     display: flex;
@@ -535,8 +535,8 @@ to {
 	max-width: 1320px;
 	margin: 0 auto;
 	padding: 45px;
-	background-color: #e9d75e;
-	border: 1px solid var(--black);
+	background-color: #6b574b;
+	border: 1px solid #F3ECE1;
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -566,8 +566,8 @@ to {
 }
 
 .share-banner button:hover {
-	background-color: var(--orange);
-	border-color: var(--orange);
+	background-color: #AB0412;
+	border-color: #AB0412;
 }
 
 /* ============================== */
@@ -1000,19 +1000,4 @@ to {
 	text-align: center;
 	font-size: 15px;
 	color: var(--gray);
-}
-
-.ai-item {
-	display: flex;
-	justify-content: space-between;
-	width: 450px;
-	height: 50px;
-	background-color: #8080ff;
-	margin: 5px;
-	color: white;
-}
-
-.ai-item:hover {
-	background-color: #aaaaff;
-	cursor: pointer;
 }
