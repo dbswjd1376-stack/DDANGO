@@ -88,6 +88,45 @@ public class MusicApiServlet extends HttpServlet {
 
         String path = request.getPathInfo();
 
+
+        // 독서 추천 페이지 전용: 랜덤 플레이리스트 1개 조회
+        if ("/db-book-playlist".equals(path)) {
+            String genre = request.getParameter("genre");
+            String[] moodValues = request.getParameterValues("mood");
+
+            if (genre == null || !genre.matches("pop|jpop|kpop|hiphop|ballad")
+                    || moodValues == null || moodValues.length > 53) {
+                response.sendError(400, "Invalid moods or genre");
+                return;
+            }
+
+            Set<String> moods = new LinkedHashSet<>();
+//                LinkedHashSet: 중복을 제거하면서 입력된 순서도 유지
+
+            for (String mood : moodValues) {
+                if (!MOOD_TO_TAG.containsKey(mood)) {
+//                        containsKey(mood): 해당 키가 존재하면 true
+                    response.sendError(400, "Unknown mood");
+                    return;
+                }
+                moods.add(mood);
+            }
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("genre", genre);
+            params.put("moods", moods);
+            params.put("moodCount", moods.size());
+
+            try (SqlSession session = DdangoDB.connect()) {
+                writeJson(response,
+                        session.selectList("PlaylistMapper.findRandomBookPlaylist", params));
+            }
+            //(실행할 매퍼 sql, sql에 전달한 데이터)
+            return;
+        }
+
+
+
         if ("/db-playlists".equals(path)) {
             String genre = request.getParameter("genre");
             String[] moodValues = request.getParameterValues("mood");
@@ -97,6 +136,9 @@ public class MusicApiServlet extends HttpServlet {
                 response.sendError(400, "Invalid moods or genre");
                 return;
             }
+
+
+
 
             // 같은 감정이 두 번 넘어오면 한 번만 사용합니다.
             Set<String> moods = new LinkedHashSet<>();
@@ -233,8 +275,12 @@ public class MusicApiServlet extends HttpServlet {
     private static String encode(String value) throws IOException {
         return URLEncoder.encode(value, "UTF-8");
     }
-}
 
+
+
+
+
+}
 
 
 

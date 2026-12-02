@@ -371,7 +371,7 @@ function loadPlaylist() {
         params.append("mood", code);
     });
 
-    musicApi("/db-playlists", params)
+    musicApi("/db-book-playlist", params)
         .then(function(results) {
 
             results.forEach(function(p) {
