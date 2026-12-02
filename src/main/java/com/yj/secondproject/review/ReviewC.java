@@ -14,7 +14,7 @@ public class ReviewC extends HttpServlet {
 
         // 비로그인 사용자 접근 제한
         if (request.getSession().getAttribute("loginUser") == null) {
-            response.sendRedirect(request.getContextPath() + "/signup");
+            response.sendRedirect(request.getContextPath() + "/login");
             return;
         }
 

@@ -5,7 +5,7 @@ function checkLogin() {
 
         alert("회원가입 및 로그인 후 이용해 주세요^^");
 
-        location.href = contextPath + "/signup";
+        location.href = contextPath + "/login";
 
         return false;
     }
