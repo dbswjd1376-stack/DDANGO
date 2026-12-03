@@ -19,14 +19,14 @@
 
         <div>
             <button type="button" class="more"
-                    onclick="location.href='${pageContext.request.contextPath}/pl-c'">
+                    onclick="location.href='/pl-c'">
                 전체 목록
             </button>
 
             <!-- 본인 플레이리스트일 때만 수정 버튼 표시 -->
             <c:if test="${not empty sessionScope.loginUser and sessionScope.loginUser.u_id == pl.u_id}">
                 <button type="button" class="more"
-                        onclick="location.href='${pageContext.request.contextPath}/plUpdate-c?no=${pl.p_id}'">
+                        onclick="location.href='/plUpdate-c?no=${pl.p_id}'">
                     플리 수정
                 </button>
             </c:if>
@@ -38,7 +38,7 @@
         <div style="max-width: 320px; margin-bottom: 32px;">
             <div class="cover cover-peach has-image">
                 <img class="cover-img"
-                     src="${fn:startsWith(pl.p_img, 'http') ? pl.p_img : pageContext.request.contextPath.concat('/').concat(pl.p_img)}"
+                     src="${fn:startsWith(pl.p_img, 'http') ? pl.p_img : '/'.concat(pl.p_img)}"
                      alt="${pl.p_name}">
                 <span class="tag">PLAYLIST</span>
                 <span class="cover-bottom">NO. ${pl.p_id}</span>
@@ -56,7 +56,7 @@
         <!-- 본인 플레이리스트일 때만 노래 추가 버튼 표시 -->
         <c:if test="${not empty sessionScope.loginUser and sessionScope.loginUser.u_id == pl.u_id}">
             <button type="button" class="more"
-                    onclick="location.href='${pageContext.request.contextPath}/plMusicMain-c?p_id=${pl.p_id}'">
+                    onclick="location.href='/plMusicMain-c?p_id=${pl.p_id}'">
                 노래 추가 +
             </button>
         </c:if>
@@ -95,7 +95,7 @@
 
                             <!-- 본인 플레이리스트일 때만 수록곡 삭제 -->
                             <c:if test="${not empty sessionScope.loginUser and sessionScope.loginUser.u_id == pl.u_id}">
-                                <form action="${pageContext.request.contextPath}/plMusicDel-c" method="post"
+                                <form action="/plMusicDel-c" method="post"
                                       onsubmit="return confirm('이 노래를 플레이리스트에서 뺄까요?');" style="display: inline;">
                                     <input type="hidden" name="pm_id" value="${m.pm_id}">
                                     <input type="hidden" name="p_id" value="${pl.p_id}">

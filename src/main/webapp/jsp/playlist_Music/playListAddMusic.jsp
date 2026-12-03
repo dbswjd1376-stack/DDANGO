@@ -10,13 +10,13 @@
         </div>
 
         <button type="button" class="more"
-                onclick="location.href='${pageContext.request.contextPath}/plDetail-c?p_id=${param.p_id}'">
+                onclick="location.href='/plDetail-c?p_id=${param.p_id}'">
             돌아가기
         </button>
     </div>
 
-    <!-- 노래 검색 폼 (GET 방식: 검색어 유지 + p_id 유지) -->
-    <form action="${pageContext.request.contextPath}/plMusicMain-c" method="get"
+    <!-- 노래 검색 폼  -->
+    <form action="/plMusicMain-c" method="get"
           style="display: flex; gap: 10px; margin-bottom: 28px;">
         <input type="hidden" name="p_id" value="${param.p_id}">
         <input type="text" name="keyword" value="${param.keyword}"
@@ -25,7 +25,7 @@
         <button type="submit" class="more">검색</button>
         <c:if test="${not empty param.keyword}">
             <button type="button" class="more"
-                    onclick="location.href='${pageContext.request.contextPath}/plMusicMain-c?p_id=${param.p_id}'">
+                    onclick="location.href='/plMusicMain-c?p_id=${param.p_id}'">
                 랜덤 10곡 보기
             </button>
         </c:if>
@@ -77,7 +77,7 @@
                             </c:if>
 
                             <!-- 선택한 곡(track_key)을 PLAYLIST_MUSIC에 추가 -->
-                            <form action="${pageContext.request.contextPath}/plMusicMain-c" method="post" style="display: inline;">
+                            <form action="/plMusicMain-c" method="post" style="display: inline;">
                                 <input type="hidden" name="p_id" value="${param.p_id}">
                                 <input type="hidden" name="track_key" value="${t.track_key}">
                                 <button type="submit" class="more">추가 +</button>
