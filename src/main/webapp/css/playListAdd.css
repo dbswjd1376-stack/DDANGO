@@ -406,3 +406,26 @@
     }
 
 }
+
+/* ==============================
+   플레이리스트 대표 사진 미리보기
+============================== */
+
+.pl-cover-preview {
+    width: 180px;
+    height: 180px;
+
+    max-width: 100%;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+    box-shadow: 0 5px 15px rgba(32, 34, 30, 0.12);
+}
+
+/* hidden 속성이 있는 요소 숨기기 */
+
+.pl-upload-box [hidden] {
+    display: none;
+}

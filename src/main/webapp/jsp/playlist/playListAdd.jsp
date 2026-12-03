@@ -44,14 +44,19 @@
 
                         <div class="pl-upload-box">
 
-                            <!-- LP 레코드 디자인 -->
-                            <div class="pl-upload-record">
-
+                            <!-- 기본 LP 레코드 이미지 -->
+                            <div class="pl-upload-record" id="defaultRecord">
                                 <div class="pl-upload-record-center">
                                     DDANGO
                                 </div>
 
                             </div>
+
+                            <!-- 선택한 사진 미리보기 -->
+                            <img id="playlistPreview"
+                                 class="pl-cover-preview"
+                                 alt="플레이리스트 대표 사진 미리보기"
+                                 hidden>
 
                             <strong>나만의 앨범 커버</strong>
 
@@ -120,3 +125,6 @@
     </div>
 
 </section>
+
+
+<script src="${pageContext.request.contextPath}/js/playlist/playlistAdd.js"></script>
