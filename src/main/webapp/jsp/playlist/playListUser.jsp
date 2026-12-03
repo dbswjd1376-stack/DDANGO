@@ -24,7 +24,7 @@
             <div class="playlist-grid">
                 <c:forEach items="${playLists}" var="p">
                     <article class="playlist" data-id="${p.p_id}" data-title="${p.p_name}">
-                        <div class="cover cover-peach has-image" onclick="location.href='plDetail-c?p_id=${p.p_id}'">
+                        <div class="cover cover-peach has-image" onclick="location.href='/plDetail-c?p_id=${p.p_id}'">
                             <c:if test="${not empty p.p_img}">
                                 <img class="cover-img" src="${p.p_img}" alt="${p.p_name}">
                             </c:if>
