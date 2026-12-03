@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="ddango_plm">
+
+    <!-- 검색어 없을 때 REC_SOURCE_TRACK에서 랜덤 10곡 조회 -->
+    <select id="selectRandomTracks" resultType="com.yj.secondproject.playlist_music.PLMusicDTO">
+        select * from (
+            select TRACK_KEY, TRACK_NAME, ARTIST_NAME, IMAGE_URL, LASTFM_URL
+            from REC_SOURCE_TRACK
+            order by DBMS_RANDOM.VALUE
+        )
+        where rownum &lt;= 10
+    </select>
+
+    <!-- 검색어가 있을 때 제목 또는 가수명으로 최대 30곡 검색 -->
+    <select id="searchSourceTracks" resultType="com.yj.secondproject.playlist_music.PLMusicDTO">
+        select * from (
+            select TRACK_KEY, TRACK_NAME, ARTIST_NAME, IMAGE_URL, LASTFM_URL
+            from REC_SOURCE_TRACK
+            where lower(TRACK_NAME) like '%' || lower(#{keyword}) || '%'
+               or lower(ARTIST_NAME) like '%' || lower(#{keyword}) || '%'
+            order by TRACK_NAME asc
+        )
+        where rownum &lt;= 30
+    </select>
+
+    <!-- 플레이리스트에 노래 1곡 추가 (같은 플리에 동일 곡 중복 저장 방지) -->
+    <insert id="insertPlayListMusic" parameterType="com.yj.secondproject.playlist_music.PLMusicDTO">
+        insert into PLAYLIST_MUSIC (pm_id, p_id, track_key)
+        select playlist_music_seq.nextval, #{p_id}, #{track_key}
+        from dual
+        where not exists (
+            select 1
+            from PLAYLIST_MUSIC
+            where p_id = #{p_id} and track_key = #{track_key}
+        )
+    </insert>
+
+    <!-- 특정 플레이리스트(p_id)에 담긴 수록곡 목록 조회 (REC_SOURCE_TRACK 조인) -->
+    <select id="selectPlayListMusics" resultType="com.yj.secondproject.playlist_music.PLMusicDTO">
+        select pm.pm_id,
+               pm.p_id,
+               pm.track_key,
+               t.TRACK_NAME,
+               t.ARTIST_NAME,
+               t.IMAGE_URL,
+               t.LASTFM_URL
+        from PLAYLIST_MUSIC pm
+        join REC_SOURCE_TRACK t on pm.track_key = t.TRACK_KEY
+        where pm.p_id = #{p_id}
+        order by pm.pm_id asc
+    </select>
+
+    <!-- 플레이리스트에서 수록곡 1곡 삭제 -->
+    <delete id="deletePlayListMusic">
+        delete from PLAYLIST_MUSIC where pm_id = #{pm_id}
+    </delete>
+
+</mapper>
