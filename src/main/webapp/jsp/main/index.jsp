@@ -45,6 +45,18 @@
 	</c:if>
 
 
+	<!-- playListAdd CSS -->
+	<c:if test="${content == '/jsp/playlist/playListAdd.jsp'}">
+		<link rel="stylesheet"
+			  href="${pageContext.request.contextPath}/css/playListAdd.css">
+
+	</c:if>
+
+
+
+
+
+
 </head>
 
 <body>
@@ -110,9 +122,7 @@
 					<c:when test="${empty sessionScope.loginUser}">
 
 						<a href="${pageContext.request.contextPath}/login" class="login">
-
 							로그인 ↗ </a>
-
 					</c:when>
 
 					<%-- 로그인 상태 --%>
