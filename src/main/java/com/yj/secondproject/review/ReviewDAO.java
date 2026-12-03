@@ -91,4 +91,42 @@ public class ReviewDAO {
         }
     }
 
+    // 3. 리뷰 상세 조회
+    public static void getReviewDetail(HttpServletRequest request) {
+
+        SqlSession ss = null;
+
+        try {
+
+            // 클릭한 리뷰 번호 가져오기
+            int r_id = Integer.parseInt(request.getParameter("r_id"));
+
+            // DB 연결
+            ss = DdangoDB.connect();
+
+            // 해당 리뷰 한 개 조회
+            ReviewDTO review = ss.selectOne("ddango.getReviewDetail", r_id);
+
+            // 조회한 리뷰 저장
+            request.setAttribute("review", review);
+
+        } catch (NumberFormatException e) {
+
+            request.setAttribute("reviewDetailResult", "invalid");
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+            request.setAttribute("reviewDetailResult", "fail");
+
+        } finally {
+            if (ss != null) {
+                ss.close();
+            }
+
+        }
+    }
+
+
+
 }

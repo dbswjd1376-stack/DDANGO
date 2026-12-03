@@ -40,7 +40,7 @@
 
 
 	<!-- 리뷰 CSS -->
-	<c:if test="${content == '/jsp/review/review.jsp' or content == '/jsp/review/reviewAdd.jsp'}">
+	<c:if test="${content == '/jsp/review/review.jsp' or content == '/jsp/review/reviewAdd.jsp'or content == '/jsp/review/reviewDetail.jsp'}">
 		<link rel="stylesheet" href="${pageContext.request.contextPath}/css/review.css">
 	</c:if>
 

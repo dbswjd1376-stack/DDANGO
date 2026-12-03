@@ -88,9 +88,10 @@
 
                             <!-- 리뷰 제목 -->
                             <td class="review-subject">
-
-                                <c:out value="${r.r_title}"/>
-
+                                <a href="${pageContext.request.contextPath}/reviewDetail?r_id=${r.r_id}"
+                                   class="review-detail-link" style="color: #20221e">
+                                    <c:out value="${r.r_title}"/>
+                                </a>
                             </td>
 
 

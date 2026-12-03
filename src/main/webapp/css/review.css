@@ -84,7 +84,6 @@
 
 .review-list-heading h2 {
     margin: 0;
-
     font-size: 25px;
     font-weight: 800;
     letter-spacing: -1px;
@@ -628,6 +627,252 @@
 
     .review-form-actions > * {
         flex: 1;
+    }
+
+}
+
+/* ==============================
+   리뷰 상세보기 링크
+============================== */
+
+.review-detail-link {
+    color: var(--black);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.review-detail-link:hover {
+    color: #AB0412;
+    text-decoration: none;
+    text-underline-offset: 4px;
+}
+
+
+/* ==============================
+   리뷰 상세보기 전체 영역
+============================== */
+
+.review-detail-box {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+    padding: 40px;
+
+    background-color: #fffdf7;
+
+    border: 1px solid #d3cdc2;
+    border-radius: 12px;
+}
+
+
+/* 리뷰 상단 번호 */
+
+.review-detail-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    margin-bottom: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.review-detail-number {
+    color: #AB0412;
+}
+
+.review-detail-category {
+    color: #85837c;
+}
+
+
+/* 리뷰 제목 */
+
+.review-detail-title {
+    margin-bottom: 25px;
+
+    color: var(--black);
+
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   작성자 및 날짜
+============================== */
+
+.review-detail-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 15px 25px;
+
+    padding-bottom: 25px;
+
+    border-bottom: 1px solid #d3cdc2;
+
+    font-size: 13px;
+}
+
+.review-detail-writer,
+.review-detail-date {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #6b574b;
+}
+
+.review-detail-meta span {
+    color: #85837c;
+    font-size: 12px;
+}
+
+.review-detail-writer strong {
+    color: var(--black);
+}
+
+
+/* ==============================
+   리뷰 본문
+============================== */
+
+.review-detail-content {
+    min-height: 250px;
+
+    padding: 35px 0;
+
+    color: var(--black);
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   하단 버튼 영역
+============================== */
+
+.review-detail-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding-top: 25px;
+
+    border-top: 1px solid #d3cdc2;
+}
+
+.review-owner-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+/* 수정 및 삭제 버튼 공통 */
+
+.review-edit-button,
+.review-delete-button {
+    padding: 12px 25px;
+
+    border: 1px solid #AB0412;
+    border-radius: 40px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+/* 수정 버튼 */
+
+.review-edit-button {
+    background-color: transparent;
+    color: #AB0412;
+}
+
+.review-edit-button:hover:not(:disabled) {
+    background-color: #f8e8e8;
+}
+
+
+/* 삭제 버튼 */
+
+.review-delete-button {
+    background-color: #AB0412;
+    color: #fffdf7;
+}
+
+.review-delete-button:hover:not(:disabled) {
+    background-color: #85030e;
+}
+
+
+/* 아직 연결되지 않은 버튼 */
+
+.review-owner-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ==============================
+   반응형 디자인
+============================== */
+
+@media (max-width: 768px) {
+
+    .review-detail-box {
+        padding: 25px 20px;
+    }
+
+    .review-detail-title {
+        font-size: 24px;
+    }
+
+    .review-detail-top {
+        font-size: 9px;
+    }
+
+    .review-detail-meta {
+        gap: 10px 15px;
+    }
+
+    .review-detail-content {
+        min-height: 200px;
+        font-size: 14px;
+    }
+
+    .review-detail-actions {
+        flex-wrap: wrap;
+    }
+
+    .review-edit-button,
+    .review-delete-button {
+        padding: 10px 18px;
+        font-size: 12px;
     }
 
 }
