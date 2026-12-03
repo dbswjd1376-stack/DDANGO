@@ -109,9 +109,6 @@
 					<%-- 비로그인 상태 --%>
 					<c:when test="${empty sessionScope.loginUser}">
 
-						<a href="${pageContext.request.contextPath}/signup"
-							class="header-signup"> 회원가입 </a>
-
 						<a href="${pageContext.request.contextPath}/login" class="login">
 
 							로그인 ↗ </a>
