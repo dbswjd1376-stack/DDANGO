@@ -14,26 +14,12 @@
 
 <body>
 
-<!-- 상단 헤더 -->
-<header class="header">
-    <div class="header-inner">
-
-        <a href="/main" class="logo">
-            DDANGO <span>●●●●</span>
-        </a>
-
-        <nav class="header-nav">
-            <a href="#" class="nav-btn">노래추천</a>
-            <a href="#" class="nav-btn active">도서로 노래 추천</a>
-        </nav>
-
-    </div>
-</header>
-
 <main class="page-container">
 
     <!-- 페이지 소개 -->
     <section class="intro-area">
+
+
 
         <span class="intro-label">BOOK TO MUSIC</span>
 
@@ -47,20 +33,31 @@
             나만의 플레이리스트를 만들어 보세요.
         </p>
 
-    </section>
+
+        <a class="music-library-card" href="${pageContext.request.contextPath}/plUser-c">
+            <span class="music-library-record" aria-hidden="true"></span>
+            <span class="music-library-copy">
+                <strong>내 플레이리스트</strong>
+                <span class="music-library-action">보러 가기 <span aria-hidden="true">↗</span></span>
+            </span>
+        </a>
 
 
-    <!-- YOUR BOOK JOURNEY -->
-    <section class="journey">
+        <!-- YOUR BOOK JOURNEY -->
+        <section class="journey">
 
-        <div class="journey-heading">
-            <span class="section-label">YOUR BOOK JOURNEY</span>
-            <span class="journey-number">01 — 04</span>
-        </div>
+            <div class="journey-heading">
+                <span class="section-label">YOUR BOOK JOURNEY</span>
+                <span class="journey-number">01 — 04</span>
+            </div>
 
-        <p id="journeyText">
-            책 선택 전 → 전체 플리
-        </p>
+            <p id="journeyText">
+                책 선택 전 → 전체 플리
+            </p>
+
+        </section>
+
+
 
     </section>
 
