@@ -1,7 +1,9 @@
 
 // 마지막으로 분석된 감정 코드 저장
 let currentMoods = [];
-
+let currentRecommendations = [];
+// 현재 선택한 감정의 한글 이름
+let currentMoodLabel = "";
 
 // 처음 접속했을 때 감정 분석 영역 숨기기
 document.querySelector(".mood-section").style.display = "none";
@@ -67,6 +69,7 @@ document.getElementById("searchForm").addEventListener("submit", function(event)
 
     // 이전 감정 및 플리 결과 초기화
     currentMoods = [];
+    currentRecommendations = [];
 
     document.getElementById("moodResult").innerHTML = "";
 
@@ -100,7 +103,7 @@ document.getElementById("searchForm").addEventListener("submit", function(event)
 });
 
 
-// 감정 분석 요청 (/ai/mood)
+// 감정 분석 요청
 function loadMood(title) {
 
     const box = document.getElementById("moodResult");
@@ -108,34 +111,30 @@ function loadMood(title) {
     const moodSection = document.querySelector(".mood-section");
     const loading = document.getElementById("moodLoading");
 
-    // 이전 감정 초기화
     currentMoods = [];
+    currentRecommendations = [];
+
+    box.innerHTML = "";
 
     if (!title) {
-        box.innerHTML = "";
-        loading.style.display = "none";
         moodSection.style.display = "none";
         playlistBox.style.display = "none";
+        loading.style.display = "none";
         return;
     }
 
-    // 분석 중에는 03, 04 영역 숨기기
     moodSection.style.display = "none";
     playlistBox.style.display = "none";
 
-    // 분석 중 안내 문구는 검색 버튼 아래에 표시
-    loading.textContent =
-        "책의 분위기를 분석하고 있어요... (최대 30초 정도 걸려요)";
+    loading.textContent = "책의 분위기를 분석하고 있어요...";
     loading.style.display = "block";
 
-    // 주소를 form.action 기준으로 만들어 contextPath 문제를 피함
     const base = document.getElementById("searchForm").action
         .replace("/book-search", "");
 
     fetch(base + "/ai/mood?title=" + encodeURIComponent(title))
-        .then(function(res) {
 
-            // 기존 API 응답 처리 방식 유지
+        .then(function(res) {
             return res.json().then(function(data) {
                 return {
                     ok: res.ok,
@@ -143,70 +142,171 @@ function loadMood(title) {
                 };
             });
         })
+
         .then(function(r) {
 
-            // 분석이 끝났으므로 로딩 문구 숨기기
             loading.style.display = "none";
 
             if (!r.ok) {
-
-                // 오류 내용은 크림색 결과 영역에 표시
-                moodSection.style.display = "block";
-                box.textContent = r.data.error || "감정 분석에 실패했어요.";
-
-                playlistBox.style.display = "none";
-                return;
+                throw new Error(r.data.error || "감정 분석에 실패했어요.");
             }
 
-            if (!Array.isArray(r.data) || r.data.length === 0) {
+            const recommendations = r.data.recommendations;
 
-                moodSection.style.display = "block";
-                box.textContent = "어울리는 감정을 찾지 못했어요.";
-
-                playlistBox.style.display = "none";
-                return;
+            // 추천 조합 3개인지 확인
+            if (!Array.isArray(recommendations)
+                || recommendations.length !== 3) {
+                throw new Error("추천 조합 3개를 받아오지 못했어요.");
             }
 
-            // 기존 감정 태그 출력
-            box.innerHTML = "";
+            // 각 조합에 감정 태그가 1~2개 있는지 확인
+            recommendations.forEach(function(recommendation) {
 
-            r.data.forEach(function(m) {
+                if (!Array.isArray(recommendation.moods)
+                    || recommendation.moods.length < 1
+                    || recommendation.moods.length > 2) {
 
-                const span = document.createElement("span");
-
-                span.className = "mood-tag";
-                span.textContent = m.kor + " (" + m.eng + ")";
-
-                box.appendChild(span);
+                    throw new Error(
+                        "추천 " + (recommendations.indexOf(recommendation) + 1)
+                        + "번 감정 개수 오류: "
+                        + (recommendation.moods ? recommendation.moods.length : "배열 없음")
+                        + "개"
+                    );
+                }
             });
 
-            // AI가 분석한 eng 코드 저장
-            currentMoods = r.data.map(function(m) {
-                return m.eng;
+            currentRecommendations = recommendations;
+
+            console.log("AI 추천 결과:", currentRecommendations);
+
+            // 기존 JSP의 추천 선택 요소 가져오기
+            const options = document.querySelectorAll(".mood-option");
+
+            if (options.length !== 3) {
+                throw new Error("추천 선택 요소를 찾을 수 없습니다.");
+            }
+
+            // 기존 추천 선택 요소에 클릭 이벤트 연결
+            options.forEach(function(option, index) {
+
+                option.onclick = function() {
+                    selectRecommendation(index);
+                };
+
             });
 
-            // 감정 분석 성공 후 03 MOOD 표시
             moodSection.style.display = "block";
 
-            // 분석된 감정으로 플리 검색
-            loadPlaylist();
+            // 첫 번째 AI 기본 추천 자동 선택
+            selectRecommendation(0);
 
         })
+
         .catch(function(error) {
 
-            // 분석 실패 시 로딩 문구 숨기기
             loading.style.display = "none";
-
-            // 오류 메시지는 감정 결과 영역에 표시
             moodSection.style.display = "block";
-            box.textContent = "감정 분석에 실패했어요.";
+
+            box.innerHTML = "";
+            box.textContent = error.message;
 
             currentMoods = [];
+            currentRecommendations = [];
+
             playlistBox.style.display = "none";
 
-            console.log("감정 분석 오류 : ", error);
+            console.error("감정 분석 오류:", error);
         });
 }
+
+
+// 추천 조합 선택
+function selectRecommendation(index) {
+
+    const recommendation = currentRecommendations[index];
+
+    if (!recommendation || !Array.isArray(recommendation.moods)) {
+        console.error("선택한 추천 조합이 없습니다.", index);
+        return;
+    }
+
+    // 감정 태그 1~2개인지 확인
+    if (recommendation.moods.length < 1
+        || recommendation.moods.length > 2) {
+        console.error("감정 태그 개수가 올바르지 않습니다.");
+        return;
+    }
+
+    const options = document.querySelectorAll(".mood-option");
+
+    if (!options[index]) {
+        console.error("추천 선택 요소를 찾을 수 없습니다.");
+        return;
+    }
+
+    // 선택 상태 초기화
+    options.forEach(function(option) {
+        option.classList.remove("active");
+    });
+
+    options[index].classList.add("active");
+
+    // 선택한 감정 조합 저장
+    currentMoods = recommendation.moods.map(function(mood) {
+        return mood.eng;
+    });
+    // 선택한 감저의 한글 이름 저장
+    currentMoodLabel = recommendation.moods.map(function(mood) {
+        return mood.kor;
+    }).join("과 ");
+
+
+    // 감정 태그 출력
+    const box = document.getElementById("moodResult");
+    box.innerHTML = "";
+
+    recommendation.moods.forEach(function(mood) {
+
+        const tag = document.createElement("span");
+
+        tag.className = "mood-tag";
+        tag.textContent = mood.kor;
+
+        box.appendChild(tag);
+    });
+
+    console.log("선택한 추천:", index + 1);
+    console.log("선택한 감정:", currentMoods);
+
+    // 선택한 감정으로 플리 검색
+    loadPlaylist();
+}
+
+
+function getBookPlaylistTitle() {
+    const slot = Number(playlist.displayOrder) || index + 1;
+    // DB에 저장된 기본 제목인지 확인
+    const generated = /^(?:[a-z-]+\s*\+\s*)*(?:[a-z-]+\s+)?(?:jpop|kpop|pop|hiphop|ballad)\s+\d{1,2}$/i
+        .test(playlist.title);
+
+    // 기본 제목이면 감성적인 제목으로 변경
+    if (generated) {
+        return playlistTitlePatterns[
+        (slot - 1) % playlistTitlePatterns.length
+            ](currentMoodLabel);
+    }
+
+    // 이미 별도 제목이 있으면 그대로 사용
+    return playlist.title;
+}
+
+
+
+
+
+
+
+
 
 
 // ===== 플리 추천 (팀원 API 호출) =====
@@ -263,59 +363,85 @@ function musicApi(path, params) {
 }
 
 
-// 플리 검색
-function loadPlaylist() {
+// 플레이리스트 요청 상태 관리
+let playlistRequest = 0;
+let trackRequest = 0;
 
+// 플레이리스트 목록 불러오기
+function loadPlaylist() {
     const box = document.getElementById("playlistBox");
+    const listView = document.getElementById("book-playlist-list-view");
+    const detail = document.getElementById("book-playlist-detail");
     const msg = document.getElementById("playlistMsg");
     const list = document.getElementById("playlistList");
 
-    const trackMsg = document.getElementById("trackMsg");
-    const trackList = document.getElementById("trackList");
+    const request = ++playlistRequest;
 
-    // 기존 플리 및 곡 목록 초기화
+    // 이전 상세 화면 초기화
+    closeBookPlaylistDetail();
+
     list.innerHTML = "";
-    trackList.innerHTML = "";
-    trackMsg.textContent = "";
 
-    // 감정이 없으면 플리 영역 숨기기
     if (currentMoods.length === 0) {
-
         msg.textContent = "";
         box.style.display = "none";
-
         return;
     }
 
-    // 감정 분석 성공 후 장르 영역 표시
     box.style.display = "block";
+    listView.hidden = false;
+    detail.hidden = true;
+
     msg.textContent = "저장된 플리를 찾는 중…";
 
-    // 장르 전달
     const params = new URLSearchParams({
         genre: document.getElementById("genreSelect").value
     });
 
-    // 감정 코드 여러 개 전달
-    // 예: mood=loneliness&mood=emptiness
     currentMoods.forEach(function(code) {
         params.append("mood", code);
     });
 
-    musicApi("/db-playlists", params)
+    musicApi("/db-book-playlist", params)
         .then(function(results) {
+            if (request !== playlistRequest) return;
 
             results.forEach(function(p) {
-
                 const li = document.createElement("li");
+
                 const btn = document.createElement("button");
-
                 btn.type = "button";
-                btn.textContent = p.title;
+                btn.className = "music-playlist-card";
 
-                // 플리 버튼을 클릭하면 곡 목록 불러오기
+                // 앨범 커버
+                const cover = document.createElement("div");
+                cover.className = "music-playlist-cover";
+
+                if (p.coverUrl) {
+                    const img = document.createElement("img");
+                    img.src = p.coverUrl;
+                    img.alt = p.title + " 앨범 커버";
+                    cover.appendChild(img);
+                }
+
+                // 플레이리스트 제목
+                const title = document.createElement("div");
+                title.className = "music-playlist-title";
+                title.textContent = getBookPlaylistTitle(p, results.indexOf(p));
+
+                // 장르
+                const genre = document.createElement("div");
+                genre.className = "music-playlist-genre";
+                genre.textContent =
+                    document.getElementById("genreSelect")
+                        .selectedOptions[0].textContent;
+
+                btn.appendChild(cover);
+                btn.appendChild(title);
+                btn.appendChild(genre);
+
                 btn.addEventListener("click", function() {
-                    loadTracks(p);
+                    openBookPlaylistDetail(p, btn);
                 });
 
                 li.appendChild(btn);
@@ -327,22 +453,77 @@ function loadPlaylist() {
                 : "이 감정과 장르 조합으로 저장된 플리가 없어요.";
         })
         .catch(function(error) {
+            if (request !== playlistRequest) return;
 
             msg.textContent = error.message;
-
-            console.log("플리 검색 오류 : ", error);
+            console.log("플리 검색 오류:", error);
         });
 }
 
 
-// 선택한 플리의 곡 목록 불러오기
-function loadTracks(playlist) {
+// 플레이리스트 상세 화면 열기
+function openBookPlaylistDetail(playlist, button) {
+    const listView =
+        document.getElementById("book-playlist-list-view");
+    const detail =
+        document.getElementById("book-playlist-detail");
+    const selected =
+        document.getElementById("book-selected-playlist");
 
+    closeBookPlaylistDetail();
+
+    listView.hidden = true;
+    detail.hidden = false;
+
+    // 선택한 플레이리스트 카드 표시
+    const card = button.cloneNode(true);
+    card.disabled = true;
+    selected.replaceChildren(card);
+
+    // 수록곡 불러오기
+    loadTracks(playlist);
+}
+
+
+// 플레이리스트 상세 화면 닫기
+function closeBookPlaylistDetail() {
+    ++trackRequest;
+
+    const detail =
+        document.getElementById("book-playlist-detail");
+    const selected =
+        document.getElementById("book-selected-playlist");
+    const trackList =
+        document.getElementById("trackList");
+    const trackMsg =
+        document.getElementById("trackMsg");
+    const player =
+        document.getElementById("book-music-player");
+    const status =
+        document.getElementById("book-player-status");
+
+    if (player) {
+        player.src = "";
+        player.hidden = true;
+    }
+
+    if (selected) selected.replaceChildren();
+    if (trackList) trackList.replaceChildren();
+    if (trackMsg) trackMsg.textContent = "";
+    if (status) status.textContent = "";
+
+    if (detail) detail.hidden = true;
+}
+
+
+// 수록곡 불러오기
+function loadTracks(playlist) {
     const msg = document.getElementById("trackMsg");
     const list = document.getElementById("trackList");
 
-    list.innerHTML = "";
+    const request = ++trackRequest;
 
+    list.replaceChildren();
     msg.textContent = playlist.title + " 곡을 불러오는 중…";
 
     musicApi(
@@ -352,27 +533,262 @@ function loadTracks(playlist) {
         })
     )
         .then(function(rows) {
+            if (request !== trackRequest) return;
 
-            rows.forEach(function(row) {
+            const songs = rows.map(function(row) {
+                return {
+                    ...row,
+                    artist: {
+                        name: row.artistName
+                    }
+                };
+            });
 
+            songs.forEach(function(song, index) {
                 const li = document.createElement("li");
+                const btn = document.createElement("button");
 
-                li.textContent = row.name + " — " + row.artistName;
+                btn.type = "button";
 
+                // 곡 썸네일
+                if (song.imageUrl) {
+                    const img = document.createElement("img");
+                    img.src = song.imageUrl;
+                    img.alt = "";
+                    btn.appendChild(img);
+                }
+
+                const text = document.createElement("span");
+                text.textContent =
+                    song.name + " — " + song.artist.name;
+
+                btn.appendChild(text);
+
+                btn.addEventListener("click", function() {
+                    playBookTrack(songs, index);
+                });
+
+                li.appendChild(btn);
                 list.appendChild(li);
             });
 
-            msg.textContent = rows.length
-                ? playlist.title + " · " + rows.length + "곡"
+            msg.textContent = songs.length
+                ? playlist.title + " · " + songs.length + "곡"
                 : "이 플리에 저장된 곡이 없어요.";
         })
         .catch(function(error) {
+            if (request !== trackRequest) return;
 
             msg.textContent = error.message;
-
-            console.log("곡 목록 조회 오류 : ", error);
+            console.log("곡 목록 조회 오류:", error);
         });
 }
+
+
+
+
+
+// ========================================
+// YOUTUBE PLAYER
+// ========================================
+
+let playbackRequest = 0;
+let youtubeApiReady;
+let youtubePlayerReady;
+let activeBookPlayback;
+
+const bookVideoSearches = new Map();
+
+
+// 유튜브 API 불러오기
+function getBookYouTubeApi() {
+    if (window.YT && window.YT.Player) {
+        return Promise.resolve();
+    }
+
+    if (!youtubeApiReady) {
+        youtubeApiReady = new Promise(function(resolve, reject) {
+            const previous = window.onYouTubeIframeAPIReady;
+
+            window.onYouTubeIframeAPIReady = function() {
+                resolve();
+
+                if (typeof previous === "function") {
+                    previous();
+                }
+            };
+
+            const script = document.createElement("script");
+            script.src = "https://www.youtube.com/iframe_api";
+
+            script.onerror = function() {
+                script.remove();
+                reject(new Error("YouTube 플레이어를 불러오지 못했어요."));
+            };
+
+            document.head.appendChild(script);
+        }).catch(function(error) {
+            youtubeApiReady = undefined;
+            throw error;
+        });
+    }
+
+    return youtubeApiReady;
+}
+
+
+// 곡에 맞는 유튜브 영상 검색
+function searchBookVideo(song) {
+    const query = song.artist.name + " " + song.name;
+
+    if (!bookVideoSearches.has(query)) {
+        const search = musicApi(
+            "/video",
+            new URLSearchParams({ q: query })
+        )
+            .then(function(data) {
+                const video = data.items && data.items[0];
+                const videoId = video && video.id && video.id.videoId;
+
+                if (!videoId) {
+                    throw new Error("재생 가능한 영상을 찾지 못했어요.");
+                }
+
+                return videoId;
+            })
+            .catch(function(error) {
+                bookVideoSearches.delete(query);
+                throw error;
+            });
+
+        bookVideoSearches.set(query, search);
+    }
+
+    return bookVideoSearches.get(query);
+}
+
+
+// 유튜브 플레이어 준비
+function getBookPlaybackPlayer(videoId) {
+    const player =
+        document.getElementById("book-music-player");
+
+    if (!youtubePlayerReady) {
+        const params = new URLSearchParams({
+            enablejsapi: "1",
+            origin: location.origin
+        });
+
+        player.allow = "autoplay; encrypted-media";
+        player.src =
+            "https://www.youtube.com/embed/" +
+            encodeURIComponent(videoId) + "?" + params;
+
+        player.hidden = false;
+
+        youtubePlayerReady = new Promise(function(resolve) {
+            new window.YT.Player(player, {
+                events: {
+                    onReady: function(event) {
+                        resolve(event.target);
+                    },
+
+                    onStateChange: function(event) {
+                        if (
+                            event.data !== window.YT.PlayerState.ENDED ||
+                            !activeBookPlayback
+                        ) {
+                            return;
+                        }
+
+                        const current = activeBookPlayback;
+
+                        playBookTrack(
+                            current.songs,
+                            current.index + 1
+                        );
+                    },
+
+                    onAutoplayBlocked: function() {
+                        const status =
+                            document.getElementById("book-player-status");
+
+                        if (status) {
+                            status.textContent =
+                                "플레이어에서 재생 버튼을 눌러 주세요.";
+                        }
+                    }
+                }
+            });
+        });
+    }
+
+    return youtubePlayerReady;
+}
+
+
+// 곡 재생
+async function playBookTrack(songs, index) {
+    const request = ++playbackRequest;
+    activeBookPlayback = undefined;
+
+    const status =
+        document.getElementById("book-player-status");
+
+    const player =
+        document.getElementById("book-music-player");
+
+    if (index >= songs.length) {
+        status.textContent = "플레이리스트 재생이 끝났어요.";
+        return;
+    }
+
+    status.textContent = "재생할 영상을 찾는 중…";
+
+    try {
+        const song = songs[index];
+
+        const [, videoId] = await Promise.all([
+            getBookYouTubeApi(),
+            searchBookVideo(song)
+        ]);
+
+        if (request !== playbackRequest) return;
+
+        player.hidden = false;
+
+        const youtube =
+            await getBookPlaybackPlayer(videoId);
+
+        if (request !== playbackRequest) return;
+
+        activeBookPlayback = {
+            songs: songs,
+            index: index
+        };
+
+        youtube.loadVideoById(videoId);
+
+        status.textContent =
+            song.name + " — " + song.artist.name;
+
+    } catch (error) {
+        if (request === playbackRequest) {
+            status.textContent =
+                "재생을 시작하지 못했어요. " + error.message;
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
 
 
 // 장르를 변경하면 같은 감정으로 플리 다시 검색
@@ -401,6 +817,7 @@ function resetSearch() {
 
     // 감정 코드 초기화
     currentMoods = [];
+    currentRecommendations = [];
 
     // 플리 결과 초기화
     document.getElementById("playlistBox").style.display = "none";
@@ -422,3 +839,20 @@ function resetSearch() {
     // YOUR BOOK JOURNEY 초기 문구로 변경
     updateJourney();
 }
+
+document.getElementById("book-back-to-playlists")
+    .addEventListener("click", function() {
+
+        ++playbackRequest;
+        activeBookPlayback = undefined;
+
+        const player =
+            document.getElementById("book-music-player");
+
+        player.src = "";
+        player.hidden = true;
+
+        document.getElementById("book-playlist-detail").hidden = true;
+
+        document.getElementById("book-playlist-list-view").hidden = false;
+    });

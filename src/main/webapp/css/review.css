@@ -1,0 +1,878 @@
+/* ============================== */
+/* 1. 리뷰 게시판 전체 영역 */
+/* ============================== */
+
+.review-page {
+    width: 100%;
+    max-width: 1280px;
+    min-height: 60vh;
+
+    margin: 0 auto;
+    padding: 80px 40px 100px;
+
+    box-sizing: border-box;
+
+    color: var(--black, #20221e);
+}
+
+
+/* ============================== */
+/* 2. 리뷰 게시판 제목 */
+/* ============================== */
+
+.review-title {
+    margin-bottom: 60px;
+}
+
+.review-kicker {
+    display: block;
+
+    margin-bottom: 15px;
+
+    color: #AB0412;
+
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.review-title h1 {
+    margin: 0 0 18px;
+
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1.3;
+}
+
+.review-title h1 em {
+    color: #AB0412;
+
+    font-style: normal;
+}
+
+.review-title p {
+    margin: 0;
+
+    color: #77776e;
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* ============================== */
+/* 3. 리뷰 목록 상단 */
+/* ============================== */
+
+.review-list-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 20px;
+}
+
+.review-list-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+}
+
+.review-list-heading h2 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.review-list-heading span {
+    color: #88887e;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+/* ============================== */
+/* 4. 리뷰 작성 버튼 */
+/* ============================== */
+
+.review-write-button {
+    padding: 13px 25px;
+
+    background-color: var(--black, #20221e);
+
+    border: 1px solid var(--black, #20221e);
+    border-radius: 40px;
+
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.review-write-button:hover {
+    background-color: transparent;
+
+    color: var(--black, #20221e);
+}
+
+
+/* ============================== */
+/* 5. 리뷰 게시판 테이블 */
+/* ============================== */
+
+.review-table-wrap {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+.review-table {
+    width: 100%;
+    min-width: 540px;
+
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    background-color: #fffcf7;
+
+    border-top: 2px solid var(--black, #20221e);
+    border-bottom: 1px solid var(--black, #20221e);
+}
+
+
+/* 테이블 헤더 */
+
+.review-table thead {
+    background-color: #e7e4d9;
+}
+
+.review-table th {
+    padding: 18px 20px;
+
+    color: #55554f;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+}
+
+
+/* 테이블 본문 */
+
+.review-table td {
+    padding: 23px 20px;
+
+    border-top: 1px solid #d6d3ca;
+
+    font-size: 14px;
+    text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+.review-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.review-table tbody tr:hover {
+    background-color: #f2efe7;
+}
+
+
+/* ============================== */
+/* 6. 테이블 컬럼별 디자인 */
+/* ============================== */
+
+/* 리뷰 번호 */
+
+.review-table .review-number {
+    width: 10%;
+
+    color: #88887e;
+}
+
+
+/* 리뷰 제목 */
+
+.review-table .review-subject {
+    text-align: left;
+}
+
+.review-table td.review-subject {
+    color: var(--black, #20221e);
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+/* 작성자 */
+
+.review-table .review-author {
+    width: 18%;
+
+    color: #77776e;
+}
+
+
+/* 작성일 */
+
+.review-table .review-date {
+    width: 18%;
+
+    color: #88887e;
+
+    white-space: nowrap;
+}
+
+
+/* ============================== */
+/* 7. 등록된 리뷰가 없는 경우 */
+/* ============================== */
+
+.review-table .review-empty {
+    padding: 80px 20px;
+
+    color: #88887e;
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    text-align: center;
+}
+
+
+/* ============================== */
+/* 8. 페이지 번호 */
+/* ============================== */
+
+.review-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 35px;
+}
+
+.review-current-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    background-color: var(--black, #20221e);
+
+    border-radius: 50%;
+
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* ============================== */
+/* 9. 반응형 화면 */
+/* ============================== */
+
+@media (max-width: 768px) {
+
+    .review-page {
+        padding: 50px 20px 70px;
+    }
+
+    .review-title {
+        margin-bottom: 35px;
+    }
+
+    .review-title h1 {
+        font-size: 34px;
+    }
+
+    .review-title p {
+        font-size: 13px;
+    }
+
+    .review-list-heading {
+        gap: 8px;
+    }
+
+    .review-list-heading h2 {
+        font-size: 20px;
+    }
+
+    .review-list-heading span {
+        font-size: 10px;
+    }
+
+    .review-write-button {
+        padding: 10px 15px;
+
+        font-size: 12px;
+    }
+
+    .review-table th,
+    .review-table td {
+        padding: 17px 10px;
+
+        font-size: 12px;
+    }
+
+    .review-table td.review-subject {
+        font-size: 13px;
+    }
+
+    .review-table .review-empty {
+        padding: 60px 15px;
+    }
+
+}
+
+/* ==============================
+   리뷰 작성 페이지
+============================== */
+
+.review-form-box {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 0 auto;
+    padding: 40px;
+
+    background-color: #fffdf7;
+
+    border: 1px solid #d3cdc2;
+    border-radius: 12px;
+}
+
+
+/* ==============================
+   리뷰 작성 상단
+============================== */
+
+.review-form-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid #d3cdc2;
+}
+
+.review-form-heading h2 {
+    margin: 0;
+
+    color: var(--black);
+
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.review-form-heading span {
+    color: #85837c;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+}
+
+
+/* ==============================
+   입력 폼
+============================== */
+
+.review-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 25px;
+}
+
+.review-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.review-field label {
+    color: var(--black);
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* 작성자 닉네임 */
+
+.review-writer {
+    padding: 14px 18px;
+
+    background-color: #f1efe6;
+
+    border: 1px solid #d3cdc2;
+    border-radius: 8px;
+
+    color: #6b574b;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* 제목 및 내용 입력창 */
+
+.review-field input,
+.review-field textarea {
+    width: 100%;
+
+    padding: 15px 18px;
+
+    background-color: #fffdf7;
+
+    border: 1px solid #d3cdc2;
+    border-radius: 8px;
+
+    color: var(--black);
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+
+/* 내용 입력창 */
+
+.review-field textarea {
+    min-height: 250px;
+
+    line-height: 1.8;
+
+    resize: vertical;
+}
+
+
+/* 입력창 안내 문구 */
+
+.review-field input::placeholder,
+.review-field textarea::placeholder {
+    color: #99948c;
+}
+
+
+/* 입력 시 버건디 테두리 */
+
+.review-field input:focus,
+.review-field textarea:focus {
+    border-color: #AB0412;
+
+    box-shadow: 0 0 0 3px rgba(171, 4, 18, 0.05);
+}
+
+
+/* 글자 수 안내 */
+
+.review-field-caption {
+    color: #85837c;
+
+    font-size: 12px;
+
+    text-align: right;
+}
+
+
+/* ==============================
+   오류 메시지
+============================== */
+
+.review-message {
+    margin-bottom: 25px;
+    padding: 14px 18px;
+
+    background-color: #f8e8e8;
+
+    border: 1px solid #e7c9c9;
+    border-radius: 8px;
+
+    color: #AB0412;
+
+    font-size: 13px;
+}
+
+
+/* ==============================
+   하단 버튼
+============================== */
+
+.review-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 5px;
+    padding-top: 25px;
+
+    border-top: 1px solid #d3cdc2;
+}
+
+
+/* 취소 및 등록 버튼 공통 */
+
+.review-cancel-button,
+.review-submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 45px;
+
+    padding: 12px 25px;
+
+    border-radius: 40px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+/* 취소 버튼 */
+
+.review-cancel-button {
+    background-color: transparent;
+
+    border: 1px solid #d3cdc2;
+
+    color: #6b574b;
+}
+
+.review-cancel-button:hover {
+    background-color: #f1efe6;
+
+    border-color: #6b574b;
+}
+
+
+/* 리뷰 등록 버튼 */
+
+.review-submit-button {
+    background-color: #AB0412;
+
+    border: 1px solid #AB0412;
+
+    color: #fffdf7;
+}
+
+.review-submit-button:hover {
+    background-color: #85030e;
+
+    border-color: #85030e;
+}
+
+
+/* ==============================
+   반응형 디자인
+============================== */
+
+@media (max-width: 768px) {
+
+    .review-form-box {
+        padding: 25px 20px;
+    }
+
+    .review-form-heading h2 {
+        font-size: 21px;
+    }
+
+    .review-form-heading span {
+        font-size: 9px;
+    }
+
+    .review-field textarea {
+        min-height: 200px;
+    }
+
+    .review-form-actions > * {
+        flex: 1;
+    }
+
+}
+
+/* ==============================
+   리뷰 상세보기 링크
+============================== */
+
+.review-detail-link {
+    color: var(--black);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.review-detail-link:hover {
+    color: #AB0412;
+    text-decoration: none;
+    text-underline-offset: 4px;
+}
+
+
+/* ==============================
+   리뷰 상세보기 전체 영역
+============================== */
+
+.review-detail-box {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+    padding: 40px;
+
+    background-color: #fffdf7;
+
+    border: 1px solid #d3cdc2;
+    border-radius: 12px;
+}
+
+
+/* 리뷰 상단 번호 */
+
+.review-detail-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    margin-bottom: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.review-detail-number {
+    color: #AB0412;
+}
+
+.review-detail-category {
+    color: #85837c;
+}
+
+
+/* 리뷰 제목 */
+
+.review-detail-title {
+    margin-bottom: 25px;
+
+    color: var(--black);
+
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   작성자 및 날짜
+============================== */
+
+.review-detail-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 15px 25px;
+
+    padding-bottom: 25px;
+
+    border-bottom: 1px solid #d3cdc2;
+
+    font-size: 13px;
+}
+
+.review-detail-writer,
+.review-detail-date {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #6b574b;
+}
+
+.review-detail-meta span {
+    color: #85837c;
+    font-size: 12px;
+}
+
+.review-detail-writer strong {
+    color: var(--black);
+}
+
+
+/* ==============================
+   리뷰 본문
+============================== */
+
+.review-detail-content {
+    min-height: 250px;
+
+    padding: 35px 0;
+
+    color: var(--black);
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   하단 버튼 영역
+============================== */
+
+.review-detail-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding-top: 25px;
+
+    border-top: 1px solid #d3cdc2;
+}
+
+.review-owner-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+/* 수정 및 삭제 버튼 공통 */
+
+.review-edit-button,
+.review-delete-button {
+    padding: 12px 25px;
+
+    border: 1px solid #AB0412;
+    border-radius: 40px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+/* 수정 버튼 */
+
+.review-edit-button {
+    background-color: transparent;
+    color: #AB0412;
+}
+
+.review-edit-button:hover:not(:disabled) {
+    background-color: #f8e8e8;
+}
+
+
+/* 삭제 버튼 */
+
+.review-delete-button {
+    background-color: #AB0412;
+    color: #fffdf7;
+}
+
+.review-delete-button:hover:not(:disabled) {
+    background-color: #85030e;
+}
+
+
+/* 아직 연결되지 않은 버튼 */
+
+.review-owner-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ==============================
+   반응형 디자인
+============================== */
+
+@media (max-width: 768px) {
+
+    .review-detail-box {
+        padding: 25px 20px;
+    }
+
+    .review-detail-title {
+        font-size: 24px;
+    }
+
+    .review-detail-top {
+        font-size: 9px;
+    }
+
+    .review-detail-meta {
+        gap: 10px 15px;
+    }
+
+    .review-detail-content {
+        min-height: 200px;
+        font-size: 14px;
+    }
+
+    .review-detail-actions {
+        flex-wrap: wrap;
+    }
+
+    .review-edit-button,
+    .review-delete-button {
+        padding: 10px 18px;
+        font-size: 12px;
+    }
+
+}

@@ -10,9 +10,9 @@
         <span class="review-kicker">
             DDANGO COMMUNITY / REVIEW
         </span>
-        <h1>우리의 취향을 나눠보아용</h1>
+        <h1>REVIEW</h1>
         <p>
-            음악에 대한 감상과 나만의 이야기를 자유롭게 남겨보세용
+            음악에 대한 감상과 나만의 이야기를 자유롭게 남겨보세요!
         </p>
     </div>
 
@@ -25,7 +25,7 @@
 
         <button type="button"
                 class="review-write-button"
-                onclick="comingSoon(event)">
+                onclick="location.href='${pageContext.request.contextPath}/reviewAdd'">
             리뷰 작성 +
         </button>
 
@@ -88,9 +88,10 @@
 
                             <!-- 리뷰 제목 -->
                             <td class="review-subject">
-
-                                <c:out value="${r.r_title}"/>
-
+                                <a href="${pageContext.request.contextPath}/reviewDetail?r_id=${r.r_id}"
+                                   class="review-detail-link" style="color: #20221e">
+                                    <c:out value="${r.r_title}"/>
+                                </a>
                             </td>
 
 

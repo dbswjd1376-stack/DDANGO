@@ -9,6 +9,7 @@
 
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/css/booksearch.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/bookplaylist.css">
 </head>
 
 <body>
@@ -240,7 +241,7 @@
             <h3>원하는 분위기로 바꿔볼까요?</h3>
 
             <div class="mood-options">
-                <span class="mood-option active">AI 기본 추천</span>
+                <span class="mood-option active">기본 추천</span>
                 <span class="mood-option">추천2</span>
                 <span class="mood-option">추천3</span>
             </div>
@@ -283,16 +284,65 @@
         </p>
 
 
+
         <div class="playlist-area">
 
-            <p id="playlistMsg"></p>
+            <!-- 플레이리스트 목록 화면 -->
+            <div id="book-playlist-list-view">
 
-            <ul id="playlistList"></ul>
+                <p id="playlistMsg"></p>
 
-            <p id="trackMsg"></p>
+                <ul id="playlistList"></ul>
 
-            <ul id="trackList"></ul>
+            </div>
 
+            <!-- 플레이리스트 상세 화면 -->
+            <div id="book-playlist-detail" hidden>
+
+                <!-- 플레이리스트 목록으로 돌아가기 -->
+                <button type="button"
+                        id="book-back-to-playlists">
+                    ← 전체 플레이리스트 목록
+                </button>
+                <div class="book-detail-layout">
+
+                    <!-- 왼쪽: 유튜브 플레이어 + 플리 정보 -->
+                    <div class="book-detail-left">
+
+                        <div id="book-music-player-area">
+
+                            <p id="book-player-status"></p>
+
+                            <iframe
+                                    id="book-music-player"
+                                    title="YouTube 음악 플레이어"
+                                    allow="autoplay; encrypted-media"
+                                    allowfullscreen
+                                    hidden>
+                            </iframe>
+
+                        </div>
+
+                        <!-- 선택한 플레이리스트 정보 -->
+                        <div id="book-selected-playlist"></div>
+
+                    </div>
+
+
+                    <!-- 오른쪽: 수록곡 목록 -->
+                    <div class="book-detail-right">
+
+                        <h2>수록곡</h2>
+
+                        <p id="trackMsg"></p>
+
+                        <ul id="trackList"></ul>
+
+                    </div>
+
+                </div>
+
+            </div>
         </div>
 
     </section>
@@ -300,13 +350,6 @@
 
     <!-- 기존 도서 검색 결과 -->
     <section id="searchResult"></section>
-
-
-    <!-- UI 시안 안내 -->
-    <p class="demo-notice">
-        현재 감정 선택 및 일부 추천 옵션은 UI 시안이며,
-        실제 AI 분석 및 음악 API와 연결되지 않은 항목이 포함되어 있어요.
-    </p>
 
 
 </main>

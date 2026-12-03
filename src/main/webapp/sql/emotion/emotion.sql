@@ -8,3 +8,4 @@ create sequence emotion_seq;
 
 insert into emotion values (emotion_seq.nextval, '기쁨', '행복');
 
+select * from emotion;
