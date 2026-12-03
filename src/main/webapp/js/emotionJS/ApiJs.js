@@ -141,7 +141,6 @@ function playlistCardContent(playlist) {
     return [cover, title, genre];
 }
 function closePlaylistDetail(restoreFocus = false) {
-    ++trackRequest;
     ++playbackRequest;
     activePlayback = undefined;
     youtubePlayerReady?.then((youtube) => {
@@ -169,10 +168,10 @@ async function loadStoredPlaylists(selectedMoods, genreCode) {
     playlists.replaceChildren();
     tracks.replaceChildren();
     statusText.textContent = "";
-    playlistStatus.textContent = "저장된 플리를 찾는 중…";
+    playlistStatus.textContent = "감정에 맞는 플리를 만드는 중…";
 
     try {
-        const params = new URLSearchParams({ genre: genreCode });
+        const params = new URLSearchParams({ genre: genreCode, mode: "random" });
 
         // mood=unrequited-love&mood=loneliness처럼 같은 이름으로 여러 번 보내요.
         selectedMoods.forEach((button) => {
@@ -180,12 +179,24 @@ async function loadStoredPlaylists(selectedMoods, genreCode) {
             if (button.dataset.tag) params.append("tag", button.dataset.tag);
         });
 
-        const results = await fetchMusic("/db-playlists", params);
+        const candidates = await fetchMusic("/db-playlists", params);
         if (request !== playlistRequest) return;
 
         const coverQueries = [];
-        for (const [index, entry] of results.entries()) {
-            const playlist = displayPlaylist(entry, moodCodes, genreCode, index);
+        const playlistCount = candidates.length ? 10 : 0;
+        const tracksPerPlaylist = Math.min(20, candidates.length);
+        for (let index = 0; index < playlistCount; index++) {
+            const start = Math.floor(index * candidates.length / playlistCount);
+            const rows = Array.from({ length: tracksPerPlaylist }, (_, offset) =>
+                candidates[(start + offset) % candidates.length]
+            );
+            const first = rows[0];
+            const playlist = displayPlaylist({
+                title: genreCode + " " + (index + 1),
+                firstTrackName: first.name,
+                firstArtist: first.artistName,
+                coverUrl: first.imageUrl
+            }, moodCodes, genreCode, index);
             coverQueries.push(playlist.firstTrackQuery);
             const item = document.createElement("li");
             const button = document.createElement("button");
@@ -203,159 +214,122 @@ async function loadStoredPlaylists(selectedMoods, genreCode) {
                 playlistStatus.hidden = true;
                 playlistDetail.hidden = false;
                 backToPlaylists.focus();
-                loadStoredTracks(playlist, "mood", true);
+                showRecommendedTracks(playlist, rows);
             });
             item.appendChild(button);
             playlists.appendChild(item);
         }
 
-        playlistStatus.textContent = results.length
+        playlistStatus.textContent = playlistCount
             ? "플리를 선택해 주세요."
-            : "이 감정과 장르 조합으로 저장된 플리가 없어요.";
+            : "남겨 둔 감정과 장르에 맞는 곡이 없어요.";
         loadMissingPlaylistCovers(coverQueries, request);
     } catch (error) {
         if (request === playlistRequest) playlistStatus.textContent = error.message;
     }
 }
 
-let trackRequest = 0;
-
-async function loadStoredTracks(playlist, mode = "mood", autoplay = false) {
-    const request = ++trackRequest;
+function showRecommendedTracks(playlist, rows) {
     tracks.replaceChildren();
-    statusText.textContent = playlist.title + " 곡을 불러오는 중…";
+    // 기존 playFromTrack()이 쓰는 song.artist.name 형태에 맞춰요.
+    const songs = rows.map((row) => ({
+        ...row,
+        artist: { name: row.artistName }
+    }));
 
-    try {
-        const rows = await fetchMusic("/db-playlist-tracks", {
-            playlistId: playlist.playlistId, mode
-        });
-        if (request !== trackRequest) return;
+    songs.forEach((song, index) => {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
 
-        if (autoplay && mode === "mood" && rows.length === 0) {
-            return loadStoredTracks(playlist, "saved", true);
+        if (song.imageUrl?.startsWith("https://")) {
+            const image = document.createElement("img");
+            image.src = song.imageUrl;
+            image.alt = "";
+            image.width = 64;
+            image.height = 64;
+            image.loading = "lazy";
+            button.appendChild(image);
         }
 
-        // 기존 playFromTrack()이 쓰는 song.artist.name 형태에 맞춰요.
-        const songs = rows.map((row) => ({
-            ...row,
-            artist: { name: row.artistName }
-        }));
+        const label = document.createElement("span");
+        label.textContent = song.name + " — " + song.artist.name;
+        if (song.releaseDate) {
+            const date = document.createElement("small");
+            date.style.display = "block";
+            date.textContent = "발매 " + song.releaseDate;
+            label.appendChild(date);
+        }
+        if (song.moodCodes) {
+            const moods = document.createElement("small");
+            moods.style.display = "block";
+            moods.textContent = song.moodCodes.split(",").map((code) => {
+                const mood = moodButtons.find((candidate) => candidate.dataset.mood === code);
+                return mood?.textContent.trim() || code;
+            }).join(" · ");
+            label.appendChild(moods);
+        }
+        button.append(label);
+        button.addEventListener("click", () => playFromTrack(songs, index));
+        const row = document.createElement("div");
+        row.className = "music-track-row";
 
-        songs.forEach((song, index) => {
-            const item = document.createElement("li");
-            const button = document.createElement("button");
-            button.type = "button";
+        const addButton = document.createElement("button");
+        addButton.type = "button";
+        addButton.className = "music-add-button";
+        addButton.textContent = "+";
+        addButton.setAttribute("aria-label", song.name + " 내 플레이리스트에 추가");
+        // 저장 화면과 API 연결이 끝날 때까지 비활성 상태로 표시합니다.
+        addButton.disabled = true;
 
-            if (song.imageUrl?.startsWith("https://")) {
-                const image = document.createElement("img");
-                image.src = song.imageUrl;
-                image.alt = "";
-                image.width = 64;
-                image.height = 64;
-                image.loading = "lazy";
-                button.appendChild(image);
+        /*
+         * 개인 플레이리스트 담당자용 연동 예제
+         * destinationPlaylistId는 저장 대상으로 선택한 내 플리 ID
+         * 현재 화면의 추천 플리 ID(playlist.playlistId)와 구분 필요
+         * song.trackKey가 없다면 저장곡·랜덤곡 조회 Mapper 응답에 포함
+         * 요청 주소는 예시. 실제 저장 Servlet 매핑에 맞춰 작성
+         * 서버에서 로그인 사용자의 플리 소유권을 확인한 뒤 저장
+         * 연결할 때 아래 예제를 활성화하고 위의 disabled 설정을 제거
+
+        addButton.addEventListener("click", async () => {
+            // 내 플리 선택 UI의 구현에 맞춰 이 함수를 연결
+            const destinationPlaylistId = Number(getSelectedMyPlaylistId());
+            if (!Number.isSafeInteger(destinationPlaylistId)
+                    || destinationPlaylistId < 1 || !song.trackKey) {
+                statusText.textContent = "저장할 플레이리스트나 곡을 확인해 주세요.";
+                return;
             }
 
-            const label = document.createElement("span");
-            label.textContent = song.name + " — " + song.artist.name;
-            if (song.releaseDate) {
-                const date = document.createElement("small");
-                date.style.display = "block";
-                date.textContent = "발매 " + song.releaseDate;
-                label.appendChild(date);
-            }
-            if (song.moodCodes) {
-                const moods = document.createElement("small");
-                moods.style.display = "block";
-                moods.textContent = song.moodCodes.split(",").map((code) => {
-                    const mood = moodButtons.find((candidate) => candidate.dataset.mood === code);
-                    return mood?.textContent.trim() || code;
-                }).join(" · ");
-                label.appendChild(moods);
-            }
-            button.append(label);
-            button.addEventListener("click", () => playFromTrack(songs, index));
-            const row = document.createElement("div");
-            row.className = "music-track-row";
-
-            const addButton = document.createElement("button");
-            addButton.type = "button";
-            addButton.className = "music-add-button";
-            addButton.textContent = "+";
-            addButton.setAttribute("aria-label", song.name + " 내 플레이리스트에 추가");
-            // 저장 화면과 API 연결이 끝날 때까지 비활성 상태로 표시합니다.
             addButton.disabled = true;
+            try {
+                const response = await fetch(music.dataset.api + "/my-playlist-tracks", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json; charset=UTF-8" },
+                    body: JSON.stringify({
+                        playlistId: destinationPlaylistId,
+                        trackKey: song.trackKey
+                    })
+                });
 
-            /*
-             * 개인 플레이리스트 담당자용 연동 예제
-             * destinationPlaylistId는 저장 대상으로 선택한 내 플리 ID
-             * 현재 화면의 추천 플리 ID(playlist.playlistId)와 구분 필요
-             * song.trackKey가 없다면 저장곡·랜덤곡 조회 Mapper 응답에 포함
-             * 요청 주소는 예시. 실제 저장 Servlet 매핑에 맞춰 작성
-             * 서버에서 로그인 사용자의 플리 소유권을 확인한 뒤 저장
-             * 연결할 때 아래 예제를 활성화하고 위의 disabled 설정을 제거
-
-            addButton.addEventListener("click", async () => {
-                // 내 플리 선택 UI의 구현에 맞춰 이 함수를 연결
-                const destinationPlaylistId = Number(getSelectedMyPlaylistId());
-                if (!Number.isSafeInteger(destinationPlaylistId)
-                        || destinationPlaylistId < 1 || !song.trackKey) {
-                    statusText.textContent = "저장할 플레이리스트나 곡을 확인해 주세요.";
-                    return;
+                if (!response.ok) {
+                    throw new Error("곡 추가 실패 (HTTP " + response.status + ")");
                 }
-
-                addButton.disabled = true;
-                try {
-                    const response = await fetch(music.dataset.api + "/my-playlist-tracks", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json; charset=UTF-8" },
-                        body: JSON.stringify({
-                            playlistId: destinationPlaylistId,
-                            trackKey: song.trackKey
-                        })
-                    });
-
-                    if (!response.ok) {
-                        throw new Error("곡 추가 실패 (HTTP " + response.status + ")");
-                    }
-                    statusText.textContent = "내 플레이리스트에 추가했어요.";
-                } catch (error) {
-                    statusText.textContent = error.message;
-                } finally {
-                    addButton.disabled = false;
-                }
-            });
-             */
-
-            row.append(button, addButton);
-            item.appendChild(row);
-            tracks.appendChild(item);
+                statusText.textContent = "내 플레이리스트에 추가했어요.";
+            } catch (error) {
+                statusText.textContent = error.message;
+            } finally {
+                addButton.disabled = false;
+            }
         });
+         */
 
-        if (mode === "mood") {
-            statusText.textContent = songs.length === 20
-                ? playlist.title + " · 감정 랜덤 20곡"
-                : "선택한 영어 감정 태그와 장르에 일치하는 곡이 " + songs.length + "개예요.";
-            const saved = document.createElement("button");
-            saved.type = "button";
-            saved.textContent = "저장된 수록곡 보기";
-            saved.addEventListener("click", () => loadStoredTracks(playlist, "saved"));
-            statusText.append(" ", saved);
-        } else {
-            statusText.textContent = songs.length
-                ? playlist.title + " · 저장된 수록곡 " + songs.length + "개"
-                : "이 플리에 저장된 곡이 없어요.";
-            const random = document.createElement("button");
-            random.type = "button";
-            random.textContent = "감정 랜덤곡 보기";
-            random.addEventListener("click", () => loadStoredTracks(playlist));
-            statusText.append(" ", random);
-        }
+        row.append(button, addButton);
+        item.appendChild(row);
+        tracks.appendChild(item);
+    });
 
-        if (autoplay && songs.length) void playFromTrack(songs, 0);
-    } catch (error) {
-        if (request === trackRequest) statusText.textContent = error.message;
-    }
+    statusText.textContent = playlist.title + " · 감정 랜덤 " + songs.length + "곡";
+    void playFromTrack(songs, 0);
 }
 // API 요청 function
 async function fetchMusic(path, params) {

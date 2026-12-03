@@ -40,7 +40,8 @@
     <select id="findTracks" resultType="map">
         SELECT t.TRACK_ORDER AS "trackOrder", t.TRACK_NAME AS "name",
                t.ARTIST_NAME AS "artistName", t.IMAGE_URL AS "imageUrl",
-               t.LASTFM_URL AS "url", s.RELEASE_DATE AS "releaseDate"
+               t.LASTFM_URL AS "url", s.RELEASE_DATE AS "releaseDate",
+               t.TRACK_KEY AS "trackKey", t.MOOD_CODES AS "moodCodes"
         FROM REC_PLAYLIST_TRACK t
         LEFT JOIN REC_SOURCE_TRACK s ON s.TRACK_KEY = t.TRACK_KEY
         WHERE t.PLAYLIST_ID = #{playlistId}
@@ -48,34 +49,69 @@
     </select>
 
     <select id="findMoodTracks" resultType="map" useCache="false">
-        WITH playlist_context AS (
-            SELECT p.COMBINATION_ID,
-                   CASE c.GENRE_CODE WHEN 'jpop' THEN 'j-pop'
-                        WHEN 'kpop' THEN 'k-pop' WHEN 'hiphop' THEN 'hip-hop'
-                        ELSE c.GENRE_CODE END AS GENRE_TAG
-            FROM REC_PLAYLIST p JOIN COMBINATION c ON c.COMBINATION_ID = p.COMBINATION_ID
-            WHERE p.PLAYLIST_ID = #{playlistId}
-        ), matched AS (
-            SELECT s.TRACK_KEY, s.TRACK_NAME, s.ARTIST_NAME, s.IMAGE_URL,
-                   s.LASTFM_URL, s.RELEASE_DATE, COUNT(*) AS MOOD_MATCHES,
-                   LISTAGG(m.MOOD_CODE, ',') WITHIN GROUP (ORDER BY m.MOOD_CODE) AS MOOD_CODES,
+        WITH
+        <choose>
+            <when test="genre != null">
+                playlist_context AS (
+                    SELECT #{genre} AS GENRE_CODE FROM DUAL
+            </when>
+            <otherwise>
+                playlist_context AS (
+                    SELECT p.COMBINATION_ID, c.GENRE_CODE
+                    FROM REC_PLAYLIST p
+                    JOIN COMBINATION c ON c.COMBINATION_ID = p.COMBINATION_ID
+                    WHERE p.PLAYLIST_ID = #{playlistId}
+                ), selected_moods AS (
+                    SELECT m.MOOD_CODE
+                    FROM playlist_context c
+                    JOIN COMBINATION_MOOD m ON m.COMBINATION_ID = c.COMBINATION_ID
+            </otherwise>
+        </choose>
+        ), eligible_tracks AS (
+            SELECT t.TRACK_KEY, t.TRACK_NAME, t.ARTIST_NAME, t.IMAGE_URL, t.LASTFM_URL,
+                   t.MOOD_CODES,
                    ROW_NUMBER() OVER (
-                       PARTITION BY LOWER(TRIM(s.ARTIST_NAME)), LOWER(TRIM(s.TRACK_NAME))
-                       ORDER BY COUNT(*) DESC, s.TRACK_KEY
-                   ) AS DUPLICATE_ORDER
+                       PARTITION BY t.TRACK_KEY
+                       ORDER BY t.PLAYLIST_ID, t.TRACK_ORDER
+                   ) AS KEY_ORDER
             FROM playlist_context c
-            JOIN COMBINATION_MOOD m ON m.COMBINATION_ID = c.COMBINATION_ID
-            JOIN REC_SOURCE_TRACK_TAG t ON t.TAG = m.MOOD_CODE
-            JOIN REC_SOURCE_TRACK s ON s.TRACK_KEY = t.TRACK_KEY
-            WHERE c.GENRE_TAG IS NULL OR EXISTS (
-                SELECT 1 FROM REC_SOURCE_TRACK_TAG g
-                WHERE g.TRACK_KEY = s.TRACK_KEY AND g.TAG = c.GENRE_TAG
-            )
-            GROUP BY s.TRACK_KEY,s.TRACK_NAME,s.ARTIST_NAME,s.IMAGE_URL,s.LASTFM_URL,s.RELEASE_DATE
+            JOIN COMBINATION candidate
+              ON (candidate.GENRE_CODE = c.GENRE_CODE
+                  OR (candidate.GENRE_CODE IS NULL AND c.GENRE_CODE IS NULL))
+            JOIN REC_PLAYLIST p ON p.COMBINATION_ID = candidate.COMBINATION_ID
+            JOIN REC_PLAYLIST_TRACK t ON t.PLAYLIST_ID = p.PLAYLIST_ID
+            WHERE t.MOOD_CODES IS NOT NULL
+              <choose>
+                  <when test="genre != null">
+                      AND candidate.GENRE_CODE = #{genre}
+                      AND
+                      <foreach collection="moods" item="mood" open="(" separator=" OR " close=")">
+                          INSTR(',' || REPLACE(t.MOOD_CODES, ' ', '') || ',', ',' || #{mood} || ',') > 0
+                      </foreach>
+                  </when>
+                  <otherwise>
+                      AND EXISTS (
+                          SELECT 1
+                          FROM selected_moods m
+                          WHERE INSTR(',' || REPLACE(t.MOOD_CODES, ' ', '') || ',',
+                                      ',' || m.MOOD_CODE || ',') > 0
+                      )
+                  </otherwise>
+              </choose>
+        ), matched AS (
+            SELECT t.TRACK_KEY, t.TRACK_NAME, t.ARTIST_NAME, t.IMAGE_URL,
+                   t.LASTFM_URL, s.RELEASE_DATE, t.MOOD_CODES,
+                   ROW_NUMBER() OVER (
+                       PARTITION BY LOWER(TRIM(t.ARTIST_NAME)), LOWER(TRIM(t.TRACK_NAME))
+                       ORDER BY t.TRACK_KEY
+                   ) AS DUPLICATE_ORDER
+            FROM eligible_tracks t
+            LEFT JOIN REC_SOURCE_TRACK s ON s.TRACK_KEY = t.TRACK_KEY
+            WHERE t.KEY_ORDER = 1
         ), ranked AS (
             SELECT matched.*,
                    ROW_NUMBER() OVER (ORDER BY RELEASE_DATE DESC NULLS LAST, DBMS_RANDOM.VALUE) AS DATE_RANK,
-                   DBMS_RANDOM.VALUE + LEAST(MOOD_MATCHES * 0.08, 0.4) AS PICK_SCORE
+                   DBMS_RANDOM.VALUE AS PICK_SCORE
             FROM matched WHERE DUPLICATE_ORDER = 1
         ), shuffled AS (
             SELECT ranked.*, CASE WHEN DATE_RANK = 1 AND RELEASE_DATE IS NOT NULL
@@ -84,9 +120,10 @@
         )
         SELECT ROW_NUMBER() OVER (ORDER BY RELEASE_PRIORITY, PICK_SCORE DESC, TRACK_KEY) AS "trackOrder",
                TRACK_NAME AS "name", ARTIST_NAME AS "artistName", IMAGE_URL AS "imageUrl",
-               LASTFM_URL AS "url", RELEASE_DATE AS "releaseDate", MOOD_CODES AS "moodCodes"
+               LASTFM_URL AS "url", RELEASE_DATE AS "releaseDate",
+               TRACK_KEY AS "trackKey", MOOD_CODES AS "moodCodes"
         FROM shuffled ORDER BY RELEASE_PRIORITY, PICK_SCORE DESC, TRACK_KEY
-        FETCH FIRST 20 ROWS ONLY
+        FETCH FIRST <choose><when test="genre != null">200</when><otherwise>20</otherwise></choose> ROWS ONLY
     </select>
 
 
