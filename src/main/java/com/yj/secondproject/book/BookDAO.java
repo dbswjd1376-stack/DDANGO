@@ -102,6 +102,36 @@ public class BookDAO {
         }
     }
 
+    public static void saveChapterMoods(List<ChapterMoodDTO> results) {
+        SqlSession ss = null;
+
+        try {
+            ss = DdangoDB.connect();
+
+            for (ChapterMoodDTO chapter : results) {
+                for (MoodDTO mood : chapter.getMoods()) {
+
+                    ss.insert("ddango.insertChapterEmotion", java.util.Map.of(
+                            "bc_id", chapter.getBc_id(),
+                            "e_id", mood.getM_id()
+
+                    ));
+                }
+            }
+            ss.commit();
+
+        } catch (Exception e) {
+            if ((ss != null) && (e.getMessage() != null)) {
+                ss.rollback();
+            }
+            throw new RuntimeException("챕터별 감정 저장 실패", e);
+        } finally {
+            if (ss != null) ss.close();
+        }
+
+    }
+    
+
 }
 
 

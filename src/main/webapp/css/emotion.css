@@ -88,9 +88,23 @@
     border-radius: 50%;
     background:
         radial-gradient(circle, #241c1e 0 3%, #ab0412 3.5% 22%, transparent 22.5%),
+        conic-gradient(from 22deg, transparent 0deg, #f7d8ae38 40deg, transparent 77deg 197deg, #f7d8ae22 222deg, transparent 253deg),
         repeating-radial-gradient(circle, #282123 0 3px, #3c3335 4px, #282123 5px);
     box-shadow: 0 6px 20px #14090d80;
 }
+@media (prefers-reduced-motion: no-preference) {
+    #music .music-library-record {
+        animation: music-library-spin 6s linear infinite paused;
+    }
+    #music .music-library-card:is(:hover, :focus-visible) .music-library-record {
+        animation-play-state: running;
+    }
+}
+
+@keyframes music-library-spin {
+    to { transform: rotate(1turn); }
+}
+
 #music .music-library-copy {
     display: grid;
     justify-items: start;
