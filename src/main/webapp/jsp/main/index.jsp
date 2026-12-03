@@ -38,12 +38,11 @@
 		href="${pageContext.request.contextPath}/css/notice.css">
 </c:if>
 
-	<!-- 리뷰 CSS -->
-	<c:if test="${content == '/jsp/review/review.jsp'}">
-		<link rel="stylesheet"
-			  href="${pageContext.request.contextPath}/css/review.css">
-	</c:if>
 
+	<!-- 리뷰 CSS -->
+	<c:if test="${content == '/jsp/review/review.jsp' or content == '/jsp/review/reviewAdd.jsp'or content == '/jsp/review/reviewDetail.jsp'}">
+		<link rel="stylesheet" href="${pageContext.request.contextPath}/css/review.css">
+	</c:if>
 
 
 </head>
@@ -109,9 +108,6 @@
 
 					<%-- 비로그인 상태 --%>
 					<c:when test="${empty sessionScope.loginUser}">
-
-						<a href="${pageContext.request.contextPath}/signup"
-							class="header-signup"> 회원가입 </a>
 
 						<a href="${pageContext.request.contextPath}/login" class="login">
 
