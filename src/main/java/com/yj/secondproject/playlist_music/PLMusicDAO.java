@@ -93,7 +93,7 @@ public class PLMusicDAO {
 
             sqlSession = DdangoDB.connect();
             if (sqlSession.delete("ddango_plm.deletePlayListMusic", pmId) == 1) {
-                sqlSession.commit(); // MyBatis DELETE는 commit 필수
+                sqlSession.commit();
                 System.out.println("플레이리스트 노래 삭제 성공");
             }
         } catch (Exception e) {

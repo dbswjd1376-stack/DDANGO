@@ -24,7 +24,7 @@
             </button>
 
             <!-- 본인 플레이리스트일 때만 수정 버튼 표시 -->
-            <c:if test="${not empty sessionScope.loginUser and sessionScope.loginUser.u_id == pl.u_id}">
+            <c:if test="${canEdit and not empty sessionScope.loginUser and sessionScope.loginUser.u_id == pl.u_id}">
                 <button type="button" class="more"
                         onclick="location.href='/plUpdate-c?no=${pl.p_id}'">
                     플리 수정
@@ -54,7 +54,7 @@
         </div>
 
         <!-- 본인 플레이리스트일 때만 노래 추가 버튼 표시 -->
-        <c:if test="${not empty sessionScope.loginUser and sessionScope.loginUser.u_id == pl.u_id}">
+        <c:if test="${canEdit and not empty sessionScope.loginUser and sessionScope.loginUser.u_id == pl.u_id}">
             <button type="button" class="more"
                     onclick="location.href='/plMusicMain-c?p_id=${pl.p_id}'">
                 노래 추가 +
@@ -94,7 +94,7 @@
                             </c:if>
 
                             <!-- 본인 플레이리스트일 때만 수록곡 삭제 -->
-                            <c:if test="${not empty sessionScope.loginUser and sessionScope.loginUser.u_id == pl.u_id}">
+                            <c:if test="${canEdit and not empty sessionScope.loginUser and sessionScope.loginUser.u_id == pl.u_id}">
                                 <form action="/plMusicDel-c" method="post"
                                       onsubmit="return confirm('이 노래를 플레이리스트에서 뺄까요?');" style="display: inline;">
                                     <input type="hidden" name="pm_id" value="${m.pm_id}">
