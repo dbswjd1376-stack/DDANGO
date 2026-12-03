@@ -54,7 +54,7 @@
 		<c:forEach items="${editorPlayLists}" var="p">
 			<article class="playlist" data-id="${p.p_id}"
 				data-title="${p.p_name}">
-				<div class="cover cover-peach has-image">
+				<div class="cover cover-peach has-image" onclick="location.href='/pl-c?no=${p.p_id}'">
 					<c:if test="${not empty p.p_img}">
 						<img class="cover-img" src="${p.p_img}" alt="${p.p_name}">
 					</c:if>
@@ -103,7 +103,7 @@
 		<c:forEach items="${randomPlayLists}" var="p">
 			<article class="playlist" data-id="${p.p_id}"
 				data-title="${p.p_name}">
-				<div class="cover cover-red has-image">
+				<div class="cover cover-red has-image" onclick="location.href='/pl-c?no=${p.p_id}'">
 					<c:if test="${not empty p.p_img}">
 						<img class="cover-img" src="${p.p_img}" alt="${p.p_name}">
 					</c:if>
