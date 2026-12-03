@@ -118,12 +118,14 @@
         AND t.TRACK_ORDER = 1
 
         WHERE c.GENRE_CODE = #{genre}
+<!--        사용자가 선택한 장르 확인-->
 
         AND (
         SELECT COUNT(*)
         FROM COMBINATION_MOOD m
         WHERE m.COMBINATION_ID = c.COMBINATION_ID
         ) = #{moodCount}
+<!--        해당 플레이리스트에 등록된 감정 개수가 사용자가 선택한 감정 개수와 같은지 확인-->
 
         AND (
         SELECT COUNT(*)
@@ -133,15 +135,18 @@
         <foreach collection="moods" item="mood"
                  open="(" separator="," close=")">
             #{mood}
+<!--            사용자가 선택한 감정 코드와 플리 감정 코드에 모두 포함하는지 확인-->
         </foreach>
         ) = #{moodCount}
 
         ORDER BY p.DISPLAY_ORDER, p.PLAYLIST_ID
         FETCH FIRST 10 ROWS ONLY
         )
+<!--        표시 순서와 플리 id 기준으로 정렬한 후 최대 10개 가져옴-->
         ORDER BY DBMS_RANDOM.VALUE
         )
-        FETCH FIRST 1 ROWS ONLY
+        FETCH FIRST 3 ROWS ONLY
+<!--        무작위로 한개 뽑기-->
 
     </select>
 

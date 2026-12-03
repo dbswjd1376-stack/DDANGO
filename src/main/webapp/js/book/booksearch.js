@@ -2,7 +2,8 @@
 // 마지막으로 분석된 감정 코드 저장
 let currentMoods = [];
 let currentRecommendations = [];
-
+// 현재 선택한 감정의 한글 이름
+let currentMoodLabel = "";
 
 // 처음 접속했을 때 감정 분석 영역 숨기기
 document.querySelector(".mood-section").style.display = "none";
@@ -254,6 +255,11 @@ function selectRecommendation(index) {
     currentMoods = recommendation.moods.map(function(mood) {
         return mood.eng;
     });
+    // 선택한 감저의 한글 이름 저장
+    currentMoodLabel = recommendation.moods.map(function(mood) {
+        return mood.kor;
+    }).join("과 ");
+
 
     // 감정 태그 출력
     const box = document.getElementById("moodResult");
@@ -275,6 +281,31 @@ function selectRecommendation(index) {
     // 선택한 감정으로 플리 검색
     loadPlaylist();
 }
+
+
+function getBookPlaylistTitle() {
+    const slot = Number(playlist.displayOrder) || index + 1;
+    // DB에 저장된 기본 제목인지 확인
+    const generated = /^(?:[a-z-]+\s*\+\s*)*(?:[a-z-]+\s+)?(?:jpop|kpop|pop|hiphop|ballad)\s+\d{1,2}$/i
+        .test(playlist.title);
+
+    // 기본 제목이면 감성적인 제목으로 변경
+    if (generated) {
+        return playlistTitlePatterns[
+        (slot - 1) % playlistTitlePatterns.length
+            ](currentMoodLabel);
+    }
+
+    // 이미 별도 제목이 있으면 그대로 사용
+    return playlist.title;
+}
+
+
+
+
+
+
+
 
 
 
@@ -396,7 +427,7 @@ function loadPlaylist() {
                 // 플레이리스트 제목
                 const title = document.createElement("div");
                 title.className = "music-playlist-title";
-                title.textContent = p.title;
+                title.textContent = getBookPlaylistTitle(p, results.indexOf(p));
 
                 // 장르
                 const genre = document.createElement("div");
