@@ -118,7 +118,10 @@ public class MusicApiServlet extends HttpServlet {
             params.put("moodCount", moods.size());
 
             try (SqlSession session = DdangoDB.connect()) {
-                writeJson(response, session.selectList("PlaylistMapper.findPlaylists", params));
+                String query = "random".equals(request.getParameter("mode"))
+                        ? "PlaylistMapper.findMoodTracks"
+                        : "PlaylistMapper.findPlaylists";
+                writeJson(response, session.selectList(query, params));
             }
             return;
         }
