@@ -301,6 +301,7 @@ a {
 
 .input-group {
     margin-top: 21px;
+    position: relative;
 }
 
 .input-group label {
@@ -1444,3 +1445,21 @@ a {
     user-select: none;
 }
 
+.book-search-result{
+	display: none;
+	background-color: white;
+	position: absolute;
+	top: 70px;
+	width: 100%;
+	z-index: 9;
+}
+
+.book-list{
+	width: 50%;
+}
+.book-wrap{
+	display: flex;
+}
+.book-preview{
+	width: 50%;
+}
