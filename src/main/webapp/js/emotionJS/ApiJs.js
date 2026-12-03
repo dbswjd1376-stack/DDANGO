@@ -100,11 +100,8 @@ function rememberPlaylistThumbnail(query, thumbnail) {
     });
 }
 
-function displayPlaylist(playlist, moodCodes, genreCode, index) {
-    const moodLabel = moodCodes.slice(0, 2).map((code) => {
-        const button = moodButtons.find((candidate) => candidate.dataset.mood === code);
-        return button?.textContent.trim() || code;
-    }).join("과 ");
+function displayPlaylist(playlist, moodLabels, genreCode, index) {
+    const moodLabel = moodLabels.length > 2 ? "지금의 기분" : moodLabels.join("과 ");
     const genre = genreButtons.find((button) => button.dataset.genre === genreCode);
     const slot = Number(playlist.displayOrder) || index + 1;
     const generated = /^(?:[a-z-]+\s*\+\s*)*(?:[a-z-]+\s+)?(?:jpop|kpop|pop|hiphop|ballad)\s+\d{1,2}$/i
@@ -161,8 +158,48 @@ function closePlaylistDetail(restoreFocus = false) {
 
 backToPlaylists.addEventListener("click", () => closePlaylistDetail(true));
 
+function shuffleTracks(items) {
+    const shuffled = items.slice();
+    for (let index = shuffled.length - 1; index > 0; index--) {
+        const pick = Math.floor(Math.random() * (index + 1));
+        [shuffled[index], shuffled[pick]] = [shuffled[pick], shuffled[index]];
+    }
+    return shuffled;
+}
+
+function samplePlaylistTracks(candidates) {
+    const groups = new Map();
+    const pickedKeys = new Set();
+    const pickedSongs = new Set();
+    const rows = [];
+
+    for (const track of shuffleTracks(candidates)) {
+        for (const mood of track.moodCodes.split(",")) {
+            if (!groups.has(mood)) groups.set(mood, []);
+            groups.get(mood).push(track);
+        }
+    }
+
+    // 각 감정에서 번갈아 뽑되 후보가 적은 감정에 먼저 기회를 줘요.
+    const queues = shuffleTracks([...groups.values()]).sort((a, b) => a.length - b.length);
+    while (rows.length < 20 && queues.length) {
+        const queue = queues.shift();
+        while (queue.length) {
+            const track = queue.pop();
+            const song = JSON.stringify([track.artistName.trim().toLowerCase(), track.name.trim().toLowerCase()]);
+            if (pickedKeys.has(track.trackKey) || pickedSongs.has(song)) continue;
+            pickedKeys.add(track.trackKey);
+            pickedSongs.add(song);
+            rows.push(track);
+            break;
+        }
+        if (queue.length) queues.push(queue);
+    }
+    return shuffleTracks(rows);
+}
+
 async function loadStoredPlaylists(selectedMoods, genreCode) {
-    const moodCodes = selectedMoods.map((button) => button.dataset.mood);
+    const moodLabels = selectedMoods.map((button) => button.textContent.trim());
     const request = ++playlistRequest;
     closePlaylistDetail();
     playlists.replaceChildren();
@@ -179,7 +216,9 @@ async function loadStoredPlaylists(selectedMoods, genreCode) {
             if (button.dataset.tag) params.append("tag", button.dataset.tag);
         });
 
-        const candidates = await fetchMusic("/db-playlists", params);
+        const data = await fetchMusic("/db-playlists", params);
+        const selectedCodes = new Set(params.getAll("mood"));
+        const candidates = data.filter((track) => selectedCodes.has(track.moodCodes));
         if (request !== playlistRequest) return;
 
         const coverQueries = [];
@@ -196,7 +235,7 @@ async function loadStoredPlaylists(selectedMoods, genreCode) {
                 firstTrackName: first.name,
                 firstArtist: first.artistName,
                 coverUrl: first.imageUrl
-            }, moodCodes, genreCode, index);
+            }, moodLabels, genreCode, index);
             coverQueries.push(playlist.firstTrackQuery);
             const item = document.createElement("li");
             const button = document.createElement("button");
@@ -207,14 +246,20 @@ async function loadStoredPlaylists(selectedMoods, genreCode) {
             button.addEventListener("click", () => {
                 closePlaylistDetail();
                 openedCard = button;
-                const [cover, ...description] = playlistCardContent(playlist);
+                const shuffledTracks = samplePlaylistTracks(candidates);
+                const firstTrack = shuffledTracks[0];
+                const [cover, ...description] = playlistCardContent({
+                    ...playlist,
+                    firstTrackQuery: firstTrack.artistName + " " + firstTrack.name,
+                    coverUrl: firstTrack.imageUrl
+                });
                 selectedPlaylistCover.replaceChildren(cover);
                 selectedPlaylist.replaceChildren(...description);
                 playlists.hidden = true;
                 playlistStatus.hidden = true;
                 playlistDetail.hidden = false;
                 backToPlaylists.focus();
-                showRecommendedTracks(playlist, rows);
+                showRecommendedTracks(playlist, shuffledTracks);
             });
             item.appendChild(button);
             playlists.appendChild(item);
@@ -613,12 +658,7 @@ resetButton.addEventListener("click", () => {
     updateRemaining();
 });
 
-recommendButton.addEventListener("click", async () => {
-    // 목표 감정이 있으면 그 감정을, 없으면 남은 감정 전부를 사용해요.
-    const selectedMoods = targetMood.value
-        ? moodButtons.filter((button) => button.dataset.mood === targetMood.value)
-        : moodButtons.filter(isSelected);
-
+async function recommendForMoods(selectedMoods) {
     const genres = selectedGenres();
 
     if (!selectedMoods.length || genres.length !== 1) {
@@ -626,8 +666,18 @@ recommendButton.addEventListener("click", async () => {
         return;
     }
 
-    playlistQuery.textContent = "";
+    const moodLabels = selectedMoods.map((button) => button.textContent.trim());
+    playlistQuery.textContent = "추천 기준 · " + moodLabels.join(" · ")
+        + " / " + genres[0].textContent.trim();
     await loadStoredPlaylists(selectedMoods, genres[0].dataset.genre);
+}
+
+recommendButton.addEventListener("click", () => {
+    recommendForMoods(moodButtons.filter(isSelected));
+});
+
+document.getElementById("recommend-target-mood").addEventListener("click", () => {
+    recommendForMoods(moodButtons.filter((button) => button.dataset.mood === targetMood.value));
 });
 
 updateRemaining();
