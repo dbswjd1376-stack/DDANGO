@@ -1,0 +1,431 @@
+@charset "UTF-8";
+
+/* ==============================
+   플레이리스트 생성 페이지
+============================== */
+
+.playlist-page .add-playlist {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+
+/* ==============================
+   1. 페이지 제목
+============================== */
+
+.pl-add-title {
+    margin-bottom: 45px;
+}
+
+.pl-add-kicker {
+    display: block;
+    margin-bottom: 15px;
+
+    color: #AB0412;
+
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.pl-add-title h1 {
+    margin-bottom: 15px;
+
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1.3;
+}
+
+.pl-add-title h1 em {
+    color: #AB0412;
+    font-style: normal;
+}
+
+.pl-add-title p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ==============================
+   2. 작성 박스
+============================== */
+
+.pl-add-box {
+    width: 100%;
+    padding: 40px;
+
+    background-color: var(--white);
+
+    border: 1px solid #d3cdc2;
+    border-radius: 12px;
+}
+
+.pl-add-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid #d3cdc2;
+}
+
+.pl-add-heading h2 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.pl-add-heading span {
+    color: var(--gray);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+/* ==============================
+   3. 좌우 영역 배치
+============================== */
+
+.pl-add-grid {
+    display: grid;
+
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+
+    gap: 35px;
+}
+
+.pl-add-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 25px;
+
+    min-width: 0;
+}
+
+.pl-add-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.pl-add-field label {
+    color: var(--black);
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* ==============================
+   4. 대표 사진 등록 영역
+============================== */
+
+.pl-upload-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    width: 100%;
+    min-height: 300px;
+
+    padding: 25px 15px;
+
+    background-color: #f1efe6;
+
+    border: 1px dashed #c5b7aa;
+    border-radius: 10px;
+
+    text-align: center;
+
+    transition: 0.2s ease;
+}
+
+.pl-upload-box:hover {
+    background-color: #eee7dd;
+    border-color: #AB0412;
+}
+
+.pl-upload-box strong {
+    color: #6b574b;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pl-add-caption {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+
+/* ==============================
+   5. LP 레코드 디자인
+============================== */
+
+.pl-upload-record {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 125px;
+    height: 125px;
+
+    border-radius: 50%;
+
+    background: repeating-radial-gradient(
+            circle,
+            #171717 0px,
+            #171717 4px,
+            #343434 5px,
+            #171717 7px
+    );
+
+    box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.3s ease;
+}
+
+.pl-upload-box:hover .pl-upload-record {
+    transform: rotate(15deg);
+}
+
+.pl-upload-record-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background-color: #AB0412;
+
+    color: #fffdf7;
+
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}
+
+
+/* ==============================
+   6. 파일 선택 버튼
+============================== */
+
+.pl-upload-box input[type="file"] {
+    width: 100%;
+    max-width: 250px;
+
+    color: var(--gray);
+
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.pl-upload-box input[type="file"]::file-selector-button {
+    margin-right: 8px;
+    padding: 9px 15px;
+
+    background-color: #fffdf7;
+
+    border: 1px solid #AB0412;
+    border-radius: 30px;
+
+    color: #AB0412;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.pl-upload-box input[type="file"]::file-selector-button:hover {
+    background-color: #AB0412;
+    color: #fffdf7;
+}
+
+
+/* ==============================
+   7. 제목 및 설명 입력창
+============================== */
+
+.pl-add-field input[type="text"],
+.pl-add-field textarea {
+    width: 100%;
+    padding: 15px 18px;
+
+    background-color: #fffdf7;
+
+    border: 1px solid #d3cdc2;
+    border-radius: 8px;
+
+    color: var(--black);
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+.pl-add-field textarea {
+    min-height: 210px;
+
+    line-height: 1.8;
+
+    resize: vertical;
+}
+
+
+/* 입력창 안내 문구 */
+
+.pl-add-field input::placeholder,
+.pl-add-field textarea::placeholder {
+    color: #99948c;
+}
+
+
+/* 입력창 선택 시 */
+
+.pl-add-field input[type="text"]:focus,
+.pl-add-field textarea:focus {
+    border-color: #AB0412;
+
+    box-shadow: 0 0 0 3px rgba(171, 4, 18, 0.06);
+}
+
+
+/* ==============================
+   8. 하단 등록 버튼
+============================== */
+
+.pl-add-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    margin-top: 35px;
+    padding-top: 25px;
+
+    border-top: 1px solid #d3cdc2;
+}
+
+.pl-add-submit {
+    padding: 14px 28px;
+
+    background-color: #AB0412;
+
+    border: 1px solid #AB0412;
+    border-radius: 40px;
+
+    color: #fffdf7;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.pl-add-submit:hover {
+    background-color: #85030e;
+    border-color: #85030e;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(171, 4, 18, 0.12);
+}
+
+
+/* ==============================
+   9. 반응형 디자인
+============================== */
+
+@media (max-width: 768px) {
+
+    .pl-add-title h1 {
+        font-size: 34px;
+    }
+
+    .pl-add-title p {
+        font-size: 13px;
+    }
+
+    .pl-add-box {
+        padding: 25px 20px;
+    }
+
+    .pl-add-heading h2 {
+        font-size: 19px;
+    }
+
+    .pl-add-heading span {
+        font-size: 9px;
+    }
+
+    .pl-add-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .pl-upload-box {
+        min-height: 250px;
+    }
+
+    .pl-add-field textarea {
+        min-height: 180px;
+    }
+
+    .pl-add-submit {
+        width: 100%;
+    }
+
+}
+
+/* ==============================
+   플레이리스트 대표 사진 미리보기
+============================== */
+
+.pl-cover-preview {
+    width: 180px;
+    height: 180px;
+
+    max-width: 100%;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+    box-shadow: 0 5px 15px rgba(32, 34, 30, 0.12);
+}
+
+/* hidden 속성이 있는 요소 숨기기 */
+
+.pl-upload-box [hidden] {
+    display: none;
+}
