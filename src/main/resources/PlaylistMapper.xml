@@ -126,4 +126,34 @@
         FETCH FIRST <choose><when test="genre != null">200</when><otherwise>20</otherwise></choose> ROWS ONLY
     </select>
 
+    <select id="findMixedMoodCandidates" resultType="map" useCache="false">
+        WITH selected_moods AS (
+            <foreach collection="moods" item="mood" separator=" UNION ALL ">
+                SELECT #{mood} AS MOOD_CODE FROM DUAL
+            </foreach>
+        ), tagged_tracks AS (
+            SELECT m.MOOD_CODE, t.TRACK_KEY, t.TRACK_NAME, t.ARTIST_NAME,
+                   t.IMAGE_URL, t.LASTFM_URL, t.MOOD_CODES,
+                   ROW_NUMBER() OVER (
+                       PARTITION BY m.MOOD_CODE, LOWER(TRIM(t.ARTIST_NAME)), LOWER(TRIM(t.TRACK_NAME))
+                       ORDER BY t.PLAYLIST_ID, t.TRACK_ORDER
+                   ) AS DUPLICATE_ORDER
+            FROM COMBINATION c
+            JOIN REC_PLAYLIST p ON p.COMBINATION_ID = c.COMBINATION_ID
+            JOIN REC_PLAYLIST_TRACK t ON t.PLAYLIST_ID = p.PLAYLIST_ID
+            JOIN selected_moods m
+              ON TRIM(t.MOOD_CODES) = m.MOOD_CODE
+            WHERE c.GENRE_CODE = #{genre}
+              AND t.MOOD_CODES IS NOT NULL
+        )
+        SELECT t.TRACK_KEY AS "trackKey", t.TRACK_NAME AS "name",
+               t.ARTIST_NAME AS "artistName", t.IMAGE_URL AS "imageUrl",
+               t.LASTFM_URL AS "url", t.MOOD_CODE AS "moodCodes",
+               s.RELEASE_DATE AS "releaseDate"
+        FROM tagged_tracks t
+        LEFT JOIN REC_SOURCE_TRACK s ON s.TRACK_KEY = t.TRACK_KEY
+        WHERE t.DUPLICATE_ORDER = 1
+        ORDER BY DBMS_RANDOM.VALUE
+    </select>
+
 </mapper>
