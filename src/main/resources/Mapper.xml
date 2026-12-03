@@ -124,5 +124,19 @@
         insert into review ( r_id, u_id, r_title, r_content) values (REVIEW_SEQ.NEXTVAL, #{u_id}, #{r_title}, #{r_content})
     </insert>
 
+    <!-- 챕터별 감정 저장 -->
+    <insert id="insertChapterEmotion">
+        INSERT INTO chapter_emotion (
+        ce_id,
+        bc_id,
+        e_id
+        )
+        VALUES (
+        chapter_emotion_seq.NEXTVAL,
+        #{bc_id},
+        #{e_id}
+        )
+    </insert>
+
 
 </mapper>

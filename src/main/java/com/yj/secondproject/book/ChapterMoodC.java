@@ -32,6 +32,10 @@ public class ChapterMoodC extends HttpServlet {
         try {
             List<ChapterMoodDTO> list = new OllalaDAO().extractByChapters(title);
 
+            //AI 분석 결과를 DB에 저장 
+            BookDAO.saveChapterMoods(list);
+
+
             // 챕터 정보가 없는 책
             if (list.isEmpty()) {
                 response.setStatus(HttpServletResponse.SC_NOT_FOUND);   // 404
