@@ -275,7 +275,60 @@ async function loadStoredTracks(playlist, mode = "mood", autoplay = false) {
             }
             button.append(label);
             button.addEventListener("click", () => playFromTrack(songs, index));
-            item.appendChild(button);
+            const row = document.createElement("div");
+            row.className = "music-track-row";
+
+            const addButton = document.createElement("button");
+            addButton.type = "button";
+            addButton.className = "music-add-button";
+            addButton.textContent = "+";
+            addButton.setAttribute("aria-label", song.name + " 내 플레이리스트에 추가");
+            // 저장 화면과 API 연결이 끝날 때까지 비활성 상태로 표시합니다.
+            addButton.disabled = true;
+
+            /*
+             * 개인 플레이리스트 담당자용 연동 예제
+             * destinationPlaylistId는 저장 대상으로 선택한 내 플리 ID
+             * 현재 화면의 추천 플리 ID(playlist.playlistId)와 구분 필요
+             * song.trackKey가 없다면 저장곡·랜덤곡 조회 Mapper 응답에 포함
+             * 요청 주소는 예시. 실제 저장 Servlet 매핑에 맞춰 작성
+             * 서버에서 로그인 사용자의 플리 소유권을 확인한 뒤 저장
+             * 연결할 때 아래 예제를 활성화하고 위의 disabled 설정을 제거
+
+            addButton.addEventListener("click", async () => {
+                // 내 플리 선택 UI의 구현에 맞춰 이 함수를 연결
+                const destinationPlaylistId = Number(getSelectedMyPlaylistId());
+                if (!Number.isSafeInteger(destinationPlaylistId)
+                        || destinationPlaylistId < 1 || !song.trackKey) {
+                    statusText.textContent = "저장할 플레이리스트나 곡을 확인해 주세요.";
+                    return;
+                }
+
+                addButton.disabled = true;
+                try {
+                    const response = await fetch(music.dataset.api + "/my-playlist-tracks", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json; charset=UTF-8" },
+                        body: JSON.stringify({
+                            playlistId: destinationPlaylistId,
+                            trackKey: song.trackKey
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("곡 추가 실패 (HTTP " + response.status + ")");
+                    }
+                    statusText.textContent = "내 플레이리스트에 추가했어요.";
+                } catch (error) {
+                    statusText.textContent = error.message;
+                } finally {
+                    addButton.disabled = false;
+                }
+            });
+             */
+
+            row.append(button, addButton);
+            item.appendChild(row);
             tracks.appendChild(item);
         });
 
