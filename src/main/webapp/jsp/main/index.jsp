@@ -38,12 +38,11 @@
 		href="${pageContext.request.contextPath}/css/notice.css">
 </c:if>
 
-	<!-- 리뷰 CSS -->
-	<c:if test="${content == '/jsp/review/review.jsp'}">
-		<link rel="stylesheet"
-			  href="${pageContext.request.contextPath}/css/review.css">
-	</c:if>
 
+	<!-- 리뷰 CSS -->
+	<c:if test="${content == '/jsp/review/review.jsp' or content == '/jsp/review/reviewAdd.jsp'}">
+		<link rel="stylesheet" href="${pageContext.request.contextPath}/css/review.css">
+	</c:if>
 
 
 </head>

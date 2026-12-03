@@ -345,3 +345,289 @@
     }
 
 }
+
+/* ==============================
+   리뷰 작성 페이지
+============================== */
+
+.review-form-box {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 0 auto;
+    padding: 40px;
+
+    background-color: #fffdf7;
+
+    border: 1px solid #d3cdc2;
+    border-radius: 12px;
+}
+
+
+/* ==============================
+   리뷰 작성 상단
+============================== */
+
+.review-form-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid #d3cdc2;
+}
+
+.review-form-heading h2 {
+    margin: 0;
+
+    color: var(--black);
+
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.review-form-heading span {
+    color: #85837c;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+}
+
+
+/* ==============================
+   입력 폼
+============================== */
+
+.review-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 25px;
+}
+
+.review-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.review-field label {
+    color: var(--black);
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* 작성자 닉네임 */
+
+.review-writer {
+    padding: 14px 18px;
+
+    background-color: #f1efe6;
+
+    border: 1px solid #d3cdc2;
+    border-radius: 8px;
+
+    color: #6b574b;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* 제목 및 내용 입력창 */
+
+.review-field input,
+.review-field textarea {
+    width: 100%;
+
+    padding: 15px 18px;
+
+    background-color: #fffdf7;
+
+    border: 1px solid #d3cdc2;
+    border-radius: 8px;
+
+    color: var(--black);
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+
+/* 내용 입력창 */
+
+.review-field textarea {
+    min-height: 250px;
+
+    line-height: 1.8;
+
+    resize: vertical;
+}
+
+
+/* 입력창 안내 문구 */
+
+.review-field input::placeholder,
+.review-field textarea::placeholder {
+    color: #99948c;
+}
+
+
+/* 입력 시 버건디 테두리 */
+
+.review-field input:focus,
+.review-field textarea:focus {
+    border-color: #AB0412;
+
+    box-shadow: 0 0 0 3px rgba(171, 4, 18, 0.05);
+}
+
+
+/* 글자 수 안내 */
+
+.review-field-caption {
+    color: #85837c;
+
+    font-size: 12px;
+
+    text-align: right;
+}
+
+
+/* ==============================
+   오류 메시지
+============================== */
+
+.review-message {
+    margin-bottom: 25px;
+    padding: 14px 18px;
+
+    background-color: #f8e8e8;
+
+    border: 1px solid #e7c9c9;
+    border-radius: 8px;
+
+    color: #AB0412;
+
+    font-size: 13px;
+}
+
+
+/* ==============================
+   하단 버튼
+============================== */
+
+.review-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 5px;
+    padding-top: 25px;
+
+    border-top: 1px solid #d3cdc2;
+}
+
+
+/* 취소 및 등록 버튼 공통 */
+
+.review-cancel-button,
+.review-submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 45px;
+
+    padding: 12px 25px;
+
+    border-radius: 40px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+/* 취소 버튼 */
+
+.review-cancel-button {
+    background-color: transparent;
+
+    border: 1px solid #d3cdc2;
+
+    color: #6b574b;
+}
+
+.review-cancel-button:hover {
+    background-color: #f1efe6;
+
+    border-color: #6b574b;
+}
+
+
+/* 리뷰 등록 버튼 */
+
+.review-submit-button {
+    background-color: #AB0412;
+
+    border: 1px solid #AB0412;
+
+    color: #fffdf7;
+}
+
+.review-submit-button:hover {
+    background-color: #85030e;
+
+    border-color: #85030e;
+}
+
+
+/* ==============================
+   반응형 디자인
+============================== */
+
+@media (max-width: 768px) {
+
+    .review-form-box {
+        padding: 25px 20px;
+    }
+
+    .review-form-heading h2 {
+        font-size: 21px;
+    }
+
+    .review-form-heading span {
+        font-size: 9px;
+    }
+
+    .review-field textarea {
+        min-height: 200px;
+    }
+
+    .review-form-actions > * {
+        flex: 1;
+    }
+
+}
