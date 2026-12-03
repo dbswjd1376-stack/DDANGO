@@ -89,7 +89,10 @@
                            id="bookTitle"
                            placeholder="예: 운수 좋은 날"
                            required>
-
+					<div class="book-search-result">
+							 <div class="book-list"></div>
+							<div class="book-preview"></div>
+					</div>
                 </div>
 
 
@@ -353,6 +356,7 @@
 
 
 <script src="${pageContext.request.contextPath}/js/book/booksearch.js"></script>
+<script src="${pageContext.request.contextPath}/js/book/bookAPI.js"></script>
 
 </body>
 </html>

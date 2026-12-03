@@ -46,3 +46,4 @@ bin/
 src/main/resources/config.xml
 
 .idea/
+src/main/resources/keys.properties
