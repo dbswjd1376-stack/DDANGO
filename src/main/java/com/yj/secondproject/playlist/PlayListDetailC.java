@@ -13,9 +13,10 @@ import java.io.IOException;
 public class PlayListDetailC extends HttpServlet {
 
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
-        // 선택한 플레이리스트 1건과 수록곡 목록을 함께 조회 후 상세 페이지로 이동
+        // 내 플리에서 들어온 상세 페이지이므로 본인 플리일 때 수정/추가/삭제 허용
         PlayListDAO.selOnePlayList(request);
         PLMusicDAO.selPlayListMusics(request);
+        request.setAttribute("canEdit", true);
         request.setAttribute("content", "/jsp/playlist/playListDetail.jsp");
         request.getRequestDispatcher("/jsp/main/index.jsp").forward(request, response);
     }
