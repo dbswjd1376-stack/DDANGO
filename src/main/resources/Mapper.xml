@@ -128,6 +128,19 @@
     <select id="getReviewDetail" parameterType="int" resultType="com.yj.secondproject.review.ReviewDTO">
         select r.r_id, r.u_id, r.r_title, r.r_content, r.r_created_at, r.r_updated_at, u.u_nickname from review r Join USERS u on r.u_id = u.u_id where r.r_id = #{r_id}
     </select>
+    <!-- 챕터별 감정 저장 -->
+    <insert id="insertChapterEmotion">
+        INSERT INTO chapter_emotion (
+        ce_id,
+        bc_id,
+        e_id
+        )
+        VALUES (
+        chapter_emotion_seq.NEXTVAL,
+        #{bc_id},
+        #{e_id}
+        )
+    </insert>
 
 
 </mapper>

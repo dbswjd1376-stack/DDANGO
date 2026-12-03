@@ -1,5 +1,6 @@
 #music {
     --emotion-page: #f2efe7;
+    --emotion-brand: #ab0412;
     --emotion-panel: #e8e2d7;
     --emotion-surface: #f6f2eb;
     --emotion-border: #d4ccc0;
@@ -45,7 +46,7 @@
 }
 #music #music-heading {
     margin: 0;
-    font-size: clamp(30px, 3.2vw, 48px);
+    font-size: clamp(20px, 2.85cqi, 44px);
     font-weight: 900;
     line-height: 1.16;
     letter-spacing: -.05em;
@@ -60,18 +61,61 @@
     word-break: keep-all;
 }
 
-#music .music-help::after {
-    content: "";
-    display: block;
-    aspect-ratio: 1.58;
-    max-height: 275px;
-    margin-top: 8px;
-    border: 1px solid var(--emotion-border);
-    border-radius: 20px;
+#music .music-heading-row { color: var(--emotion-brand); }
+
+#music .music-library-card {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: end;
+    min-height: 168px;
+    padding: clamp(14px, 2cqi, 22px);
+    overflow: hidden;
+    border: 1px solid #583338;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #462327, #291c20);
+    color: #fff5e8;
+    text-decoration: none;
+}
+#music .music-library-record {
+    position: absolute;
+    z-index: -1;
+    top: -34px;
+    right: -44px;
+    width: clamp(130px, 75%, 215px);
+    aspect-ratio: 1;
+    border: 1px solid #ffffff24;
+    border-radius: 50%;
     background:
-            radial-gradient(ellipse at 24% 60%, #ffbc78, transparent 62%),
-            radial-gradient(ellipse at 82% 68%, #bdadd3, transparent 62%),
-            #e8d9c4;
+        radial-gradient(circle, #241c1e 0 3%, #ab0412 3.5% 22%, transparent 22.5%),
+        repeating-radial-gradient(circle, #282123 0 3px, #3c3335 4px, #282123 5px);
+    box-shadow: 0 6px 20px #14090d80;
+}
+#music .music-library-copy {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+}
+#music .music-library-copy strong {
+    font-size: clamp(18px, 2cqi, 24px);
+    line-height: 1.2;
+    word-break: keep-all;
+    text-shadow: 0 1px 8px #170a11;
+}
+#music .music-library-action {
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: #fff5e8;
+    color: #462327;
+    font-size: .8125rem;
+    font-weight: 700;
+}
+#music .music-library-card:is(:hover, :focus-visible) .music-library-action {
+    background: var(--emotion-brand);
+    color: #fff;
+}
+@container (max-width: 720px) {
+    #music #music-heading { font-size: clamp(24px, 5.5cqi, 40px); }
 }
 
 #music .music-controls {
@@ -202,7 +246,6 @@
 
 @media (max-width: 820px) {
     #music { display: block; min-height: 0; }
-    #music .music-help::after { max-height: 155px; }
     #music .music-controls { margin-top: 12px; }
 }
 
@@ -216,7 +259,6 @@
     #music > #music-player { grid-column: 1 / -1; grid-row: auto; }
 
     #music .music-controls { margin-top: 12px; }
-    #music .music-help::after { max-height: 155px; }
 }
 #music .music-results { grid-column: 1 / -1; margin-top: 16px; }
 #music #music-playlists {
@@ -300,9 +342,22 @@
     align-items: start;
 }
 #music .music-detail-tracks h2 { margin: 0; }
-#music #music-tracks { margin: 12px 0; padding-left: 2em; max-height: 430px; overflow: auto; }
+#music .music-track-heading,
+#music .music-track-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+#music #music-tracks {
+    margin: 12px 0;
+    padding-inline: 2em 8px;
+    max-height: 430px;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--emotion-accent, #a889c2) var(--emotion-panel, #241d2c);
+}
 #music #music-tracks li + li { border-top: 1px solid var(--emotion-border); }
-#music #music-tracks button {
+#music #music-tracks button:not(.music-add-button) {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -315,7 +370,27 @@
     font: inherit;
     cursor: pointer;
 }
-#music #music-tracks button:hover { background: var(--emotion-panel); }
+#music #music-tracks button:not(.music-add-button):hover { background: var(--emotion-panel); }
+#music .music-track-row > button:first-child {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+#music .music-add-button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--emotion-border);
+    border-radius: 50%;
+    background: var(--emotion-panel);
+    color: var(--emotion-accent);
+    font-family: inherit;
+    font-size: 1.15rem;
+    line-height: 1;
+}
 #music #music-tracks img { flex: none; width: 40px; height: 40px; object-fit: cover; }
 @container (max-width: 720px) {
     #music #music-playlists { grid-template-columns: repeat(2, minmax(0, 1fr)); }

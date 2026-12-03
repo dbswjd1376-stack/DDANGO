@@ -97,7 +97,7 @@
 			<nav>
 				<a href="${pageContext.request.contextPath}/review"> REVIEW </a> <a
 					href="${pageContext.request.contextPath}/emotion"> 감정별 노래추천 </a> <a
-					href="${pageContext.request.contextPath}/jsp/book/bookSearch.jsp">
+					href="${pageContext.request.contextPath}/book-main">
 					도서로 노래추천 </a>
 
 			</nav>
