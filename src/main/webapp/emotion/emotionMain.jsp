@@ -20,8 +20,15 @@
 
 <section id="music" aria-labelledby="music-heading" data-api="${pageContext.request.contextPath}/api/music">
     <div class="music-intro">
-        <h2 id="music-heading">내 마음을 <span class="music-heading-row">지워가며 발견하다.</span> </h2>
+        <h2 id="music-heading">내 마음을<br><span class="music-heading-row">지워가며 발견하다.</span></h2>
         <p class="music-help" id="music-help">원하지 않는 감정이나 장르를 눌러 빼고, 다시 누르면 그 항목만 추가돼요.</p>
+        <a class="music-library-card" href="${pageContext.request.contextPath}/plUser-c">
+            <span class="music-library-record" aria-hidden="true"></span>
+            <span class="music-library-copy">
+                <strong>내 플레이리스트</strong>
+                <span class="music-library-action">보러 가기 <span aria-hidden="true">↗</span></span>
+            </span>
+        </a>
     </div>
     <div class="music-controls">
         <div class="music-filters" aria-describedby="music-help">
@@ -171,7 +178,10 @@
                     <div id="music-selected-playlist"></div>
                 </div>
                 <div class="music-detail-tracks">
-                    <h2 id="music-detail-title">수록곡</h2>
+                    <div class="music-track-heading">
+                        <h2 id="music-detail-title">수록곡</h2>
+                        <button type="button" class="music-add-button" aria-label="수록곡 전체를 내 플레이리스트에 추가" disabled>+</button>
+                    </div>
                     <p id="music-status" role="status"></p>
                     <ol id="music-tracks"></ol>
                 </div>
