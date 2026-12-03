@@ -156,8 +156,9 @@
         <div id="target-mood-panel" hidden>
             <label for="target-mood">어떤 기분이 되고 싶나요?</label>
             <select id="target-mood">
-                <option value="">현재 남은 감정으로 추천받기</option>
+                <option value="">목표 감정을 선택해 주세요</option>
             </select>
+            <button type="button" id="recommend-target-mood">이 감정으로 추천받기</button>
         </div>
         <p id="music-filter-status" role="status"></p>
     </div>

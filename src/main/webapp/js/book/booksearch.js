@@ -283,8 +283,29 @@ function selectRecommendation(index) {
 }
 
 
-function getBookPlaylistTitle() {
+const playlistTitlePatterns = [
+    (mood) => mood + "이 머무는 밤",
+    (mood) => mood + "에 물드는 시간",
+    (mood) => mood + "을 닮은 산책",
+    (mood) => "혼자 듣는 " + mood,
+    (mood) => mood + "을 꺼내는 새벽",
+    (mood) => mood + "을 안고 걷는 길",
+    (mood) => mood + "이 번지는 창가",
+    (mood) => mood + "의 잔상",
+    (mood) => mood + "과 함께한 하루",
+    (mood) => mood + "을 담아 둔 노래",
+    (mood) => mood + "을 적어 둔 밤",
+    (mood) => mood + "이 남긴 온도"
+];
+
+
+
+
+
+function getBookPlaylistTitle(playlist, index) {
+
     const slot = Number(playlist.displayOrder) || index + 1;
+
     // DB에 저장된 기본 제목인지 확인
     const generated = /^(?:[a-z-]+\s*\+\s*)*(?:[a-z-]+\s+)?(?:jpop|kpop|pop|hiphop|ballad)\s+\d{1,2}$/i
         .test(playlist.title);
