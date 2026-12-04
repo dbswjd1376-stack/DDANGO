@@ -21,3 +21,23 @@ INSERT INTO REVIEW (r_id, u_id, r_title, r_content) VALUES
 
 
 SELECT * FROM REVIEW;
+
+ALTER TABLE REVIEW
+    DROP CONSTRAINT REVIEW_USER_FK;
+
+ALTER TABLE REVIEW
+    ADD CONSTRAINT REVIEW_USER_FK
+        FOREIGN KEY (u_id)
+            REFERENCES USERS(u_id)
+                ON DELETE CASCADE;
+
+SELECT
+    c.table_name,
+    c.constraint_name,
+    c.delete_rule
+FROM user_constraints c
+         JOIN user_constraints p
+              ON c.r_constraint_name = p.constraint_name
+                  AND c.r_owner = p.owner
+WHERE c.constraint_type = 'R'
+  AND p.table_name = 'USERS';
