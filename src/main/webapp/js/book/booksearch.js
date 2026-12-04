@@ -628,37 +628,26 @@ const bookVideoSearches = new Map();
 
 // 유튜브 API 불러오기
 function getBookYouTubeApi() {
-    if (window.YT && window.YT.Player) {
-        return Promise.resolve();
-    }
-
+    if (window.YT?.Player) return Promise.resolve();
     if (!youtubeApiReady) {
-        youtubeApiReady = new Promise(function(resolve, reject) {
+        youtubeApiReady = new Promise((resolve, reject) => {
             const previous = window.onYouTubeIframeAPIReady;
-
-            window.onYouTubeIframeAPIReady = function() {
+            window.onYouTubeIframeAPIReady = () => {
                 resolve();
-
-                if (typeof previous === "function") {
-                    previous();
-                }
+                if (typeof previous === "function") previous();
             };
-
             const script = document.createElement("script");
             script.src = "https://www.youtube.com/iframe_api";
-
-            script.onerror = function() {
+            script.onerror = () => {
                 script.remove();
                 reject(new Error("YouTube 플레이어를 불러오지 못했어요."));
             };
-
             document.head.appendChild(script);
-        }).catch(function(error) {
+        }).catch((error) => {
             youtubeApiReady = undefined;
             throw error;
         });
     }
-
     return youtubeApiReady;
 }
 
