@@ -274,6 +274,44 @@ async function loadStoredPlaylists(selectedMoods, genreCode) {
     }
 }
 
+let currentTracks = [];
+
+function getSelectedMyPlaylistId() {
+    return document.getElementById("my-playlist-select")?.value || "";
+}
+
+document.getElementById("add-all-tracks")?.addEventListener("click", async () => {
+    const addAllButton = document.getElementById("add-all-tracks");
+    const destinationPlaylistId = Number(getSelectedMyPlaylistId());
+    const trackKeys = currentTracks.map((song) => song.trackKey).filter(Boolean);
+
+    if (!Number.isSafeInteger(destinationPlaylistId) || destinationPlaylistId < 1 || trackKeys.length === 0) {
+        statusText.textContent = "저장할 플레이리스트나 수록곡을 확인해 주세요.";
+        return;
+    }
+
+    addAllButton.disabled = true;
+    try {
+        const response = await fetch(music.dataset.api.replace("/api/music", "") + "/plMApi-c", {
+            method: "POST",
+            headers: { "Content-Type": "application/json; charset=UTF-8" },
+            body: JSON.stringify({
+                playlistId: destinationPlaylistId,
+                trackKeys
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("수록곡 전체 추가 실패 (HTTP " + response.status + ")");
+        }
+        statusText.textContent = "수록곡 전체(" + trackKeys.length + "곡)를 내 플레이리스트에 추가했어요.";
+    } catch (error) {
+        statusText.textContent = error.message;
+    } finally {
+        addAllButton.disabled = false;
+    }
+});
+
 function showRecommendedTracks(playlist, rows) {
     tracks.replaceChildren();
     // 기존 playFromTrack()이 쓰는 song.artist.name 형태에 맞춰요.
@@ -281,10 +319,7 @@ function showRecommendedTracks(playlist, rows) {
         ...row,
         artist: { name: row.artistName }
     }));
-
-    function getSelectedMyPlaylistId() {
-        return document.getElementById("my-playlist-select")?.value || "";
-    }
+    currentTracks = songs;
 
     songs.forEach((song, index) => {
         const item = document.createElement("li");
