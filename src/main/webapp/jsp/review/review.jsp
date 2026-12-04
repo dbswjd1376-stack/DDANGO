@@ -20,7 +20,7 @@
     <div class="review-list-top">
         <div class="review-list-heading">
             <h2>전체 리뷰</h2>
-            <span>TOTAL ${fn:length(reviews)}</span>
+            <span>TOTAL ${totalCount}</span>
         </div>
 
         <button type="button"
@@ -125,13 +125,39 @@
         </table>
 
     </div>
-
-
-    <!-- 4. 페이지 번호 -->
     <div class="review-pagination">
 
-        <span class="review-current-page"
-              aria-current="page">1</span>
+        <!-- 이전 페이지 -->
+        <c:if test="${currentPage > 1}">
+
+            <a href="${pageContext.request.contextPath}/review?page=${currentPage - 1}"
+               class="review-page-button">
+                ‹
+            </a>
+
+        </c:if>
+
+
+        <!-- 페이지 번호 -->
+        <c:forEach begin="1" end="${totalPage}" var="p">
+
+            <a href="${pageContext.request.contextPath}/review?page=${p}"
+               class="review-page-button ${currentPage == p ? 'active' : ''}">
+                    ${p}
+            </a>
+
+        </c:forEach>
+
+
+        <!-- 다음 페이지 -->
+        <c:if test="${currentPage < totalPage}">
+
+            <a href="${pageContext.request.contextPath}/review?page=${currentPage + 1}"
+               class="review-page-button">
+                ›
+            </a>
+
+        </c:if>
 
     </div>
 

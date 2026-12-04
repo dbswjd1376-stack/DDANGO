@@ -257,36 +257,63 @@
 }
 
 
-/* ============================== */
-/* 8. 페이지 번호 */
-/* ============================== */
+/* ==============================
+   8. 리뷰 페이지 번호
+============================== */
 
 .review-pagination {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
 
+    gap: 8px;
     margin-top: 35px;
 }
 
-.review-current-page {
-    display: flex;
+
+/* 페이지 번호 버튼 */
+
+.review-page-button {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
 
-    background-color: var(--black, #20221e);
+    background-color: #fffdf7;
 
+    border: 1px solid #d3cdc2;
     border-radius: 50%;
 
-    color: #ffffff;
+    color: #6b574b;
 
     font-size: 13px;
     font-weight: 700;
+
+    text-decoration: none;
+
+    transition: 0.2s ease;
 }
 
+
+/* 마우스를 올렸을 때 */
+
+.review-page-button:hover {
+    border-color: #AB0412;
+    color: #AB0412;
+}
+
+
+/* 현재 선택된 페이지 */
+
+.review-page-button.active {
+    background-color: #AB0412;
+    border-color: #AB0412;
+
+    color: #fffdf7;
+}
 
 /* ============================== */
 /* 9. 반응형 화면 */
@@ -875,4 +902,11 @@
         font-size: 12px;
     }
 
+}
+
+/* 리뷰 삭제 폼 */
+.review-delete-form {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
 }

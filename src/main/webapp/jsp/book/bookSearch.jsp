@@ -310,16 +310,17 @@
                     <div class="book-detail-left">
 
                         <div id="book-music-player-area">
-
-                            <p id="book-player-status"></p>
-
-                            <iframe
-                                    id="book-music-player"
-                                    title="YouTube 음악 플레이어"
-                                    allow="autoplay; encrypted-media"
-                                    allowfullscreen
-                                    hidden>
-                            </iframe>
+                            <div class="book-album-frame">
+                                <img id="book-playlist-cover" alt="" hidden>
+                                <iframe
+                                        id="book-music-player"
+                                        title="YouTube 음악 플레이어"
+                                        allow="autoplay; encrypted-media"
+                                        allowfullscreen
+                                        hidden>
+                                </iframe>
+                            </div>
+                            <p id="book-player-status" role="status"></p>
 
                         </div>
 
