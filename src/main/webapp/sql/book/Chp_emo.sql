@@ -20,3 +20,4 @@ FROM chapter_emotion ce
               ON ce.e_id = m.m_id
 ORDER BY ce.bc_id, ce.ce_id;
 
+select * from chapter_emotion;
