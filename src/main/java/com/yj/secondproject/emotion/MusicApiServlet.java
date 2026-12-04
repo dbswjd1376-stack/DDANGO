@@ -5,9 +5,7 @@ import com.google.gson.Gson;
 import com.yj.secondproject.DdangoDB;
 import org.apache.ibatis.session.SqlSession;
 
-import java.util.HashMap;
-import java.util.LinkedHashSet;
-import java.util.Map;
+import java.util.*;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -19,7 +17,6 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
-import java.util.Set;
 
 @WebServlet("/api/music/*")
 public class MusicApiServlet extends HttpServlet {
@@ -118,8 +115,11 @@ public class MusicApiServlet extends HttpServlet {
             params.put("moodCount", moods.size());
 
             try (SqlSession session = DdangoDB.connect()) {
-                writeJson(response,
-                        session.selectList("PlaylistMapper.findRandomBookPlaylist", params));
+                List<Map<String, Object>> playlists=
+                        session.selectList("PlaylistMapper.findRandomBookPlaylist", params);
+                System.out.println("독서 추천 플레이리스트 개수: " + playlists.size());
+
+                writeJson(response, playlists);
             }
             //(실행할 매퍼 sql, sql에 전달한 데이터)
             return;

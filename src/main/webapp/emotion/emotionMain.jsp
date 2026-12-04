@@ -5,6 +5,7 @@
   Time: 오전 11:18
   To change this template use File | Settings | File Templates.
 --%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>
@@ -181,7 +182,25 @@
                 <div class="music-detail-tracks">
                     <div class="music-track-heading">
                         <h2 id="music-detail-title">수록곡</h2>
-                        <button type="button" class="music-add-button" aria-label="수록곡 전체를 내 플레이리스트에 추가" disabled>+</button>
+                        <button type="button" id="add-all-tracks" class="music-add-button" aria-label="수록곡 전체를 내 플레이리스트에 추가">+</button>
+                    </div>
+                    <div class="my-playlist-select-box" style="margin: 10px 0;">
+                        <label for="my-playlist-select">저장할 내 플레이리스트</label>
+                        <select id="my-playlist-select">
+                            <c:choose>
+                                <c:when test="${empty sessionScope.loginUser}">
+                                    <option value="">로그인 후 이용할 수 있어요</option>
+                                </c:when>
+                                <c:when test="${empty playLists}">
+                                    <option value="">먼저 플레이리스트를 만들어 주세요</option>
+                                </c:when>
+                                <c:otherwise>
+                                    <c:forEach items="${playLists}" var="p">
+                                        <option value="${p.p_id}">${p.p_name}</option>
+                                    </c:forEach>
+                                </c:otherwise>
+                            </c:choose>
+                        </select>
                     </div>
                     <p id="music-status" role="status"></p>
                     <ol id="music-tracks"></ol>

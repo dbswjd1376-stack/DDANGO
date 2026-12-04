@@ -148,7 +148,12 @@ function loadMood(title) {
             loading.style.display = "none";
 
             if (!r.ok) {
-                throw new Error(r.data.error || "감정 분석에 실패했어요.");
+                console.error("감정 분석 HTTP 상태:", r.data);
+                console.error("감정 분석 응답:", r.data.error);
+
+                throw new Error(
+                    r.data.error || "감정 분석에 실패했습니다."
+                );
             }
 
             const recommendations = r.data.recommendations;
