@@ -12,26 +12,73 @@ import java.util.Map;
 
 public class ReviewDAO {
 
-    // 1. 전체 조회
+    // 1. 전체 리뷰 조회 및 페이징
     public static void getAllReview(HttpServletRequest request) {
 
         SqlSession ss = null;
 
         try {
-
             ss = DdangoDB.connect();
+            // 전체 리뷰 가져오기
             List<ReviewDTO> reviews = ss.selectList("ddango.getAllReview");
-            request.setAttribute("reviews", reviews);
-            System.out.println("리뷰 전체 조회 성공");
+
+            // 현재 페이지 번호
+            int page = 1;
+
+            if (request.getParameter("page") != null) {
+                try {
+                    page = Integer.parseInt(request.getParameter("page"));
+                } catch (NumberFormatException e) {
+                    page = 1;
+                }
+            }
+
+            // 한 페이지에 보여줄 리뷰 개수
+            int pageSize = 5;
+
+            // 전체 리뷰 개수
+            int totalCount = reviews.size();
+
+            // 전체 페이지 개수
+            int totalPage = (totalCount + pageSize - 1) / pageSize;
+
+            if (totalPage == 0) {
+                totalPage = 1;
+            }
+
+            // 페이지 번호 범위 제한
+            if (page < 1) {
+                page = 1;
+            }
+
+            if (page > totalPage) {
+                page = totalPage;
+            }
+
+            // 시작 위치와 끝 위치
+            int start = (page - 1) * pageSize;
+            int end = Math.min(start + pageSize, totalCount);
+
+            // 해당 페이지에 보여줄 리뷰만 가져오기
+            List<ReviewDTO> pageReviews = reviews.subList(start, end);
+
+            // JSP에 데이터 전달
+            request.setAttribute("reviews", pageReviews);
+            request.setAttribute("currentPage", page);
+            request.setAttribute("totalPage", totalPage);
+            request.setAttribute("totalCount", totalCount);
 
         } catch (Exception e) {
+
             e.printStackTrace();
-            request.setAttribute("reviewError", "리뷰 조회 실패");
+            request.setAttribute("reviewError", "리뷰 조회에 실패했습니다.");
 
         } finally {
+
             if (ss != null) {
                 ss.close();
             }
+
         }
     }
 
