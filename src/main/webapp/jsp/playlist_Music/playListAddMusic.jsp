@@ -1,6 +1,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 
+<script defer src="/js/playlist_music/addmusic.js"></script>
 <section class="music-section playlist-page">
     <div class="section-top">
         <div>
@@ -77,11 +78,8 @@
                             </c:if>
 
                             <!-- 선택한 곡(track_key)을 PLAYLIST_MUSIC에 추가 -->
-                            <form action="/plMusicMain-c" method="post" style="display: inline;">
-                                <input type="hidden" name="p_id" value="${param.p_id}">
-                                <input type="hidden" name="track_key" value="${t.track_key}">
-                                <button type="submit" class="more">추가 +</button>
-                            </form>
+                            <button type="button" class="more"
+                                    onclick="addMusic(this, '${param.p_id}', '${t.track_key}')">추가 +</button>
                         </div>
                     </div>
                 </c:forEach>

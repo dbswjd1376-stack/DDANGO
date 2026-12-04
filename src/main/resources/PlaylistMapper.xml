@@ -156,4 +156,60 @@
         ORDER BY DBMS_RANDOM.VALUE
     </select>
 
+
+
+
+
+    <!-- 독서 추천 페이지 전용: 조건에 맞는 랜덤 플레이리스트 1개 조회 -->
+<!--    자바에서 전달받은 genre와 같은 장르를 찾음-->
+<!--    해당 조합에 저장된 감정 개수가 moodcount와 같은지 확인 -->
+<!--    선택한 감정 코드가 모두 일치하는 조합만 남김 -->
+<!--    해당 조합에 연결된 플리 중 하나 무작위로 가져옴-->
+    <select id="findRandomBookPlaylist" resultType="map">
+
+        SELECT
+        p.PLAYLIST_ID AS "playlistId",
+        p.TITLE AS "title",
+        p.DISPLAY_ORDER AS "displayOrder",
+        t.TRACK_NAME AS "firstTrackName",
+        t.ARTIST_NAME AS "firstArtist",
+        CASE
+        WHEN t.IMAGE_URL NOT LIKE '%2a96cbd8b46e442fc41c2b86b821562f%'
+        THEN t.IMAGE_URL
+        END AS "coverUrl"
+
+        FROM COMBINATION c
+        JOIN REC_PLAYLIST p
+        ON p.COMBINATION_ID = c.COMBINATION_ID
+        LEFT JOIN REC_PLAYLIST_TRACK t
+        ON t.PLAYLIST_ID = p.PLAYLIST_ID
+        AND t.TRACK_ORDER = 1
+
+        WHERE c.GENRE_CODE = #{genre}
+
+        AND (
+        SELECT COUNT(*)
+        FROM COMBINATION_MOOD m
+        WHERE m.COMBINATION_ID = c.COMBINATION_ID
+        ) = #{moodCount}
+
+        AND (
+        SELECT COUNT(*)
+        FROM COMBINATION_MOOD m
+        WHERE m.COMBINATION_ID = c.COMBINATION_ID
+        AND m.MOOD_CODE IN
+        <foreach collection="moods" item="mood"
+                 open="(" separator="," close=")">
+            #{mood}
+        </foreach>
+        ) = #{moodCount}
+
+        ORDER BY DBMS_RANDOM.VALUE
+        FETCH FIRST 3 ROWS ONLY
+
+    </select>
+
+
+
+
 </mapper>

@@ -40,10 +40,10 @@
 
 
 	<!-- 리뷰 CSS -->
-	<c:if test="${content == '/jsp/review/review.jsp' or content == '/jsp/review/reviewAdd.jsp'or content == '/jsp/review/reviewDetail.jsp'}">
+	<c:if test="${content == '/jsp/review/review.jsp' or content == '/jsp/review/reviewAdd.jsp'
+	or content == '/jsp/review/reviewDetail.jsp' or content == '/jsp/review/reviewUpdate.jsp'}">
 		<link rel="stylesheet" href="${pageContext.request.contextPath}/css/review.css">
 	</c:if>
-
 
 	<!-- playListAdd CSS -->
 	<c:if test="${content == '/jsp/playlist/playListAdd.jsp'}">
