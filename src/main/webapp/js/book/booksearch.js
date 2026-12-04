@@ -504,6 +504,8 @@ function openBookPlaylistDetail(playlist, button) {
     // 선택한 플레이리스트 카드 표시
     const card = button.cloneNode(true);
     card.disabled = true;
+    card.querySelector(".music-playlist-cover")?.remove();
+    setBookPlaylistCover(playlist.coverUrl);
     selected.replaceChildren(card);
 
     // 수록곡 불러오기
@@ -514,6 +516,11 @@ function openBookPlaylistDetail(playlist, button) {
 // 플레이리스트 상세 화면 닫기
 function closeBookPlaylistDetail() {
     ++trackRequest;
+    ++playbackRequest;
+    activeBookPlayback = undefined;
+    youtubePlayerReady?.then((youtube) => {
+        if (!activeBookPlayback) youtube.pauseVideo();
+    });
 
     const detail =
         document.getElementById("book-playlist-detail");
@@ -528,10 +535,8 @@ function closeBookPlaylistDetail() {
     const status =
         document.getElementById("book-player-status");
 
-    if (player) {
-        player.src = "";
-        player.hidden = true;
-    }
+    if (player) player.hidden = true;
+    setBookPlaylistCover();
 
     if (selected) selected.replaceChildren();
     if (trackList) trackList.replaceChildren();
@@ -569,6 +574,14 @@ function loadTracks(playlist) {
                     }
                 };
             });
+
+            if (songs.length) {
+                searchBookVideo(songs[0]).then(({ thumbnail }) => {
+                    if (request === trackRequest && thumbnail) setBookPlaylistCover(thumbnail);
+                }).catch(() => {
+                    // 영상 검색이 실패해도 기존 플리 커버를 유지합니다.
+                });
+            }
 
             songs.forEach(function(song, index) {
                 const li = document.createElement("li");
@@ -664,6 +677,13 @@ function getBookYouTubeApi() {
 
 
 // 곡에 맞는 유튜브 영상 검색
+function setBookPlaylistCover(url) {
+    const cover = document.getElementById("book-playlist-cover");
+    cover.hidden = !url;
+    if (url) cover.src = url;
+    else cover.removeAttribute("src");
+}
+
 function searchBookVideo(song) {
     const query = song.artist.name + " " + song.name;
 
@@ -680,7 +700,8 @@ function searchBookVideo(song) {
                     throw new Error("재생 가능한 영상을 찾지 못했어요.");
                 }
 
-                return videoId;
+                const images = video.snippet?.thumbnails;
+                return { videoId, thumbnail: images?.high?.url || images?.medium?.url || images?.default?.url };
             })
             .catch(function(error) {
                 bookVideoSearches.delete(query);
@@ -774,7 +795,7 @@ async function playBookTrack(songs, index) {
     try {
         const song = songs[index];
 
-        const [, videoId] = await Promise.all([
+        const [, { videoId }] = await Promise.all([
             getBookYouTubeApi(),
             searchBookVideo(song)
         ]);
@@ -868,17 +889,6 @@ function resetSearch() {
 
 document.getElementById("book-back-to-playlists")
     .addEventListener("click", function() {
-
-        ++playbackRequest;
-        activeBookPlayback = undefined;
-
-        const player =
-            document.getElementById("book-music-player");
-
-        player.src = "";
-        player.hidden = true;
-
-        document.getElementById("book-playlist-detail").hidden = true;
-
+        closeBookPlaylistDetail();
         document.getElementById("book-playlist-list-view").hidden = false;
     });
