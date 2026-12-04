@@ -307,6 +307,9 @@ const playlistTitlePatterns = [
 
 
 
+
+
+
 function getBookPlaylistTitle(playlist, index) {
 
     const slot = Number(playlist.displayOrder) || index + 1;
@@ -389,6 +392,165 @@ function musicApi(path, params) {
 }
 
 
+
+// ========================================
+// 플레이리스트 커버 이미지 관리
+// apiJs.js의 커버 기능을 도서 추천 페이지에 맞게 적용
+// ========================================
+
+const bookThumbnailStorageKey = "ddango.playlist-thumbnails.v1";
+const bookThumbnailMaxAge = 7 * 24 * 60 * 60 * 1000;
+
+// 저장된 유튜브 썸네일 가져오기
+function readBookPlaylistThumbnails() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem(bookThumbnailStorageKey) || "[]"
+        );
+
+        return Array.isArray(saved)
+            ? saved.filter(entry =>
+                entry &&
+                Date.now() - entry.savedAt < bookThumbnailMaxAge &&
+                entry.url?.startsWith("https://i.ytimg.com/")
+            )
+            : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+// 커버 이미지 출력
+function setBookCardCover(cover, urls) {
+    const choices = [...new Set(
+        urls.filter(url => url?.startsWith("https://"))
+    )];
+
+    cover.querySelector("img")?.remove();
+
+    if (!choices.length) return;
+
+    const image = document.createElement("img");
+    image.alt = "";
+    image.loading = "lazy";
+
+    image.addEventListener("error", function() {
+        choices.shift();
+
+        if (choices.length) {
+            image.src = choices[0];
+        } else {
+            image.remove();
+        }
+    });
+
+    image.src = choices[0];
+    cover.appendChild(image);
+}
+
+// 검색한 썸네일 저장
+function rememberBookPlaylistThumbnail(query, thumbnail) {
+    if (!thumbnail?.startsWith("https://i.ytimg.com/")) return;
+
+    const entries = readBookPlaylistThumbnails()
+        .filter(entry => entry.query !== query);
+
+    entries.unshift({
+        query: query,
+        url: thumbnail,
+        savedAt: Date.now()
+    });
+
+    try {
+        localStorage.setItem(
+            bookThumbnailStorageKey,
+            JSON.stringify(entries.slice(0, 60))
+        );
+    } catch (error) {
+        // 저장 실패해도 현재 화면의 커버는 표시 가능
+    }
+
+    document.querySelectorAll(
+        "#playlistList .music-playlist-cover[data-track-query]"
+    ).forEach(cover => {
+        if (cover.dataset.trackQuery === query) {
+            setBookCardCover(
+                cover,
+                [thumbnail, cover.dataset.fallbackCover]
+            );
+        }
+    });
+}
+
+// 커버가 없는 플레이리스트의 유튜브 썸네일 검색
+let bookCoverJob = Promise.resolve();
+let bookCoverSearchPausedUntil = 0;
+
+function loadMissingBookPlaylistCovers(queries, request) {
+    bookCoverJob = bookCoverJob.then(async function() {
+
+        let searched = false;
+
+        for (const query of new Set(queries)) {
+
+            if (
+                request !== playlistRequest ||
+                Date.now() < bookCoverSearchPausedUntil
+            ) {
+                return;
+            }
+
+            if (
+                !query ||
+                readBookPlaylistThumbnails().some(
+                    entry => entry.query === query
+                )
+            ) {
+                continue;
+            }
+
+            if (searched) {
+                await new Promise(resolve => setTimeout(resolve, 1800));
+
+                if (
+                    request !== playlistRequest ||
+                    Date.now() < bookCoverSearchPausedUntil
+                ) {
+                    return;
+                }
+            }
+
+            searched = true;
+
+            try {
+                const parts = query.split(" ");
+                const artistName = parts.shift();
+                const trackName = parts.join(" ");
+
+                const result = await searchBookVideo({
+                    artist: { name: artistName },
+                    name: trackName
+                });
+
+                rememberBookPlaylistThumbnail(
+                    query,
+                    result.thumbnail
+                );
+
+            } catch (error) {
+                console.log("커버 이미지 검색 실패:", error);
+            }
+        }
+    });
+}
+
+
+
+
+
+
+
+
 // 플레이리스트 요청 상태 관리
 let playlistRequest = 0;
 let trackRequest = 0;
@@ -428,6 +590,7 @@ function loadPlaylist() {
         params.append("mood", code);
     });
 
+    const coverQueries = [];
     musicApi("/db-book-playlist", params)
         .then(function(results) {
             if (request !== playlistRequest) return;
@@ -439,16 +602,45 @@ function loadPlaylist() {
                 btn.type = "button";
                 btn.className = "music-playlist-card";
 
+
                 // 앨범 커버
-                const cover = document.createElement("div");
+                const cover = document.createElement("span");
                 cover.className = "music-playlist-cover";
 
-                if (p.coverUrl) {
-                    const img = document.createElement("img");
-                    img.src = p.coverUrl;
-                    img.alt = p.title + " 앨범 커버";
-                    cover.appendChild(img);
-                }
+                // apiJs.js와 동일한 기본 커버 디자인
+                const slot = Number(p.displayOrder) || results.indexOf(p) + 1;
+
+                cover.style.setProperty(
+                    "--cover-hue",
+                    String((slot * 41 + 175) % 360)
+                );
+
+                cover.style.setProperty(
+                    "--cover-angle",
+                    (110 + slot * 17) + "deg"
+                );
+
+                cover.setAttribute("aria-hidden", "true");
+
+                // 첫 번째 수록곡을 기준으로 썸네일 검색
+                const trackQuery = p.firstArtist && p.firstTrackName
+                    ? p.firstArtist + " " + p.firstTrackName
+                    : "";
+
+                cover.dataset.trackQuery = trackQuery;
+                cover.dataset.fallbackCover = p.coverUrl || "";
+
+                // 저장된 썸네일이 있으면 우선 사용
+                const cached = readBookPlaylistThumbnails().find(
+                    entry => entry.query === trackQuery
+                );
+
+                // 저장된 썸네일 → DB 이미지 순서로 적용
+                setBookCardCover(
+                    cover,
+                    [cached?.url, p.coverUrl]
+                );
+
 
                 // 플레이리스트 제목
                 const title = document.createElement("div");
@@ -462,6 +654,7 @@ function loadPlaylist() {
                     document.getElementById("genreSelect")
                         .selectedOptions[0].textContent;
 
+                coverQueries.push(trackQuery);
                 btn.appendChild(cover);
                 btn.appendChild(title);
                 btn.appendChild(genre);
@@ -480,6 +673,10 @@ function loadPlaylist() {
         })
         .catch(function(error) {
             if (request !== playlistRequest) return;
+
+
+            // 아직 커버가 없는 카드의 썸네일을 순서대로 검색
+            loadMissingBookPlaylistCovers(coverQueries, request);
 
             msg.textContent = error.message;
             console.log("플리 검색 오류:", error);
@@ -505,7 +702,6 @@ function openBookPlaylistDetail(playlist, button) {
     const card = button.cloneNode(true);
     card.disabled = true;
     card.querySelector(".music-playlist-cover")?.remove();
-    setBookPlaylistCover(playlist.coverUrl);
     selected.replaceChildren(card);
 
     // 수록곡 불러오기
