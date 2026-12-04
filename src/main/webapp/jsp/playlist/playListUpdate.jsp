@@ -21,7 +21,7 @@
                 </div>
                 <br>
             </c:if>
-
+y
             <!-- 새 사진을 선택하지 않아도 기존 사진이 유지되도록 required 생략 -->
             플레이 리스트 대표 사진 <input type="file" name="pl_img" accept="image/*"> <br>
             플레이 리스트 제목 <input name="pl_name" value="${pl.p_name}" placeholder="제목을 입력해주세요" required> <br>
