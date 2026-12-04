@@ -11,6 +11,10 @@ import java.util.Properties;
 import javax.net.ssl.HttpsURLConnection;
 import javax.servlet.http.HttpServletRequest;
 
+import org.apache.ibatis.session.SqlSession;
+
+import com.yj.secondproject.DdangoDB;
+
 public class BookAPIDAO {
 
 	public static String searchBooks(HttpServletRequest request) {
@@ -18,7 +22,7 @@ public class BookAPIDAO {
 
 		// 2. 검색어 설정
 		String query = URLEncoder.encode(title, StandardCharsets.UTF_8);
-		String apiUrl = "	https://dapi.kakao.com/v3/search/book?size=5&page=1&query=" + query;
+		String apiUrl = "https://dapi.kakao.com/v3/search/book?size=5&page=1&query=" + query;
 
 		Properties properties = new Properties();
 
@@ -68,6 +72,18 @@ public class BookAPIDAO {
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
+		return null;
+	}
+
+	public String searchChapterMusic(HttpServletRequest request) {
+		
+		try(SqlSession ss = DdangoDB.connect()) {
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		
 		return null;
 	}
 
