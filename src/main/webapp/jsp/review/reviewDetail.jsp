@@ -97,15 +97,25 @@
 
           <button type="button"
                   class="review-edit-button"
-                  disabled>
+                  onclick="location.href='${pageContext.request.contextPath}/reviewUpdate?r_id=${review.r_id}'">
             수정
           </button>
 
-          <button type="button"
-                  class="review-delete-button"
-                  disabled>
-            삭제
-          </button>
+          <form action="${pageContext.request.contextPath}/reviewDelete"
+                method="post"
+                class="review-delete-form"
+                onsubmit="return confirm('정말 삭제할건가요???');">
+
+            <input type="hidden"
+                   name="r_id"
+                   value="${review.r_id}">
+
+            <button type="submit"
+                    class="review-delete-button">
+              삭제
+            </button>
+
+          </form>
 
         </div>
 

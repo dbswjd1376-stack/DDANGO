@@ -141,8 +141,19 @@
 
     <!-- 3. 리뷰 상세 조회 -->
     <select id="getReviewDetail" parameterType="int" resultType="com.yj.secondproject.review.ReviewDTO">
-        select r.r_id, r.u_id, r.r_title, r.r_content, r.r_created_at, r.r_updated_at, u.u_nickname from review r Join USERS u on r.u_id = u.u_id where r.r_id = #{r_id}
+        select r.r_id, r.u_id, r.r_title, r.r_content, r.r_created_at, r.r_updated_at, u.u_nickname
+        from review r Join USERS u on r.u_id = u.u_id where r.r_id = #{r_id}
     </select>
 
+    <!-- 4. 리뷰 삭제 -->
+    <delete id="deleteReview">
+        delete from review where r_id = #{r_id} and u_id = #{u_id}
+    </delete>
+
+    <!-- 5. 리뷰 수정 -->
+    <update id="updateReview">
+        UPDATE REVIEW SET r_title = #{r_title}, r_content = #{r_content}, r_updated_at = SYSDATE
+        WHERE r_id = #{r_id} AND u_id = #{u_id}
+    </update>
 
 </mapper>

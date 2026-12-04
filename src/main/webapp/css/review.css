@@ -876,3 +876,10 @@
     }
 
 }
+
+/* 리뷰 삭제 폼 */
+.review-delete-form {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+}

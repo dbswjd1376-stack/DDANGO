@@ -127,6 +127,97 @@ public class ReviewDAO {
         }
     }
 
+    // 4. 리뷰 삭제
+    public static void deleteReview(HttpServletRequest request) {
+
+        SqlSession ss = null;
+
+        try {
+
+            // 삭제할 리뷰 번호
+            int r_id = Integer.parseInt(request.getParameter("r_id"));
+
+            // 로그인 회원 정보
+            UserDTO loginUser = (UserDTO) request.getSession().getAttribute("loginUser");
+
+            int u_id = loginUser.getU_id();
+
+            // MyBatis에 전달할 데이터
+            Map<String, Object> review = new HashMap<>();
+
+            review.put("r_id", r_id);
+            review.put("u_id", u_id);
+
+            // DB 연결
+            ss = DdangoDB.connect();
+
+            // 리뷰 삭제
+            if (ss.delete("ddango.deleteReview", review) == 1) {
+                ss.commit();
+                request.setAttribute("reviewDeleteResult", "success");
+                System.out.println("리뷰 삭제 성공");
+
+            } else {
+                request.setAttribute("reviewDeleteResult", "notFound");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            request.setAttribute("reviewDeleteResult", "fail");
+        } finally {
+            if (ss != null) {
+                ss.close();
+            }
+        }
+    }
+
+    // 5. 리뷰 수정
+    public static void updateReview(HttpServletRequest request) {
+
+        SqlSession ss = null;
+
+        try {
+
+            ss = DdangoDB.connect();
+
+            int r_id = Integer.parseInt(request.getParameter("r_id"));
+            String r_title = request.getParameter("r_title");
+            String r_content = request.getParameter("r_content");
+
+            UserDTO loginUser = (UserDTO) request.getSession().getAttribute("loginUser");
+
+            if (r_title == null || r_title.trim().isEmpty()
+                    || r_content == null || r_content.trim().isEmpty()) {
+                return;
+            }
+
+            Map<String, Object> review = new HashMap<>();
+
+            review.put("r_id", r_id);
+            review.put("u_id", loginUser.getU_id());
+            review.put("r_title", r_title);
+            review.put("r_content", r_content);
+
+            if (ss.update("ddango.updateReview", review) == 1) {
+                ss.commit();
+                System.out.println("리뷰 수정 성공");
+
+            } else {
+                System.out.println("리뷰 수정 실패");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+
+        } finally {
+            if (ss != null) {
+                ss.close();
+            }
+
+        }
+    }
+
+
+
 
 
 }
