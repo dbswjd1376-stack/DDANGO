@@ -241,6 +241,27 @@
     color: inherit;
     font: inherit;
 }
+#music #recommend-target-mood {
+    max-width: 100%;
+    min-height: 40px;
+    margin: 4px 0;
+    padding: 8px 16px;
+    border: 1px solid var(--emotion-peach-border);
+    border-radius: 999px;
+    background: var(--emotion-peach);
+    color: var(--emotion-text);
+    font: inherit;
+    font-weight: 750;
+    white-space: normal;
+    cursor: pointer;
+}
+
+#music #recommend-target-mood:is(:hover, :active) {
+    border-color: var(--emotion-accent);
+    background: var(--emotion-accent);
+    color: #fff;
+}
+
 #music .music-selected-column { min-width: 0; }
 #music .music-selected-stage { position: relative; aspect-ratio: 1; }
 #music .music-selected-stage #music-player {

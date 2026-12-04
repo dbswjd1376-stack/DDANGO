@@ -280,3 +280,24 @@
         gap: 30px;
     }
 }
+
+/* 첫 곡 커버와 재생 화면을 같은 앨범 프레임에 배치 */
+#playlistBox .book-album-frame {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #252e2d;
+}
+
+#playlistBox .book-album-frame #book-playlist-cover,
+#playlistBox .book-album-frame #book-music-player {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+}
+
+#playlistBox .book-album-frame #book-playlist-cover { object-fit: cover; }
+#playlistBox .book-album-frame [hidden] { display: none; }
