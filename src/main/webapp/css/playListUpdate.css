@@ -1,0 +1,71 @@
+/* ==============================
+   플레이리스트 수정 페이지
+============================== */
+
+/* 기존 대표 이미지 */
+
+.pl-current-image {
+    display: block;
+
+    width: 100%;
+    max-width: 250px;
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+
+    border: 1px solid #d3cdc2;
+    border-radius: 8px;
+
+    box-shadow: 0 5px 15px rgba(32, 34, 30, 0.10);
+}
+
+
+/* 수정 페이지 하단 버튼 간격 */
+
+.pl-add-actions {
+    gap: 12px;
+}
+
+
+/* 취소 버튼 */
+
+.pl-update-cancel {
+    padding: 14px 28px;
+
+    background-color: transparent;
+
+    border: 1px solid #d3cdc2;
+    border-radius: 40px;
+
+    color: #6b574b;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.pl-update-cancel:hover {
+    background-color: #6b574b;
+    border-color: #6b574b;
+    color: #fffdf7;
+}
+
+
+/* 반응형 디자인 */
+
+@media (max-width: 768px) {
+
+    .pl-current-image {
+        max-width: 200px;
+    }
+
+    .pl-add-actions .pl-update-cancel,
+    .pl-add-actions .pl-add-submit {
+        flex: 1;
+        width: auto;
+    }
+
+}

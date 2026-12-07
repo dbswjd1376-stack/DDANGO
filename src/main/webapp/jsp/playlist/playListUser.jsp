@@ -40,15 +40,19 @@
                         <p class="playlist-meta">
                             @<c:out value="${sessionScope.loginUser.u_nickname}" /> ·
                             <fmt:formatDate value="${p.p_date}" pattern="yyyy.MM.dd" />
-                            <div>
-
-                        <button onclick="updatePlayList('${p.p_id}')">수정하기</button>
-
-                        <button onclick="delPlayList('${p.p_id}')">삭제하기</button>
-
-
-                    </div>
                         </p>
+                        <div class="playlist-manage">
+                            <button type="button"
+                                    class="playlist-edit-btn"
+                                    onclick="updatePlayList('${p.p_id}')">
+                                수정하기
+                            </button>
+                            <button type="button"
+                                    class="playlist-delete-btn"
+                                    onclick="delPlayList('${p.p_id}')">
+                                삭제하기
+                            </button>
+                        </div>
                     </article>
                 </c:forEach>
             </div>
