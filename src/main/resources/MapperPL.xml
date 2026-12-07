@@ -48,9 +48,9 @@
 		where p_id = #{p_id} and u_id = #{u_id}
 	</update>
 
-	<!-- 플레이리스트 삭제 -->
-	<delete id="delPlayList">
-		delete from PlayList where p_id = #{no}
+	<!-- 플레이리스트 삭제 (본인 소유만 삭제) -->
+	<delete id="delPlayList" parameterType="map">
+		delete from PlayList where p_id = #{no} and u_id = #{u_id}
 	</delete>
 
 	<!-- 01 / EDITOR'S PICK: 특정 u_id(에디터)의 최신 플레이리스트 3개 조회 -->

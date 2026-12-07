@@ -1,10 +1,14 @@
 package com.yj.secondproject.playlist_music;
 
 import com.yj.secondproject.DdangoDB;
+import com.yj.secondproject.playlist.PlayListDTO;
+import com.yj.secondproject.users.UserDTO;
 import org.apache.ibatis.session.SqlSession;
 
 import javax.servlet.http.HttpServletRequest;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class PLMusicDAO {
 
@@ -60,17 +64,27 @@ public class PLMusicDAO {
      * 플레이리스트(p_id)에 선택한 노래(track_key)를 추가한다.
      */
     public static void addPlayListMusic(HttpServletRequest request) {
+        UserDTO loginUser = (UserDTO) request.getSession().getAttribute("loginUser");
+        if (loginUser == null) {
+            return;
+        }
+
         SqlSession sqlSession = null;
 
         try {
             int pId = Integer.parseInt(request.getParameter("p_id"));
             String trackKey = request.getParameter("track_key");
 
+            sqlSession = DdangoDB.connect();
+            PlayListDTO pl = sqlSession.selectOne("ddango_pl.selectOnePlayList", pId);
+            if (pl == null || pl.getU_id() != loginUser.getU_id()) {
+                return;
+            }
+
             PLMusicDTO dto = new PLMusicDTO();
             dto.setP_id(pId);
             dto.setTrack_key(trackKey);
 
-            sqlSession = DdangoDB.connect();
             if (sqlSession.insert("ddango_plm.insertPlayListMusic", dto) == 1) {
                 sqlSession.commit(); // MyBatis INSERT는 commit 필수
                 System.out.println("플레이리스트 노래 추가 성공");
@@ -86,13 +100,21 @@ public class PLMusicDAO {
      * 플레이리스트에서 수록곡 1건(pm_id)을 삭제한다.
      */
     public static void delPlayListMusic(HttpServletRequest request) {
+        UserDTO loginUser = (UserDTO) request.getSession().getAttribute("loginUser");
+        if (loginUser == null) {
+            return;
+        }
+
         SqlSession sqlSession = null;
 
         try {
             int pmId = Integer.parseInt(request.getParameter("pm_id"));
+            Map<String, Object> params = new HashMap<>();
+            params.put("pm_id", pmId);
+            params.put("u_id", loginUser.getU_id());
 
             sqlSession = DdangoDB.connect();
-            if (sqlSession.delete("ddango_plm.deletePlayListMusic", pmId) == 1) {
+            if (sqlSession.delete("ddango_plm.deletePlayListMusic", params) == 1) {
                 sqlSession.commit();
                 System.out.println("플레이리스트 노래 삭제 성공");
             }

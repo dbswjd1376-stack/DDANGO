@@ -129,14 +129,33 @@ public class PlayListDAO {
         }
     }
 
+    public static boolean isOwner(int pId, int uId) {
+        try (SqlSession sqlSession = DdangoDB.connect()) {
+            PlayListDTO pl = sqlSession.selectOne("ddango_pl.selectOnePlayList", pId);
+            return pl != null && pl.getU_id() == uId;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     public static void delPlayList(HttpServletRequest request) {
+        UserDTO loginUser = (UserDTO) request.getSession().getAttribute("loginUser");
+        if (loginUser == null) {
+            return;
+        }
+
         // db세팅
-        String no = request.getParameter("no");
         SqlSession sqlSession = null;
         try {
+            int no = Integer.parseInt(request.getParameter("no"));
+            Map<String, Object> params = new HashMap<>();
+            params.put("no", no);
+            params.put("u_id", loginUser.getU_id());
+
             sqlSession = DdangoDB.connect();
 
-            if (sqlSession.delete("ddango_pl.delPlayList", no) == 1) {
+            if (sqlSession.delete("ddango_pl.delPlayList", params) == 1) {
                 System.out.println("del compleeeeeeeete");
                 sqlSession.commit();
             }
@@ -175,20 +194,30 @@ public class PlayListDAO {
             String pName = mr.getParameter("pl_name");
             String pDesc = mr.getParameter("pl_desc");
             String oldImg = mr.getParameter("old_img");
-
-            // 새 이미지를 올렸으면 Cloudinary에 업로드한 URL 사용, 안 올렸으면 기존 이미지 경로(oldImg) 유지
             File file = mr.getFile("pl_img");
+
+            // 세션에서 로그인한 본인 u_id를 꺼내고 DB에서 본인 글인지 먼저 확인
+            UserDTO loginUser = (UserDTO) request.getSession().getAttribute("loginUser");
+            if (loginUser == null) {
+                if (file != null && file.exists()) file.delete();
+                return;
+            }
+            int uId = loginUser.getU_id();
+
+            sqlSession = DdangoDB.connect();
+            PlayListDTO existing = sqlSession.selectOne("ddango_pl.selectOnePlayList", pId);
+            if (existing == null || existing.getU_id() != uId) {
+                if (file != null && file.exists()) file.delete();
+                return;
+            }
+
+            // 소유권 확인 후에만 Cloudinary에 업로드 (새 이미지가 없으면 기존 이미지 경로 유지)
             String pImg = (file != null)
                     ? uploadToCloudinary(file)
                     : (oldImg != null ? oldImg : "");
 
-            // 세션에서 로그인한 본인 u_id를 꺼내 본인 글만 수정되도록 전달
-            UserDTO loginUser = (UserDTO) request.getSession().getAttribute("loginUser");
-            int uId = loginUser.getU_id();
-
             PlayListDTO dto = new PlayListDTO(pId, pImg, pName, pDesc, null, uId);
 
-            sqlSession = DdangoDB.connect();
             if (sqlSession.update("ddango_pl.updatePlayList", dto) == 1) {
                 sqlSession.commit(); // MyBatis UPDATE는 commit 필수
                 System.out.println("플레이리스트 수정 성공");
