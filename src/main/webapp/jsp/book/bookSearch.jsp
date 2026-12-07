@@ -109,9 +109,7 @@
                     <p class="input-notice">
                         DB에 없는 책은 입력한 문구를 중심으로 감정을 분석해요.
                     </p>
-
                 </div>
-
             </section>
 
 
