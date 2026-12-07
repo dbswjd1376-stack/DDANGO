@@ -184,7 +184,7 @@
                         <h2 id="music-detail-title">수록곡</h2>
                         <button type="button" id="add-all-tracks" class="music-add-button" aria-label="수록곡 전체를 내 플레이리스트에 추가">+</button>
                     </div>
-                    <div class="my-playlist-select-box" style="margin: 10px 0;">
+                    <div class="my-playlist-select-box">
                         <label for="my-playlist-select">저장할 내 플레이리스트</label>
                         <select id="my-playlist-select">
                             <c:choose>
