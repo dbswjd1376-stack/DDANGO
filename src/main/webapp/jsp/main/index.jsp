@@ -46,15 +46,21 @@
 	</c:if>
 
 	<!-- playListAdd CSS -->
-	<c:if test="${content == '/jsp/playlist/playListAdd.jsp'}">
+	<c:if test="${content == '/jsp/playlist/playListAdd.jsp'
+           or content == '/jsp/playlist/playListUpdate.jsp'}">
+
 		<link rel="stylesheet"
 			  href="${pageContext.request.contextPath}/css/playListAdd.css">
 
 	</c:if>
 
+	<!-- 내 플리 수정 페이지 CSS -->
+	<c:if test="${content == '/jsp/playlist/playListUpdate.jsp'}">
 
+		<link rel="stylesheet"
+			  href="${pageContext.request.contextPath}/css/playListUpdate.css">
 
-
+	</c:if>
 
 
 </head>

@@ -1424,4 +1424,69 @@ to {
 
 }
 
+/* ==============================
+   내 플레이리스트 관리 버튼
+============================== */
 
+.playlist-manage {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+
+	margin-top: 15px;
+	padding-top: 15px;
+
+	border-top: 1px solid #d3cdc2;
+}
+
+
+/* 수정 및 삭제 버튼 공통 */
+
+.playlist-manage button {
+	flex: 1;
+
+	padding: 10px 15px;
+
+	border-radius: 30px;
+
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 700;
+
+	cursor: pointer;
+	transition: 0.2s ease;
+}
+
+
+/* 수정하기 버튼 */
+
+.playlist-edit-btn {
+	background-color: #fffdf7;
+	border: 1px solid #c5b7aa;
+	color: #6b574b;
+}
+
+.playlist-edit-btn:hover {
+	background-color: #6b574b;
+	border-color: #6b574b;
+	color: #fffdf7;
+}
+
+
+/* 삭제하기 버튼 */
+
+.playlist-delete-btn {
+	background-color: transparent;
+	border: 1px solid #AB0412;
+	color: #AB0412;
+}
+
+.playlist-delete-btn:hover {
+	background-color: #AB0412;
+	color: #fffdf7;
+}
+
+.playlist-page .section-top h2 em {
+	color: #AB0412;
+	font-style: normal;
+}
