@@ -47,7 +47,7 @@
 			<h2>우리가 먼저 들어봤어.</h2>
 			<p>개발자가 직접 고른, 오래 듣고 싶은 음악들.</p>
 		</div>
-		<button class="more" onclick="comingSoon()">모두 보기 ↗</button>
+		<button type="button" class="more" onclick="location.href='/pl-c?type=editor'">모두 보기 ↗</button>
 	</div>
 
 	<div class="playlist-grid">

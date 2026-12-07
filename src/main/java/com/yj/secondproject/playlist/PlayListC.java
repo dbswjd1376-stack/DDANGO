@@ -14,6 +14,7 @@ public class PlayListC extends HttpServlet {
 
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
         String no = request.getParameter("no");
+        String type = request.getParameter("type");
 
         if (no != null && !no.isEmpty()) {
             // 메인/전체 목록에서 플리 클릭 시 읽기 전용 상세 화면으로 이동
@@ -22,6 +23,11 @@ public class PlayListC extends HttpServlet {
             PlayListDAO.selPlayListLikeInfo(request);
             request.setAttribute("canEdit", false);
             request.setAttribute("content", "/jsp/playlist/playListDetail.jsp");
+        } else if ("editor".equals(type)) {
+            // EDITOR'S PICK (sb 유저, u_id = 2)의 전체 플레이리스트 조회
+            PlayListDAO.selMyPlayList(request, 2);
+            request.setAttribute("isEditorView", true);
+            request.setAttribute("content", "/jsp/playlist/playListMain.jsp");
         } else {
             // no가 없으면 전체 플레이리스트 목록 조회
             PlayListDAO.selAllPlayList(request);
