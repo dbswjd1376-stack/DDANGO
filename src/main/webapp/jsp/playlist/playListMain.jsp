@@ -4,12 +4,24 @@
 
 <section class="music-section playlist-page">
     <div class="section-top">
-        <div>
-            <span class="section-number">ALL PLAYLISTS / DISCOVER</span>
-            <h2>지금 올라온 딴거들.</h2>
-            <p>다른 사람들의 취향이 담긴 플레이리스트를 구경해 보세요.</p>
-        </div>
-        <button type="button" class="more" onclick=location.href="/plAdd-c">플리 만들기 +</button>
+        <c:choose>
+            <c:when test="${isEditorView}">
+                <div>
+                    <span class="section-number">01 / EDITOR'S PICK</span>
+                    <h2>우리가 먼저 들어봤어.</h2>
+                    <p>개발자(sb)가 직접 고른 플레이리스트 전체 목록입니다.</p>
+                </div>
+                <button type="button" class="more" onclick="location.href='/pl-c'">전체 목록 보기</button>
+            </c:when>
+            <c:otherwise>
+                <div>
+                    <span class="section-number">ALL PLAYLISTS / DISCOVER</span>
+                    <h2>지금 올라온 딴거들.</h2>
+                    <p>다른 사람들의 취향이 담긴 플레이리스트를 구경해 보세요.</p>
+                </div>
+                <button type="button" class="more" onclick="location.href='/plAdd-c'">플리 만들기 +</button>
+            </c:otherwise>
+        </c:choose>
     </div>
 
     <c:choose>
@@ -27,7 +39,7 @@
                                 <img class="cover-img" src="${p.p_img}" alt="${p.p_name}">
                             </c:if>
 
-                            <span class="tag">PLAYLIST</span>
+                            <span class="tag">${isEditorView ? "EDITOR'S PICK" : "PLAYLIST"}</span>
 
                             <span class="cover-bottom">NO. ${p.p_id}</span>
                             <button type="button" class="play-circle" aria-label="플리 보기">▶</button>

@@ -3,6 +3,8 @@
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 
+<script defer src="/js/playlist/playListLike.js"></script>
+
 <section class="music-section playlist-page">
 
     <!-- 1. 선택한 플레이리스트 전체 내용 -->
@@ -18,6 +20,11 @@
         </div>
 
         <div>
+            <button type="button" class="more"
+                    onclick="togglePlaylistLike(this, '${pl.p_id}')">
+                ${liked ? '♥ 좋아요 ' : '♡ 좋아요 '}${empty likeCount ? 0 : likeCount}
+            </button>
+
             <button type="button" class="more"
                     onclick="location.href='/pl-c'">
                 전체 목록

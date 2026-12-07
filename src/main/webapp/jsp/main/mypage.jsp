@@ -334,6 +334,25 @@
 
         </section>
 
+
+        <!-- 좋아요 누른 플레이리스트 -->
+        <section class="my-playlist">
+
+            <span class="mypage-kicker">
+                LIKED PLAYLIST
+            </span>
+
+            <h2>마음에 든 취향들.</h2>
+
+            <p>좋아요를 누른 플레이리스트를 모아보세요.</p>
+
+            <button type="button"
+                    onclick="location.href='/plUserLike-c'">
+                좋아요 누른 플레이리스트 보기 ↗
+            </button>
+
+        </section>
+
     </c:if>
 
 </div>
