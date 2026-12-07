@@ -19,6 +19,7 @@ public class PlayListC extends HttpServlet {
             // 메인/전체 목록에서 플리 클릭 시 읽기 전용 상세 화면으로 이동
             PlayListDAO.selOnePlayList(request);
             PLMusicDAO.selPlayListMusics(request);
+            PlayListDAO.selPlayListLikeInfo(request);
             request.setAttribute("canEdit", false);
             request.setAttribute("content", "/jsp/playlist/playListDetail.jsp");
         } else {

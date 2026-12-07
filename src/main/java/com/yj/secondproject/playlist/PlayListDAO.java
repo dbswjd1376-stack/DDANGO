@@ -14,6 +14,7 @@ import javax.servlet.http.HttpServletRequest;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -294,4 +295,56 @@ public class PlayListDAO {
 		return null;
 	}
 
+    /**
+     * 상세 페이지용: 해당 플레이리스트의 총 좋아요 수(likeCount)와 로그인 유저의 좋아요 여부(liked) 조회
+     */
+    public static void selPlayListLikeInfo(HttpServletRequest request) {
+        SqlSession sqlSession = null;
+
+        try {
+            String idParam = request.getParameter("no");
+            if (idParam == null) {
+                idParam = request.getParameter("p_id");
+            }
+            int pId = Integer.parseInt(idParam);
+
+            sqlSession = DdangoDB.connect();
+
+            int likeCount = sqlSession.selectOne("ddango_pll.countPlayListLike", pId);
+            boolean liked = false;
+
+            UserDTO loginUser = (UserDTO) request.getSession().getAttribute("loginUser");
+            if (loginUser != null) {
+                Map<String, Object> params = new HashMap<>();
+                params.put("p_id", pId);
+                params.put("u_id", loginUser.getU_id());
+                int exists = sqlSession.selectOne("ddango_pll.checkPlayListLike", params);
+                liked = (exists > 0);
+            }
+
+            request.setAttribute("likeCount", likeCount);
+            request.setAttribute("liked", liked);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (sqlSession != null) sqlSession.close();
+        }
+    }
+
+    /**
+     * 로그인 유저가 좋아요 누른 플레이리스트 목록 조회
+     */
+    public static void selLikedPlayList(HttpServletRequest request, int uId) {
+        SqlSession sqlSession = null;
+
+        try {
+            sqlSession = DdangoDB.connect();
+            List<PlayListDTO> playLists = sqlSession.selectList("ddango_pll.selectPlayListLike", uId);
+            request.setAttribute("playLists", playLists);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (sqlSession != null) sqlSession.close();
+        }
+    }
 }
