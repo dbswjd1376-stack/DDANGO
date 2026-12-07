@@ -3,6 +3,7 @@
 /* ============================== */
 
 .mypage-main {
+    --mypage-record-finish: linear-gradient(135deg, #462327, #291c20);
     width: 100%;
     max-width: 1000px;
 
@@ -64,14 +65,64 @@
 /* ============================== */
 
 .mypage-box {
+    position: relative;
+    z-index: 1;
     padding: 40px;
     margin-bottom: 30px;
-
-    background-color: var(--white, #ffffff);
-
     border: 2px solid var(--black, #222222);
-
+    background:
+        repeating-linear-gradient(3deg, #5e413210 0 1px, transparent 2px 7px, #5e41320b 8px 9px, transparent 10px 15px),
+        linear-gradient(135deg, #e1d3c3, #cbb6a0);
+    box-shadow: inset 0 -4px #70504036;
     box-sizing: border-box;
+}
+
+.mypage-box:has(+ .my-playlist) { --tonearm-inset: 23px; }
+
+.mypage-box:has(+ .my-playlist)::before,
+.mypage-box:has(+ .my-playlist)::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+}
+
+/* 톤암의 회전축 */
+.mypage-box:has(+ .my-playlist)::before {
+    z-index: 2;
+    right: var(--tonearm-inset);
+    bottom: 14px;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #201917;
+    border-radius: 50%;
+    background: radial-gradient(circle, #e6ddd2 0 15%, #655952 19% 35%, #282220 39% 63%, #8c7b70 66%);
+    box-shadow: 0 3px 5px #38251766;
+}
+
+/* 아래 LP 카드가 활성화되면 바늘을 판 위로 옮김 */
+.mypage-box:has(+ .my-playlist)::after {
+    z-index: 3;
+    top: calc(100% - 29px);
+    right: calc(var(--tonearm-inset) + 9px);
+    width: 12px;
+    height: 130px;
+    border-radius: 6px 6px 3px 3px;
+    background:
+        linear-gradient(#342320, #171313) bottom / 100% 20px no-repeat,
+        linear-gradient(90deg, #77716c, #f7eee0 44%, #a69b91) center / 5px 100% no-repeat;
+    filter: drop-shadow(2px 3px 2px #21161466);
+    transform-origin: 50% 0;
+    transform: translateX(-1px) rotate(83deg);
+}
+
+.mypage-box:has(+ .my-playlist:is(:hover, :focus-within))::after {
+    transform: translateX(-1px) rotate(35deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mypage-box:has(+ .my-playlist)::after {
+        transition: transform 520ms cubic-bezier(.25, .7, .3, 1);
+    }
 }
 
 .mypage-box h2 {
@@ -123,6 +174,16 @@
     text-align: right;
     overflow-wrap: anywhere;
 }
+
+.mypage-box > .mypage-kicker,
+.mypage-box .info-row > span { color: #553b35; }
+
+.mypage-box > h2,
+.mypage-box .info-row > strong { color: #30231e; }
+
+.mypage-box .user-info { border-top-color: #77574d; }
+.mypage-box .info-row { border-bottom-color: #77574d45; }
+
 
 
 /* ============================== */
@@ -185,7 +246,7 @@
 .account-detail {
     border: 1px solid var(--black, #222222);
 
-    background-color: var(--white, #ffffff);
+    background: var(--mypage-record-finish);
 }
 
 
@@ -200,7 +261,7 @@
 
     padding: 18px 20px;
 
-    color: var(--black, #222222);
+    color: #fff5e8;
 
     font-size: 15px;
     font-weight: 700;
@@ -236,13 +297,13 @@
 /* 메뉴 마우스 호버 */
 
 .account-detail summary:hover {
-    background-color: #f3f0e7;
+    background-color: #444144;
 }
 
 /* 메뉴가 열렸을 때 구분선 */
 
 .account-detail[open] summary {
-    border-bottom: 1px solid #dddddd;
+    border-bottom: 1px solid #63585a;
 }
 
 
@@ -267,7 +328,7 @@
 }
 
 .account-field label {
-    color: var(--black, #222222);
+    color: #fff5e8;
 
     font-size: 13px;
     font-weight: 700;
@@ -355,11 +416,11 @@
 }
 
 .withdraw-detail summary {
-    color: #b44b3d;
+    color: #ffb7aa;
 }
 
 .withdraw-detail summary:hover {
-    background-color: #fff0eb;
+    background-color: #4b3032;
 }
 
 
@@ -387,7 +448,7 @@
 
     gap: 8px;
 
-    color: var(--black, #222222);
+    color: #fff5e8;
 
     font-size: 13px;
     font-weight: 500;
@@ -445,69 +506,87 @@
 /* ============================== */
 
 .my-playlist {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     padding: 40px;
-
-    background-color: #eddf74;
-
     border: 2px solid var(--black, #222222);
-
+    background: var(--mypage-record-finish);
+    color: #fff5e8;
     box-sizing: border-box;
 }
 
-.my-playlist .mypage-kicker {
-    color: var(--black, #222222);
+.my-playlist::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -34px;
+    right: -44px;
+    width: clamp(130px, 75%, 215px);
+    aspect-ratio: 1;
+    border: 1px solid #ffffff24;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #241c1e 0 3%, #ab0412 3.5% 22%, transparent 22.5%),
+        conic-gradient(from 22deg, transparent 0deg, #f7d8ae38 40deg, transparent 77deg 197deg, #f7d8ae22 222deg, transparent 253deg),
+        repeating-radial-gradient(circle, #282123 0 3px, #3c3335 4px, #282123 5px);
+    box-shadow: 0 6px 20px #14090d80;
 }
+@media (prefers-reduced-motion: no-preference) {
+    .my-playlist::before {
+        animation: mypage-record-spin 6s linear infinite paused;
+    }
+    .my-playlist:is(:hover, :focus-within)::before {
+        animation-play-state: running;
+    }
+}
+
+@keyframes mypage-record-spin {
+    to { transform: rotate(1turn); }
+}
+
+.my-playlist .mypage-kicker { color: #f0c7bb; }
 
 .my-playlist h2 {
     margin: 0 0 12px;
-
-    color: var(--black, #222222);
-
+    color: inherit;
     font-size: 30px;
     font-weight: 900;
     letter-spacing: -1px;
+    text-shadow: 0 1px 8px #170a11;
 }
 
 .my-playlist p {
     margin: 0 0 25px;
-
-    color: #444444;
-
+    color: #f4ddd3;
     font-size: 14px;
     line-height: 1.6;
 }
-
-
-/* 내 플레이리스트 버튼 */
 
 .my-playlist button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
-    padding: 14px 25px;
-
-    background-color: var(--black, #222222);
-
-    border: 2px solid var(--black, #222222);
-    border-radius: 40px;
-
-    color: #ffffff;
-
-    font-family: inherit;
-    font-size: 14px;
+    min-height: 40px;
+    padding: 6px 14px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: #fff5e8;
+    color: #462327;
+    font: inherit;
+    font-size: .8125rem;
     font-weight: 700;
-
     cursor: pointer;
-
-    transition: background-color 0.2s,
-    color 0.2s;
 }
 
-.my-playlist button:hover {
-    background-color: transparent;
+.my-playlist:is(:hover, :focus-within) button {
+    background: #ab0412;
+    color: #fff;
+}
 
-    color: var(--black, #222222);
+.my-playlist button:focus-visible {
+    outline: 2px solid #fff5e8;
+    outline-offset: 3px;
 }
 
 

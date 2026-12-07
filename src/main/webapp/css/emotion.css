@@ -377,6 +377,42 @@
     align-items: start;
 }
 #music .music-detail-tracks h2 { margin: 0; }
+
+#music .my-playlist-select-box {
+    display: grid;
+    gap: 7px;
+    margin: 12px 0;
+    padding: 11px 14px;
+    border: 1px solid var(--emotion-border);
+    border-inline-start: 3px solid var(--emotion-brand);
+    border-radius: 12px;
+    background: var(--emotion-panel);
+}
+
+#music .my-playlist-select-box label {
+    color: var(--emotion-muted);
+    font-size: .8125rem;
+    font-weight: 750;
+}
+
+#music #my-playlist-select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid var(--emotion-border);
+    border-radius: 8px;
+    background: var(--emotion-surface);
+    color: var(--emotion-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+#music #my-playlist-select:hover {
+    border-color: var(--emotion-brand);
+}
+
+
 #music .music-track-heading,
 #music .music-track-row {
     display: flex;
