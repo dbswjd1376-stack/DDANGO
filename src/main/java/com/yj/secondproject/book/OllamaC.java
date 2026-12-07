@@ -15,6 +15,7 @@ import java.util.List;
 @WebServlet("/ai/mood")
 public class OllamaC extends HttpServlet {
 
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws IOException, ServletException {
@@ -26,18 +27,43 @@ public class OllamaC extends HttpServlet {
 
         OllalaDAO dao = new OllalaDAO();
 
-        String fileName = dao.findFileName(title);
-
-        if (fileName == null) {
-            response.setStatus(HttpServletResponse.SC_NOT_FOUND);
-            response.getWriter().print("{\"error\":\"등록되지 않은 책입니다.\"}");
-            return;
-        }
-
         try {
-            // 추천 감정 조합 3개 가져오기
-            List<List<MoodDTO>> recommendations =
-                    dao.extractRecommendations(fileName);
+            String fileName = dao.findFileName(title);
+
+            List<List<MoodDTO>> recommendations;
+
+            if (fileName != null) {
+
+                // DB에 등록된 도서: 기존 resources 파일 분석
+                recommendations = dao.extractRecommendations(fileName);
+
+            } else {
+
+                // DB에 없는 도서: 외부 API 소개글 분석
+                String description = request.getParameter("description");
+                String quote = request.getParameter("quote");
+
+                if (description == null || description.trim().isEmpty()) {
+                    response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                    response.getWriter().print(
+                            "{\"error\":\"도서 소개글이 없습니다.\"}"
+                    );
+                    return;
+                }
+
+                // 소개글을 기본 분석 자료로 사용
+                String analysisText = description.trim();
+
+                // 문구를 입력한 경우에만 소개글에 추가
+                if (quote != null && !quote.trim().isEmpty()) {
+                    analysisText += "\n\n사용자가 마음에 남은 문구:\n"
+                            + quote.trim();
+                }
+
+                // 소개글 + 선택 문구를 AI에 전달
+                recommendations =
+                        dao.extractRecommendationsFromText(analysisText);
+            }
 
             // JSON 배열 만들기
             JsonArray recommendationArray = new JsonArray();
@@ -48,6 +74,7 @@ public class OllamaC extends HttpServlet {
                 JsonArray moodArray = new JsonArray();
 
                 for (MoodDTO m : moods) {
+
                     JsonObject mood = new JsonObject();
 
                     mood.addProperty("kor", m.getM_name_kor());
@@ -73,5 +100,4 @@ public class OllamaC extends HttpServlet {
                     "{\"error\":\"감정 분석에 실패했습니다.\"}"
             );
         }
-    }
-}
+    }}
