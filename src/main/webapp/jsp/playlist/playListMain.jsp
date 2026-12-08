@@ -39,7 +39,7 @@
                                 <img class="cover-img" src="${p.p_img}" alt="${p.p_name}">
                             </c:if>
 
-                            <span class="tag">${isEditorView ? "EDITOR'S PICK" : "PLAYLIST"}</span>
+                            <span class="tag"> ${isEditorView ? "EDITOR&#39;S PICK" : "PLAYLIST"} </span>
 
                             <span class="cover-bottom">NO. ${p.p_id}</span>
                             <button type="button" class="play-circle" aria-label="플리 보기">▶</button>
