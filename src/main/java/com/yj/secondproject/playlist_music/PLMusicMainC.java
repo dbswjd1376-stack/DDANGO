@@ -1,5 +1,6 @@
 package com.yj.secondproject.playlist_music;
 
+import com.yj.secondproject.playlist.PlayListDAO;
 import com.yj.secondproject.users.UserDTO;
 
 import javax.servlet.ServletException;
@@ -21,6 +22,17 @@ public class PLMusicMainC extends HttpServlet {
         UserDTO loginUser = (UserDTO) request.getSession().getAttribute("loginUser");
         if (loginUser == null) {
             response.sendRedirect(request.getContextPath() + "/login");
+            return;
+        }
+
+        try {
+            int pId = Integer.parseInt(request.getParameter("p_id"));
+            if (!PlayListDAO.isOwner(pId, loginUser.getU_id())) {
+                response.sendRedirect(request.getContextPath() + "/plUser-c");
+                return;
+            }
+        } catch (NumberFormatException e) {
+            response.sendRedirect(request.getContextPath() + "/plUser-c");
             return;
         }
 

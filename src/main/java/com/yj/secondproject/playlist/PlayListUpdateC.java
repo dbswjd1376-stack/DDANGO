@@ -23,8 +23,14 @@ public class PlayListUpdateC extends HttpServlet {
             return;
         }
 
-        // 수정할 플레이리스트 1건 조회 후 보내기
+        // 수정할 플레이리스트 1건 조회 후 본인 소유 여부 확인
         PlayListDAO.selOnePlayList(request);
+        PlayListDTO pl = (PlayListDTO) request.getAttribute("pl");
+        if (pl == null || pl.getU_id() != loginUser.getU_id()) {
+            response.sendRedirect(request.getContextPath() + "/plUser-c");
+            return;
+        }
+
         request.setAttribute("content", "/jsp/playlist/playListUpdate.jsp");
         request.getRequestDispatcher("/jsp/main/index.jsp").forward(request, response);
     }
