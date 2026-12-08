@@ -2246,10 +2246,16 @@ a {
             padding var(--transition);
 }
 
+/* 검색 결과 한 권 호버 시 은은한 버건디 톤으로 변경 */
 .book-search-result .book-list .book-wrap:hover {
-    background: #E8E9DF;
+    background: #F3E8E5;
+    border-color: rgba(133, 3, 14, 0.25);
     padding-left: 19px;
     cursor: pointer;
+}
+
+.book-search-result .book-list .book-wrap:hover > div:last-child > div:first-child {
+    color: #85030E;
 }
 
 .book-search-result .book-list img {
@@ -4060,88 +4066,336 @@ a {
 
 
 /* =========================================
-   PLAYLIST SELECTION - LIGHT PEACH
+   04 / GENRE — EDITORIAL & ANALOG REFINEMENT
 ========================================= */
 
-/* 기본 카드 */
+/* 1. 장르 셀렉트 박스 고도화 */
+.playlist-section .genre-area {
+    margin: 18px 0 22px;
+}
+
+.playlist-section .genre-area label {
+    color: #5E594F;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.playlist-section #genreSelect {
+    appearance: none;
+    -webkit-appearance: none;
+    min-width: 220px;
+    height: 44px;
+    padding: 0 40px 0 16px;
+
+    background-color: #FAF8F3;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23292A25' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+
+    color: #292A25;
+    border: 1px solid #C9C1B4;
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 700;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.playlist-section #genreSelect:hover {
+    border-color: #6B754B;
+    background-color: #FFFFFF;
+}
+
+.playlist-section #genreSelect:focus {
+    border-color: #85030E;
+    box-shadow: 0 0 0 3px rgba(133, 3, 14, 0.12);
+}
+
+/* 2. 플레이리스트 그리드 레이아웃 */
+#book-playlist-list-view {
+    margin-top: 24px;
+}
+
+#playlistMsg {
+    margin: 0 0 14px;
+    color: #77766D;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+#playlistList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+/* 3. 플레이리스트 카드 기본 상태 (차분한 에디토리얼 페이퍼 톤) */
 #playlistList > li {
-    background: #F5F1E9 !important;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
 
-    border: 1px solid #D9D1C5 !important;
-    border-left: 3px solid transparent !important;
+    min-height: 118px;
+    padding: 20px 24px;
 
-    border-radius: 10px !important;
+    background: #FAF8F3 !important;
+    border: 1px solid #D5CCC0 !important;
+    border-left: 3px solid #6B754B !important;
+    border-radius: 8px !important;
 
     color: #292A25 !important;
+    cursor: pointer;
 
     transition:
-            background 0.22s ease,
-            border-color 0.22s ease,
-            transform 0.22s ease,
-            box-shadow 0.22s ease !important;
+            transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+            background 0.28s ease,
+            border-color 0.28s ease,
+            box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-/* 마우스를 올렸을 때 - 밝은 피치 */
-#playlistList > li:hover:not(.active):not(.selected):not([aria-selected="true"]):not([data-selected="true"]) {
-    background: #F0C7BB !important;
+/* 우측 상단 재생 화살표 인디케이터 (호버 시 등장) */
+#playlistList > li::after {
+    content: "LISTEN →";
+    position: absolute;
+    top: 20px;
+    right: 22px;
 
-    border-color: #E8B9AC !important;
-    border-left: 4px solid #AB0412 !important;
+    color: #F3E8E5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 상단 PLAYLIST 마이크로 라벨 */
+#playlistList > li::before {
+    content: "PLAYLIST";
+    display: block;
+    margin-bottom: 10px;
+
+    color: #6B754B !important;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+/* 카드 내부 텍스트 기본 스타일 및 슬라이드 트랜지션 */
+#playlistList > li strong,
+#playlistList > li h3 {
+    margin: 0 0 6px;
+    color: #292A25 !important;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.45;
+    letter-spacing: -0.4px;
+    transition: color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#playlistList > li p {
+    margin: 0;
+    color: #77766D !important;
+    font-size: 12.5px;
+    line-height: 1.6;
+    transition: color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#playlistList > li span {
+    display: inline-block;
+    margin-top: 8px;
+    color: #515B38 !important;
+    font-size: 11px;
+    font-weight: 700;
+    transition: color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================
+   04 / GENRE — SUBTLE BURGUNDY TINT & GLASS SWEEP
+========================================= */
+
+/* 3. 플레이리스트 카드 기본 상태 */
+#playlistList > li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+
+    min-height: 116px;
+    padding: 20px 24px;
+
+    background: #FAF8F3 !important;
+    border: 1px solid #D9D1C5 !important;
+    border-radius: 8px !important;
+
+    color: #292A25 !important;
+    cursor: pointer;
+
+    transition:
+            transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+            background-color 0.25s ease,
+            border-color 0.25s ease,
+            box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* 은은한 광택 스윕(Shimmer) 레이어 유지 */
+#playlistList > li::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+            115deg,
+            transparent 20%,
+            rgba(255, 255, 255, 0.65) 50%,
+            transparent 80%
+    );
+    transform: translateX(-100%);
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+/* 하단 은은한 버건디 프로그레스 바 */
+#playlistList > li::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: #85030E;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 내부 텍스트 스타일 */
+#playlistList > li strong,
+#playlistList > li h3 {
+    position: relative;
+    margin: 0 0 6px;
+    color: #292A25 !important;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.45;
+    letter-spacing: -0.4px;
+    transition: color 0.25s ease;
+}
+
+#playlistList > li p {
+    position: relative;
+    margin: 0;
+    color: #77766D !important;
+    font-size: 12.5px;
+    line-height: 1.6;
+    transition: color 0.25s ease;
+}
+
+#playlistList > li span {
+    position: relative;
+    display: inline-block;
+    margin-top: 8px;
+    color: #817D73 !important;
+    font-size: 11px;
+    font-weight: 700;
+    transition: color 0.25s ease;
+}
+
+/* 4. 호버 상태: 은은한 버건디 틴트(#F3E8E5) + 광택 스윕 */
+#playlistList > li:hover:not(.active):not(.selected):not([aria-selected="true"]):not([data-selected="true"]) {
+    background: #F3E8E5 !important;
+    border-color: rgba(133, 3, 14, 0.35) !important;
 
     transform: translateY(-3px);
-
-    box-shadow: 0 6px 16px rgba(171, 4, 18, 0.09) !important;
+    box-shadow:
+            0 10px 22px rgba(133, 3, 14, 0.08),
+            0 2px 6px rgba(48, 39, 34, 0.04) !important;
 }
 
-/* 선택된 플레이리스트 - 연한 피치 */
+#playlistList > li:hover::before {
+    transform: translateX(100%);
+}
+
+#playlistList > li:hover::after {
+    transform: scaleX(1);
+}
+
+#playlistList > li:hover strong,
+#playlistList > li:hover h3 {
+    color: #85030E !important;
+}
+
+#playlistList > li:hover p {
+    color: #5E5248 !important;
+}
+
+#playlistList > li:hover span {
+    color: #85030E !important;
+}
+
+/* 클릭 순간 피드백 */
+#playlistList > li:active {
+    transform: translateY(-1px) scale(0.992) !important;
+    transition-duration: 0.1s !important;
+}
+
+/* 5. 선택 완료 상태: 한 톤 더 깊어진 은은한 버건디 틴트(#E8D0C7) */
 #playlistList > li.active,
 #playlistList > li.selected,
 #playlistList > li[aria-selected="true"],
 #playlistList > li[data-selected="true"] {
-    background: #F0C7BB !important;
-
-    border: 1px solid #DDA99A !important;
-    border-left: 5px solid #AB0412 !important;
+    background: #E8D0C7 !important;
+    border: 1px solid rgba(133, 3, 14, 0.55) !important;
 
     transform: translateY(-2px);
-
-    box-shadow:
-            inset 0 0 0 1px #E8B9AC,
-            0 5px 15px rgba(171, 4, 18, 0.10) !important;
+    box-shadow: 0 8px 18px rgba(133, 3, 14, 0.12) !important;
 }
 
-/* 선택된 카드에 다시 마우스를 올려도 밝은 색 유지 */
-#playlistList > li.active:hover,
-#playlistList > li.selected:hover,
-#playlistList > li[aria-selected="true"]:hover,
-#playlistList > li[data-selected="true"]:hover {
-    background: #F0C7BB !important;
-    border-color: #DDA99A !important;
+#playlistList > li.active::after,
+#playlistList > li.selected::after,
+#playlistList > li[aria-selected="true"]::after,
+#playlistList > li[data-selected="true"]::after {
+    background: #85030E;
+    transform: scaleX(1);
 }
 
-/* 카드 제목 */
-#playlistList > li strong,
-#playlistList > li h3 {
-    color: #292A25 !important;
+#playlistList > li.active strong,
+#playlistList > li.active h3,
+#playlistList > li.selected strong,
+#playlistList > li.selected h3,
+#playlistList > li[aria-selected="true"] strong,
+#playlistList > li[aria-selected="true"] h3,
+#playlistList > li[data-selected="true"] strong,
+#playlistList > li[data-selected="true"] h3 {
+    color: #85030E !important;
 }
 
-/* 카드 설명 */
-#playlistList > li p {
-    color: #78635C !important;
+#playlistList > li.active p,
+#playlistList > li.selected p,
+#playlistList > li[aria-selected="true"] p,
+#playlistList > li[data-selected="true"] p {
+    color: #3F2925 !important;
 }
 
-/* 장르 / 감정 정보 */
-#playlistList > li span {
-    color: #8C4F4C !important;
+#playlistList > li.active span,
+#playlistList > li.selected span,
+#playlistList > li[aria-selected="true"] span,
+#playlistList > li[data-selected="true"] span {
+    color: #85030E !important;
 }
 
-/* PLAYLIST 라벨 */
-#playlistList > li::before {
-    color: #AB0412 !important;
-}
-
-/* 키보드로 선택할 때 */
+/* 키보드 접근성 포커스 */
 #playlistList > li:focus-visible {
-    outline: 2px solid #AB0412;
+    outline: 2px solid #85030E;
     outline-offset: 3px;
 }
