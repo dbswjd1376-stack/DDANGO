@@ -63,7 +63,8 @@
                             <input type="file"
                                    id="pl_img"
                                    name="pl_img"
-                                   accept="image/*">
+                                   accept="image/*"
+                            required>
 
                         </div>
 
@@ -83,6 +84,7 @@
                                    id="pl_name"
                                    name="pl_name"
                                    placeholder="제목을 입력해주세요"
+                                   maxlength="30"
                                    required>
 
                         </div>
@@ -97,6 +99,7 @@
                             <textarea id="pl_desc"
                                       name="pl_desc"
                                       placeholder="플레이리스트에 대한 설명을 적어주세요"
+                                      maxlength="100"
                                       required></textarea>
 
                         </div>

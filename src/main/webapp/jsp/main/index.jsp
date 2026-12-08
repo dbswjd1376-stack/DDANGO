@@ -16,14 +16,21 @@
 <link rel="stylesheet" href="/css/index.css">
 <link rel="stylesheet" href="/css/ai.css">
 
-<!-- 로그인 페이지 CSS -->
-<c:if test="${content == '/jsp/main/login.jsp'}">
-
+<!-- 로그인 / 회원가입 페이지 CSS -->
+<c:if test="${content == '/jsp/main/login.jsp' or content == '/jsp/main/signup.jsp'}">
 	<link rel="stylesheet"
 		href="${pageContext.request.contextPath}/css/signup.css">
+</c:if>
 
+<c:if test="${content == '/jsp/main/login.jsp'}">
 	<link rel="stylesheet"
 		href="${pageContext.request.contextPath}/css/login.css">
+</c:if>
+
+<!-- 감정 추천 페이지 CSS -->
+<c:if test="${content == '/emotion/emotionMain.jsp'}">
+	<link rel="stylesheet"
+		href="${pageContext.request.contextPath}/css/emotion.css">
 </c:if>
 
 <!-- 마이페이지 CSS -->
@@ -59,6 +66,15 @@
 
 		<link rel="stylesheet"
 			  href="${pageContext.request.contextPath}/css/playListUpdate.css">
+
+	</c:if>
+
+	<!-- 플리 상세 & 노래 추가 페이지 CSS -->
+	<c:if test="${content == '/jsp/playlist/playListDetail.jsp'
+           or content == '/jsp/playlist_Music/playListAddMusic.jsp'}">
+
+		<link rel="stylesheet"
+			  href="${pageContext.request.contextPath}/css/playListDetail.css">
 
 	</c:if>
 
@@ -214,13 +230,11 @@
 			<!-- 하단 : 이용약관 및 개인정보처리방침 -->
 			<div class="dd-footer-bottom">
 
-				<button type="button" class="dd-footer-link" onclick="">
-					이용약관</button>
+				<a class="dd-footer-link" href="${pageContext.request.contextPath}/terms-of-service">이용약관</a>
 
 				<span class="dd-footer-line"></span>
 
-				<button type="button" class="dd-footer-link privacy" onclick="">
-					개인정보처리방침</button>
+				<a class="dd-footer-link privacy" href="${pageContext.request.contextPath}/privacy-policy">개인정보처리방침</a>
 
 				<span class="dd-footer-line"></span> <span
 					class="dd-footer-copyright"> © 2026 DDANGO. All rights

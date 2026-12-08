@@ -68,7 +68,7 @@ public class MusicApiServlet extends HttpServlet {
             case "hiphop":  return "hiphop";
             case "ballad":  return "ballad";
             default:
-                return "null";
+                return null;
         }
     }
 
@@ -175,6 +175,7 @@ public class MusicApiServlet extends HttpServlet {
 
                 if (playlistId <= 0) {
                     response.sendError(400, "Invalid playlistId");
+                    return;
                 }
             } catch (NumberFormatException e) {
                 response.sendError(400, "Invalid playlist ID");

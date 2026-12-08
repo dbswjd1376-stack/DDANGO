@@ -2,31 +2,8 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 
-<!DOCTYPE html>
-<html lang="ko">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-
-  <title>회원가입 | DDANGO</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
-
-  <link rel="stylesheet"
-        href="${pageContext.request.contextPath}/css/index.css">
-
-  <link rel="stylesheet"
-        href="${pageContext.request.contextPath}/css/signup.css">
-
-</head>
-
-<body>
-
 <!-- 회원가입 영역 -->
-<main class="signup-main">
+<div class="signup-main">
 
   <section class="signup-box">
 
@@ -146,7 +123,4 @@
 
   </section>
 
-</main>
-
-</body>
-</html>
+</div>
