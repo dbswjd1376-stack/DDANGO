@@ -107,6 +107,7 @@
                                    name="pl_name"
                                    value="<c:out value='${pl.p_name}'/>"
                                    placeholder="제목을 입력해주세요"
+                                   maxlength="30"
                                    required>
 
                         </div>
@@ -121,6 +122,7 @@
                             <textarea id="pl_desc"
                                       name="pl_desc"
                                       placeholder="플레이 리스트 설명을 입력해주세요"
+                                      maxlength="100"
                                       required><c:out value="${pl.p_desc}"/></textarea>
 
                         </div>

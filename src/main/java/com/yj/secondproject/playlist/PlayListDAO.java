@@ -155,9 +155,14 @@ public class PlayListDAO {
 
             sqlSession = DdangoDB.connect();
 
+            // 본인 플리 수록곡 먼저 삭제
+            sqlSession.delete("ddango_plm.deleteAllByPlayListId", params);
+
             if (sqlSession.delete("ddango_pl.delPlayList", params) == 1) {
                 System.out.println("del compleeeeeeeete");
                 sqlSession.commit();
+            }else {
+                sqlSession.rollback();
             }
 
         } catch (Exception e) {
@@ -231,27 +236,30 @@ public class PlayListDAO {
 
     private static String uploadToCloudinary(File file) throws IOException {
         // 1. Tomcat 환경변수에서 키 3개 읽어오기
-        Cloudinary cloudinary = new Cloudinary(ObjectUtils.asMap(
-                "cloud_name", System.getenv("CLOUDINARY_CLOUD_NAME"),
-                "api_key", System.getenv("CLOUDINARY_API_KEY"),
-                "api_secret", System.getenv("CLOUDINARY_API_SECRET")
-        ));
+        try {
+            Cloudinary cloudinary = new Cloudinary(ObjectUtils.asMap(
+                    "cloud_name", System.getenv("CLOUDINARY_CLOUD_NAME"),
+                    "api_key", System.getenv("CLOUDINARY_API_KEY"),
+                    "api_secret", System.getenv("CLOUDINARY_API_SECRET")
+            ));
 
-        // 2. 이미지 사이즈를 여기서 규격화시킴
-        Map uploadResult = cloudinary.uploader().upload(file, ObjectUtils.asMap(
-                "folder", "ddango/playlist",
-                "transformation", new Transformation()
-                        .width(500).height(500).crop("fill").gravity("auto").quality("auto")
-        ));
+            // 2. 이미지 규격화
+            Map uploadResult = cloudinary.uploader().upload(file, ObjectUtils.asMap(
+                    "folder", "ddango/playlist",
+                    "transformation", new Transformation()
+                            .width(500).height(500).crop("fill").gravity("auto").quality("auto")
+            ));
 
-        // 3. 클라우드에 올렸으니 내 pc 임시파일은 삭제
-
-        file.delete();
-
-        // 4. DB에 저장할 이미지 url 반환
-        return (String) uploadResult.get("secure_url");
+            // 3. url 올리기
+            return (String) uploadResult.get("secure_url");
+        }
+            // 4. 임시파일 삭제
+        finally {
+            if (file != null && file.exists()) {
+                file.delete();
+            }
+        }
     }
-
     /**
      * 01 / EDITOR'S PICK: 특정 u_id(에디터)가 올린 최신 플레이리스트 3개를 "editorPlayLists" 속성에 저장한다.
      */

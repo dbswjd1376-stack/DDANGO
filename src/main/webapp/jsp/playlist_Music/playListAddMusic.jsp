@@ -79,7 +79,9 @@
 
                             <!-- 선택한 곡(track_key)을 PLAYLIST_MUSIC에 추가 -->
                             <button type="button" class="more"
-                                    onclick="addMusic(this, '${param.p_id}', '${t.track_key}')">추가 +</button>
+                                    data-playlist-id="<c:out value='${param.p_id}' />"
+                                    data-track-key="<c:out value='${t.track_key}' />"
+                                    onclick="addMusic(this)">추가 +</button>
                         </div>
                     </div>
                 </c:forEach>
