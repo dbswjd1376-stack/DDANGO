@@ -301,7 +301,8 @@
                 <p id="playlistMsg"></p>
 
                 <ul id="playlistList"></ul>
-
+<!-- 챕터별 플레이리스트 영역 -->
+<div id="chapterPlaylistContainer"></div>
             </div>
 
             <!-- 플레이리스트 상세 화면 -->

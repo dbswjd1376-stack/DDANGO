@@ -6,10 +6,19 @@ import java.io.InputStreamReader;
 import java.net.URL;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Properties;
 
 import javax.net.ssl.HttpsURLConnection;
 import javax.servlet.http.HttpServletRequest;
+
+import org.apache.ibatis.session.SqlSession;
+
+import com.google.gson.Gson;
+import com.yj.secondproject.DdangoDB;
 
 public class BookAPIDAO {
 
@@ -18,7 +27,7 @@ public class BookAPIDAO {
 
 		// 2. 검색어 설정
 		String query = URLEncoder.encode(title, StandardCharsets.UTF_8);
-		String apiUrl = "	https://dapi.kakao.com/v3/search/book?size=5&page=1&query=" + query;
+		String apiUrl = "https://dapi.kakao.com/v3/search/book?size=5&page=1&query=" + query;
 
 		Properties properties = new Properties();
 
@@ -68,6 +77,57 @@ public class BookAPIDAO {
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
+		return null;
+	}
+
+	public static String searchChapterMusic(HttpServletRequest request) {
+		
+		try(SqlSession ss = DdangoDB.connect()) {
+			List<Map<String, Object>> list =	ss.selectList("ddango.searchChapterMusic");
+		
+			Map<Integer, Map<String, Object>> chapterMap = new LinkedHashMap<>();
+
+			for (Map<String, Object> row : list) {
+
+			    Integer bcId = ((Number) row.get("BC_ID")).intValue();
+
+			    if (!chapterMap.containsKey(bcId)) {
+
+			        Map<String, Object> chapter = new LinkedHashMap<>();
+
+			        chapter.put("bId", row.get("B_ID"));
+			        chapter.put("bcId", row.get("BC_ID"));
+			        chapter.put("bcNumber", row.get("BC_NUMBER"));
+			        chapter.put("bcTitle", row.get("BC_TITLE"));
+
+			        chapter.put("emotions", new ArrayList<Map<String, Object>>());
+
+			        chapterMap.put(bcId, chapter);
+			    }
+
+			    Map<String, Object> emotion = new LinkedHashMap<>();
+
+			    emotion.put("nameKor", row.get("M_NAME_KOR"));
+			    emotion.put("nameEng", row.get("M_NAME_ENG"));
+
+			    List<Map<String, Object>> emotions =
+			        (List<Map<String, Object>>) chapterMap.get(bcId).get("emotions");
+
+			    emotions.add(emotion);
+			}
+
+			List<Map<String, Object>> result =
+			    new ArrayList<>(chapterMap.values());
+		
+			Gson g = new Gson();
+			g.toJson(result);
+			System.out.println(g.toJson(result));
+			return g.toJson(result);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		
 		return null;
 	}
 

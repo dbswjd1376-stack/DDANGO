@@ -91,7 +91,10 @@ public class MusicApiServlet extends HttpServlet {
             String genre = request.getParameter("genre");
             String[] moodValues = request.getParameterValues("mood");
 
-            if (genre == null || !genre.matches("pop|jpop|kpop|hiphop|ballad")
+            if(genre == null) {
+            	genre = "pop";
+            }
+            if (genre == null || !genre.matches("pop|jpop|kpop|hiphop|ballad|")
                     || moodValues == null || moodValues.length > 53) {
                 response.sendError(400, "Invalid moods or genre");
                 return;
