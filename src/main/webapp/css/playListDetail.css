@@ -1,0 +1,359 @@
+@charset "UTF-8";
+
+/* ==============================
+   플레이리스트 상세 & 노래 추가 페이지
+============================== */
+
+/* 1. 상세 상단 2컬럼 히어로 카드 */
+.pl-detail-hero {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+    padding: 32px;
+    margin-bottom: 40px;
+    background-color: #fffdf7;
+    border: 1px solid #d3cdc2;
+    border-radius: 12px;
+}
+
+.pl-detail-cover-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #d3cdc2;
+    box-shadow: 0 8px 20px rgba(32, 34, 30, 0.08);
+}
+
+.pl-detail-cover-wrap .cover {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 0;
+}
+
+.pl-detail-cover-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle, #241c1e 0 4%, #ab0412 4.5% 20%, transparent 20.5%),
+        conic-gradient(from 22deg, transparent 0deg, #f7d8ae38 40deg, transparent 77deg 197deg, #f7d8ae22 222deg, transparent 253deg),
+        repeating-radial-gradient(circle, #282123 0 3px, #3c3335 4px, #282123 5px);
+    color: #fff5e8;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.pl-detail-info {
+    min-width: 0;
+}
+
+.pl-detail-info .section-number {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #AB0412;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.pl-detail-info h2 {
+    margin: 0 0 12px;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.25;
+    word-break: break-word;
+}
+
+.pl-detail-desc {
+    margin: 0 0 14px;
+    color: #4a433d;
+    font-size: 15px;
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+.pl-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+/* 2. 공통 버튼 & 좋아요 버튼 */
+.pl-btn,
+.pl-like-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 20px;
+    background-color: #fffdf7;
+    border: 1px solid #c5b7aa;
+    border-radius: 30px;
+    color: #6b574b;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.pl-btn:hover,
+.pl-like-btn:hover {
+    background-color: #6b574b;
+    border-color: #6b574b;
+    color: #fffdf7;
+}
+
+.pl-btn-primary {
+    background-color: #222222;
+    border-color: #222222;
+    color: #fffdf7;
+}
+
+.pl-btn-primary:hover {
+    background-color: #AB0412;
+    border-color: #AB0412;
+    color: #fffdf7;
+}
+
+.pl-btn-danger {
+    background-color: transparent;
+    border-color: #AB0412;
+    color: #AB0412;
+}
+
+.pl-btn-danger:hover {
+    background-color: #AB0412;
+    border-color: #AB0412;
+    color: #fffdf7;
+}
+
+.pl-like-btn.is-liked {
+    background-color: #AB0412;
+    border-color: #AB0412;
+    color: #fffdf7;
+}
+
+.pl-like-btn.is-liked:hover {
+    background-color: #8c030f;
+    border-color: #8c030f;
+    color: #fffdf7;
+}
+
+.pl-like-btn:active {
+    transform: scale(0.96);
+}
+
+.pl-add-btn:disabled {
+    background-color: #f1efe6;
+    border-color: #d3cdc2;
+    color: #6b574b;
+    cursor: default;
+}
+
+.pl-add-btn:disabled:hover {
+    background-color: #f1efe6;
+    border-color: #d3cdc2;
+    color: #6b574b;
+}
+
+/* 3. 수록곡 헤더 & 트랙 리스트 */
+.pl-track-header {
+    margin-top: 12px;
+    margin-bottom: 18px;
+}
+
+.pl-track-header h3 {
+    margin: 4px 0 0;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.playlist-track-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pl-track-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 20px;
+    background-color: #fffdf7;
+    border: 1px solid #d3cdc2;
+    border-radius: 12px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pl-track-item:hover {
+    background-color: #faf6ee;
+    border-color: #AB0412;
+}
+
+.pl-track-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    flex: 1;
+}
+
+.pl-track-num {
+    width: 26px;
+    text-align: center;
+    color: #6b574b;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.pl-track-thumb {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #d3cdc2;
+    flex-shrink: 0;
+}
+
+.pl-track-thumb-fallback {
+    width: 52px;
+    height: 52px;
+    border-radius: 8px;
+    background: radial-gradient(circle, #241c1e 0 12%, #ab0412 13% 32%, #2c2426 33% 100%);
+    color: #fff5e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+
+.pl-track-meta {
+    min-width: 0;
+    flex: 1;
+}
+
+.pl-track-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.pl-track-title {
+    font-weight: 800;
+    font-size: 15px;
+    color: #222222;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pl-ai-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    background-color: #AB0412;
+    border-radius: 999px;
+    color: #fffdf7;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+
+.pl-track-artist {
+    margin-top: 3px;
+    font-size: 13px;
+    color: #777777;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pl-track-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.pl-track-actions form {
+    display: inline;
+    margin: 0;
+}
+
+/* 4. 노래 추가 검색창 */
+.pl-search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.pl-search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 12px 20px;
+    background-color: #fffdf7;
+    border: 1px solid #d3cdc2;
+    border-radius: 40px;
+    color: #222222;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+}
+
+.pl-search-input:focus {
+    outline: none;
+    border-color: #AB0412;
+}
+
+.pl-search-status {
+    margin-bottom: 14px;
+    color: #4a433d;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* 5. 반응형 */
+@media (max-width: 768px) {
+    .pl-detail-hero {
+        grid-template-columns: 1fr;
+        padding: 22px;
+        gap: 22px;
+    }
+
+    .pl-detail-cover-wrap {
+        max-width: 220px;
+        margin: 0 auto;
+    }
+
+    .pl-detail-info h2 {
+        font-size: 26px;
+    }
+
+    .pl-track-item {
+        flex-wrap: wrap;
+        padding: 14px 16px;
+    }
+
+    .pl-track-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}

@@ -33,10 +33,11 @@
         <c:otherwise>
             <div class="playlist-grid">
                 <c:forEach items="${playLists}" var="p">
-                    <article class="playlist" data-id="${p.p_id}" data-title="${p.p_name}">
-                        <div class="cover cover-peach has-image" onclick="location.href='/pl-c?no=${p.p_id}'">
+                    <article class="playlist" data-id="${p.p_id}" data-title="<c:out value='${p.p_name}' />"
+                             onclick="location.href='/pl-c?no=${p.p_id}'">
+                        <div class="cover cover-peach has-image">
                             <c:if test="${not empty p.p_img}">
-                                <img class="cover-img" src="${p.p_img}" alt="${p.p_name}">
+                                <img class="cover-img" src="${p.p_img}" alt="<c:out value='${p.p_name}' />">
                             </c:if>
 
                             <span class="tag"> ${isEditorView ? "EDITOR&#39;S PICK" : "PLAYLIST"} </span>
@@ -48,8 +49,9 @@
                         <h3><c:out value="${p.p_name}" /></h3>
                         <p class="playlist-desc"><c:out value="${p.p_desc}" /></p>
                         <p class="playlist-meta">
-                            @<c:out value="${p.u_id}" /> ·
-                            <fmt:formatDate value="${p.p_date}" pattern="yyyy.MM.dd" />
+                            @<c:out value="${not empty p.u_nickname ? p.u_nickname : '탈퇴회원'}" /> ·
+                            <fmt:formatDate value="${p.p_date}" pattern="yyyy.MM.dd" /> ·
+                            <span class="playlist-like-count">♥ ${p.like_count}</span>
                         </p>
                     </article>
                 </c:forEach>

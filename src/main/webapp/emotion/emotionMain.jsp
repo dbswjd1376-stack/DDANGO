@@ -7,13 +7,7 @@
 --%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<html>
-<head>
-    <title>Title</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/emotion.css">
-    <script defer src="${pageContext.request.contextPath}/js/emotionJS/ApiJs.js"></script>
-</head>
-<body>
+<script defer src="${pageContext.request.contextPath}/js/emotionJS/ApiJs.js"></script>
 <%--            <option value="">현재 남은 감정으로 추천받기</option>--%>
 <%--        </select>--%>
 <%--    </div>--%>
@@ -210,7 +204,3 @@
     </div>
     <p id="music-playlist-query"></p>
 </section>
-
-</body>
-
-</html>

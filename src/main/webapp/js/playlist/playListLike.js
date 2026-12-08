@@ -22,6 +22,7 @@ async function togglePlaylistLike(btn, playlistId) {
 
         const data = await response.json();
         btn.textContent = (data.liked ? "♥ 좋아요 " : "♡ 좋아요 ") + data.likeCount;
+        btn.classList.toggle("is-liked", Boolean(data.liked));
     } catch (error) {
         alert(error.message);
     } finally {

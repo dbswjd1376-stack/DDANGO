@@ -23,10 +23,11 @@
         <c:otherwise>
             <div class="playlist-grid">
                 <c:forEach items="${playLists}" var="p">
-                    <article class="playlist" data-id="${p.p_id}" data-title="${p.p_name}">
-                        <div class="cover cover-peach has-image" onclick="location.href='/plDetail-c?p_id=${p.p_id}'">
+                    <article class="playlist" data-id="${p.p_id}" data-title="<c:out value='${p.p_name}' />"
+                             onclick="location.href='/plDetail-c?p_id=${p.p_id}'">
+                        <div class="cover cover-peach has-image">
                             <c:if test="${not empty p.p_img}">
-                                <img class="cover-img" src="${p.p_img}" alt="${p.p_name}">
+                                <img class="cover-img" src="${p.p_img}" alt="<c:out value='${p.p_name}' />">
                             </c:if>
 
                             <span class="tag">PLAYLIST</span>
@@ -39,17 +40,18 @@
                         <p class="playlist-desc"><c:out value="${p.p_desc}" /></p>
                         <p class="playlist-meta">
                             @<c:out value="${sessionScope.loginUser.u_nickname}" /> ·
-                            <fmt:formatDate value="${p.p_date}" pattern="yyyy.MM.dd" />
+                            <fmt:formatDate value="${p.p_date}" pattern="yyyy.MM.dd" /> ·
+                            <span class="playlist-like-count">♥ ${p.like_count}</span>
                         </p>
                         <div class="playlist-manage">
                             <button type="button"
                                     class="playlist-edit-btn"
-                                    onclick="updatePlayList('${p.p_id}')">
+                                    onclick="event.stopPropagation(); updatePlayList('${p.p_id}')">
                                 수정하기
                             </button>
                             <button type="button"
                                     class="playlist-delete-btn"
-                                    onclick="delPlayList('${p.p_id}')">
+                                    onclick="event.stopPropagation(); delPlayList('${p.p_id}')">
                                 삭제하기
                             </button>
                         </div>

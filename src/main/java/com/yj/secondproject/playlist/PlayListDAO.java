@@ -318,18 +318,19 @@ public class PlayListDAO {
 	}
 
 	public static String searchMusic(HttpServletRequest request) {
-		
-			System.out.println(request.getParameter("title"));
-	        try(SqlSession sqlSession = DdangoDB.connect()) {
-	            List<TrackDTO> list = sqlSession.selectList("ddango_pl.searchMusic", request.getParameter("title"));
-	            Gson g = new Gson();
-	            return g.toJson(list);	
-	            
-	            //	            return list;
-	        } catch (Exception e) {
-	            e.printStackTrace();
-	        }
-		return null;
+		String rawTitle = request.getParameter("title");
+		String title = (rawTitle != null) ? rawTitle.trim() : "";
+		if (title.isEmpty()) {
+			return "[]";
+		}
+
+		try (SqlSession sqlSession = DdangoDB.connect()) {
+			List<TrackDTO> list = sqlSession.selectList("ddango_pl.searchMusic", title);
+			return new Gson().toJson(list);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return "[]";
 	}
 
     /**
