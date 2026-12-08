@@ -11,7 +11,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 
 public class OllamaClient {
-    private static final String URL = "http://192.168.1.147:11434/api/chat";
+    private static final String URL = "http://192.168.1.145:11434/api/chat";
     private static final String MODEL = "qwen2.5:7b";
     private final HttpClient http = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(5)).build();

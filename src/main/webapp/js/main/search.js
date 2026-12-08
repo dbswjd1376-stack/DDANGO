@@ -114,7 +114,7 @@ function renderSearchedMusic(data) {
 
 
 	// 검색 결과가 없는 경우
-	if (data.length === 0) {
+	if (!Array.isArray(data) || data.length === 0) {
 
 		const empty = document.createElement("div");
 
@@ -145,21 +145,31 @@ function renderSearchedMusic(data) {
 	// 노래 목록 출력
 	data.forEach((m) => {
 
-		const item = document.createElement("div");
-
+		const hasUrl = typeof m.lastfm_url === "string" && /^https?:\/\//i.test(m.lastfm_url);
+		const item = document.createElement(hasUrl ? "a" : "div");
 		item.className = "search-music-item";
-
-
-		// 앨범 이미지
-		const image = document.createElement("img");
-
-		image.className = "search-album-img";
-
-		if (m.image_url) {
-			image.src = m.image_url;
+		if (hasUrl) {
+			item.href = m.lastfm_url;
+			item.target = "_blank";
+			item.rel = "noopener noreferrer";
+			item.style.textDecoration = "none";
+			item.style.color = "inherit";
 		}
 
-		image.alt = "앨범 커버";
+
+		// 앨범 이미지 (없으면 기본 음표 배지 표시)
+		let image;
+		if (m.image_url) {
+			image = document.createElement("img");
+			image.className = "search-album-img";
+			image.src = m.image_url;
+			image.alt = "앨범 커버";
+		} else {
+			image = document.createElement("span");
+			image.className = "search-album-img search-album-fallback";
+			image.textContent = "♪";
+			image.setAttribute("aria-hidden", "true");
+		}
 
 
 		// 노래 정보

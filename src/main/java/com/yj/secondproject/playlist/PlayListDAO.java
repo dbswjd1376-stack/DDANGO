@@ -14,6 +14,7 @@ import javax.servlet.http.HttpServletRequest;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -128,16 +129,40 @@ public class PlayListDAO {
         }
     }
 
+    public static boolean isOwner(int pId, int uId) {
+        try (SqlSession sqlSession = DdangoDB.connect()) {
+            PlayListDTO pl = sqlSession.selectOne("ddango_pl.selectOnePlayList", pId);
+            return pl != null && pl.getU_id() == uId;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     public static void delPlayList(HttpServletRequest request) {
+        UserDTO loginUser = (UserDTO) request.getSession().getAttribute("loginUser");
+        if (loginUser == null) {
+            return;
+        }
+
         // db세팅
-        String no = request.getParameter("no");
         SqlSession sqlSession = null;
         try {
+            int no = Integer.parseInt(request.getParameter("no"));
+            Map<String, Object> params = new HashMap<>();
+            params.put("no", no);
+            params.put("u_id", loginUser.getU_id());
+
             sqlSession = DdangoDB.connect();
 
-            if (sqlSession.delete("ddango_pl.delPlayList", no) == 1) {
+            // 본인 플리 수록곡 먼저 삭제
+            sqlSession.delete("ddango_plm.deleteAllByPlayListId", params);
+
+            if (sqlSession.delete("ddango_pl.delPlayList", params) == 1) {
                 System.out.println("del compleeeeeeeete");
                 sqlSession.commit();
+            }else {
+                sqlSession.rollback();
             }
 
         } catch (Exception e) {
@@ -174,20 +199,30 @@ public class PlayListDAO {
             String pName = mr.getParameter("pl_name");
             String pDesc = mr.getParameter("pl_desc");
             String oldImg = mr.getParameter("old_img");
-
-            // 새 이미지를 올렸으면 Cloudinary에 업로드한 URL 사용, 안 올렸으면 기존 이미지 경로(oldImg) 유지
             File file = mr.getFile("pl_img");
+
+            // 세션에서 로그인한 본인 u_id를 꺼내고 DB에서 본인 글인지 먼저 확인
+            UserDTO loginUser = (UserDTO) request.getSession().getAttribute("loginUser");
+            if (loginUser == null) {
+                if (file != null && file.exists()) file.delete();
+                return;
+            }
+            int uId = loginUser.getU_id();
+
+            sqlSession = DdangoDB.connect();
+            PlayListDTO existing = sqlSession.selectOne("ddango_pl.selectOnePlayList", pId);
+            if (existing == null || existing.getU_id() != uId) {
+                if (file != null && file.exists()) file.delete();
+                return;
+            }
+
+            // 소유권 확인 후에만 Cloudinary에 업로드 (새 이미지가 없으면 기존 이미지 경로 유지)
             String pImg = (file != null)
                     ? uploadToCloudinary(file)
                     : (oldImg != null ? oldImg : "");
 
-            // 세션에서 로그인한 본인 u_id를 꺼내 본인 글만 수정되도록 전달
-            UserDTO loginUser = (UserDTO) request.getSession().getAttribute("loginUser");
-            int uId = loginUser.getU_id();
-
             PlayListDTO dto = new PlayListDTO(pId, pImg, pName, pDesc, null, uId);
 
-            sqlSession = DdangoDB.connect();
             if (sqlSession.update("ddango_pl.updatePlayList", dto) == 1) {
                 sqlSession.commit(); // MyBatis UPDATE는 commit 필수
                 System.out.println("플레이리스트 수정 성공");
@@ -201,27 +236,30 @@ public class PlayListDAO {
 
     private static String uploadToCloudinary(File file) throws IOException {
         // 1. Tomcat 환경변수에서 키 3개 읽어오기
-        Cloudinary cloudinary = new Cloudinary(ObjectUtils.asMap(
-                "cloud_name", System.getenv("CLOUDINARY_CLOUD_NAME"),
-                "api_key", System.getenv("CLOUDINARY_API_KEY"),
-                "api_secret", System.getenv("CLOUDINARY_API_SECRET")
-        ));
+        try {
+            Cloudinary cloudinary = new Cloudinary(ObjectUtils.asMap(
+                    "cloud_name", System.getenv("CLOUDINARY_CLOUD_NAME"),
+                    "api_key", System.getenv("CLOUDINARY_API_KEY"),
+                    "api_secret", System.getenv("CLOUDINARY_API_SECRET")
+            ));
 
-        // 2. 이미지 사이즈를 여기서 규격화시킴
-        Map uploadResult = cloudinary.uploader().upload(file, ObjectUtils.asMap(
-                "folder", "ddango/playlist",
-                "transformation", new Transformation()
-                        .width(500).height(500).crop("fill").gravity("auto").quality("auto")
-        ));
+            // 2. 이미지 규격화
+            Map uploadResult = cloudinary.uploader().upload(file, ObjectUtils.asMap(
+                    "folder", "ddango/playlist",
+                    "transformation", new Transformation()
+                            .width(500).height(500).crop("fill").gravity("auto").quality("auto")
+            ));
 
-        // 3. 클라우드에 올렸으니 내 pc 임시파일은 삭제
-
-        file.delete();
-
-        // 4. DB에 저장할 이미지 url 반환
-        return (String) uploadResult.get("secure_url");
+            // 3. url 올리기
+            return (String) uploadResult.get("secure_url");
+        }
+            // 4. 임시파일 삭제
+        finally {
+            if (file != null && file.exists()) {
+                file.delete();
+            }
+        }
     }
-
     /**
      * 01 / EDITOR'S PICK: 특정 u_id(에디터)가 올린 최신 플레이리스트 3개를 "editorPlayLists" 속성에 저장한다.
      */
@@ -280,18 +318,71 @@ public class PlayListDAO {
 	}
 
 	public static String searchMusic(HttpServletRequest request) {
-		
-			System.out.println(request.getParameter("title"));
-	        try(SqlSession sqlSession = DdangoDB.connect()) {
-	            List<TrackDTO> list = sqlSession.selectList("ddango_pl.searchMusic", request.getParameter("title"));
-	            Gson g = new Gson();
-	            return g.toJson(list);	
-	            
-	            //	            return list;
-	        } catch (Exception e) {
-	            e.printStackTrace();
-	        }
-		return null;
+		String rawTitle = request.getParameter("title");
+		String title = (rawTitle != null) ? rawTitle.trim() : "";
+		if (title.isEmpty()) {
+			return "[]";
+		}
+
+		try (SqlSession sqlSession = DdangoDB.connect()) {
+			List<TrackDTO> list = sqlSession.selectList("ddango_pl.searchMusic", title);
+			return new Gson().toJson(list);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return "[]";
 	}
 
+    /**
+     * 상세 페이지용: 해당 플레이리스트의 총 좋아요 수(likeCount)와 로그인 유저의 좋아요 여부(liked) 조회
+     */
+    public static void selPlayListLikeInfo(HttpServletRequest request) {
+        SqlSession sqlSession = null;
+
+        try {
+            String idParam = request.getParameter("no");
+            if (idParam == null) {
+                idParam = request.getParameter("p_id");
+            }
+            int pId = Integer.parseInt(idParam);
+
+            sqlSession = DdangoDB.connect();
+
+            int likeCount = sqlSession.selectOne("ddango_pll.countPlayListLike", pId);
+            boolean liked = false;
+
+            UserDTO loginUser = (UserDTO) request.getSession().getAttribute("loginUser");
+            if (loginUser != null) {
+                Map<String, Object> params = new HashMap<>();
+                params.put("p_id", pId);
+                params.put("u_id", loginUser.getU_id());
+                int exists = sqlSession.selectOne("ddango_pll.checkPlayListLike", params);
+                liked = (exists > 0);
+            }
+
+            request.setAttribute("likeCount", likeCount);
+            request.setAttribute("liked", liked);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (sqlSession != null) sqlSession.close();
+        }
+    }
+
+    /**
+     * 로그인 유저가 좋아요 누른 플레이리스트 목록 조회
+     */
+    public static void selLikedPlayList(HttpServletRequest request, int uId) {
+        SqlSession sqlSession = null;
+
+        try {
+            sqlSession = DdangoDB.connect();
+            List<PlayListDTO> playLists = sqlSession.selectList("ddango_pll.selectPlayListLike", uId);
+            request.setAttribute("playLists", playLists);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (sqlSession != null) sqlSession.close();
+        }
+    }
 }

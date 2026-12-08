@@ -21,3 +21,4 @@ INSERT INTO USERS (u_id, u_login_id, u_password, u_nickname, u_email) VALUES (US
 
 SELECT * FROM USERS;
 
+

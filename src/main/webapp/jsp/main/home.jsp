@@ -14,11 +14,11 @@
 		</p>
 
 		<div class="hero-actions">
-			<a href="${pageContext.request.contextPath}/pl-c"><button
-					class="primary">플리 구경하기 ↗</button></a>
+			<button type="button" class="primary"
+					onclick="location.href='${pageContext.request.contextPath}/pl-c'">플리 구경하기 ↗</button>
 
-			<button onclick=location.href="/plAdd-c">내 플리 만들기</button>
-			</form>
+			<button type="button"
+					onclick="location.href='${pageContext.request.contextPath}/plAdd-c'">내 플리 만들기</button>
 		</div>
 	</div>
 
@@ -26,9 +26,8 @@
 		<div class="record">
 			<div class="record-center">딴거!</div>
 		</div>
-		<span class="record-sticker" id="ajax-test">NEW<br>MOOD!
+		<span class="record-sticker">NEW<br>MOOD!
 		</span>
-		<script src="/js/test.js"></script>
 	</div>
 </section>
 
@@ -47,16 +46,17 @@
 			<h2>우리가 먼저 들어봤어.</h2>
 			<p>개발자가 직접 고른, 오래 듣고 싶은 음악들.</p>
 		</div>
-		<button class="more" onclick="comingSoon()">모두 보기 ↗</button>
+		<button type="button" class="more" onclick="location.href='/pl-c?type=editor'">모두 보기 ↗</button>
 	</div>
 
 	<div class="playlist-grid">
 		<c:forEach items="${editorPlayLists}" var="p">
 			<article class="playlist" data-id="${p.p_id}"
-				data-title="${p.p_name}">
-				<div class="cover cover-peach has-image" onclick="location.href='/pl-c?no=${p.p_id}'">
+				data-title="<c:out value='${p.p_name}' />"
+				onclick="location.href='/pl-c?no=${p.p_id}'">
+				<div class="cover cover-peach has-image">
 					<c:if test="${not empty p.p_img}">
-						<img class="cover-img" src="${p.p_img}" alt="${p.p_name}">
+						<img class="cover-img" src="${p.p_img}" alt="<c:out value='${p.p_name}' />">
 					</c:if>
 					<span class="tag">EDITOR'S PICK</span> <span class="cover-bottom">NO.
 						${p.p_id}</span>
@@ -69,7 +69,8 @@
 					<c:out value="${p.p_desc}" />
 				</p>
 				<p class="playlist-meta">
-					<fmt:formatDate value="${p.p_date}" pattern="yyyy.MM.dd" />
+					<fmt:formatDate value="${p.p_date}" pattern="yyyy.MM.dd" /> ·
+					<span class="playlist-like-count">♥ ${p.like_count}</span>
 				</p>
 			</article>
 		</c:forEach>
@@ -83,7 +84,7 @@
 		<h2>네 취향도 들려줄래?</h2>
 		<p>좋아하는 노래를 담고, 누군가의 새로운 딴거가 되어줘.</p>
 	</div>
-	<button onclick=location.href="/plAdd-c">내 플레이리스트 만들기 ↗</button>
+	<button type="button" onclick="location.href='${pageContext.request.contextPath}/plAdd-c'">내 플레이리스트 만들기 ↗</button>
 </section>
 
 <!-- 유저 플리 -->
@@ -102,10 +103,11 @@
 	<div class="playlist-grid">
 		<c:forEach items="${randomPlayLists}" var="p">
 			<article class="playlist" data-id="${p.p_id}"
-				data-title="${p.p_name}">
-				<div class="cover cover-red has-image" onclick="location.href='/pl-c?no=${p.p_id}'">
+				data-title="<c:out value='${p.p_name}' />"
+				onclick="location.href='/pl-c?no=${p.p_id}'">
+				<div class="cover cover-red has-image">
 					<c:if test="${not empty p.p_img}">
-						<img class="cover-img" src="${p.p_img}" alt="${p.p_name}">
+						<img class="cover-img" src="${p.p_img}" alt="<c:out value='${p.p_name}' />">
 					</c:if>
 					<span class="tag">USER MIX</span> <span class="cover-bottom">NO.
 						${p.p_id}</span>
@@ -118,7 +120,9 @@
 					<c:out value="${p.p_desc}" />
 				</p>
 				<p class="playlist-meta">
-					<fmt:formatDate value="${p.p_date}" pattern="yyyy.MM.dd" />
+					@<c:out value="${not empty p.u_nickname ? p.u_nickname : '탈퇴회원'}" /> ·
+					<fmt:formatDate value="${p.p_date}" pattern="yyyy.MM.dd" /> ·
+					<span class="playlist-like-count">♥ ${p.like_count}</span>
 				</p>
 			</article>
 		</c:forEach>

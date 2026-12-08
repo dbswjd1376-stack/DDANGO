@@ -7,13 +7,7 @@
 --%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<html>
-<head>
-    <title>Title</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/emotion.css">
-    <script defer src="${pageContext.request.contextPath}/js/emotionJS/ApiJs.js"></script>
-</head>
-<body>
+<script defer src="${pageContext.request.contextPath}/js/emotionJS/ApiJs.js"></script>
 <%--            <option value="">현재 남은 감정으로 추천받기</option>--%>
 <%--        </select>--%>
 <%--    </div>--%>
@@ -184,7 +178,7 @@
                         <h2 id="music-detail-title">수록곡</h2>
                         <button type="button" id="add-all-tracks" class="music-add-button" aria-label="수록곡 전체를 내 플레이리스트에 추가">+</button>
                     </div>
-                    <div class="my-playlist-select-box" style="margin: 10px 0;">
+                    <div class="my-playlist-select-box">
                         <label for="my-playlist-select">저장할 내 플레이리스트</label>
                         <select id="my-playlist-select">
                             <c:choose>
@@ -210,7 +204,3 @@
     </div>
     <p id="music-playlist-query"></p>
 </section>
-
-</body>
-
-</html>

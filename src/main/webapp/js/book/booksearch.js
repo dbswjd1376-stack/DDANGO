@@ -1,3 +1,10 @@
+// 현재 선택한 카카오 도서 정보
+let selectedBookTitle = "";
+let selectedBookDescription = "";
+let selectedBookQuote = "";
+
+
+
 
 // 마지막으로 분석된 감정 코드 저장
 let currentMoods = [];
@@ -161,11 +168,29 @@ document.getElementById("searchForm").addEventListener("submit", async function(
 
 
 
+<<<<<<< HEAD
+=======
+
+    // 2. 선택한 카카오 도서 정보 가져오기
+    const selectedBook = window.selectedKakaoBook || {};
+
+    selectedBookTitle = selectedBook.title || title;
+    selectedBookDescription = selectedBook.description || "";
+
+    // 인용문 입력값 가져오기
+    selectedBookQuote = document.getElementById("bookQuote")?.value.trim() || "";
+    // id가 bookQuote인 입력창을 찾아 그 값의 앞뒤 공백을 제거해서 selectedBookQuote에 저장, 입력창이 없거나 값이 비어 있으면 빈 문자열 ""을 저장
+
+
+
+        // 3) 감정 분석
+    loadMood(selectedBookTitle, selectedBookDescription, selectedBookQuote);
+>>>>>>> ba011a1ce91247f72d7f2d5188d0c780f8b50a14
 });
 
 
 // 감정 분석 요청
-function loadMood(title) {
+function loadMood(title, description, quote) {
 
     const box = document.getElementById("moodResult");
     const playlistBox = document.getElementById("playlistBox");
@@ -193,7 +218,15 @@ function loadMood(title) {
     const base = document.getElementById("searchForm").action
         .replace("/book-search", "");
 
-    fetch(base + "/ai/mood?title=" + encodeURIComponent(title))
+    const params = new URLSearchParams({
+        title: title,
+        description: description || "",
+        quote: quote || ""
+    });
+
+
+    fetch(base + "/ai/mood?" + params.toString())
+    // ase(서버 기본 주소)에 /ai/mood 경로를 붙이고, 그 뒤에 앞서 만든 params를 쿼리 문자열로 이어 붙여서 GET 요청을 서버로 보냄
 
         .then(function(res) {
             return res.json().then(function(data) {

@@ -420,6 +420,9 @@ to {
 	font-size: 19px;
 	font-weight: 800;
 	margin-top: 14px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 .playlist p {
@@ -1004,6 +1007,8 @@ to {
 .playlist-desc {
 	color: var(--black);
 	font-size: 14px;
+	line-height: 1.45;
+	min-height: 2.9em;
 	margin-top: 6px;
 	display: -webkit-box;
 	-webkit-line-clamp: 2;
@@ -1015,6 +1020,21 @@ to {
 	font-size: 12px;
 	color: var(--gray);
 	margin-top: 6px;
+}
+
+.playlist-like-count {
+	color: #AB0412;
+	font-weight: 700;
+}
+
+.search-album-fallback {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: #2c2426;
+	color: #fff5e8;
+	font-size: 14px;
+	font-weight: 800;
 }
 
 .playlist-empty {
@@ -1424,4 +1444,69 @@ to {
 
 }
 
+/* ==============================
+   내 플레이리스트 관리 버튼
+============================== */
 
+.playlist-manage {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+
+	margin-top: 15px;
+	padding-top: 15px;
+
+	border-top: 1px solid #d3cdc2;
+}
+
+
+/* 수정 및 삭제 버튼 공통 */
+
+.playlist-manage button {
+	flex: 1;
+
+	padding: 10px 15px;
+
+	border-radius: 30px;
+
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 700;
+
+	cursor: pointer;
+	transition: 0.2s ease;
+}
+
+
+/* 수정하기 버튼 */
+
+.playlist-edit-btn {
+	background-color: #fffdf7;
+	border: 1px solid #c5b7aa;
+	color: #6b574b;
+}
+
+.playlist-edit-btn:hover {
+	background-color: #6b574b;
+	border-color: #6b574b;
+	color: #fffdf7;
+}
+
+
+/* 삭제하기 버튼 */
+
+.playlist-delete-btn {
+	background-color: transparent;
+	border: 1px solid #AB0412;
+	color: #AB0412;
+}
+
+.playlist-delete-btn:hover {
+	background-color: #AB0412;
+	color: #fffdf7;
+}
+
+.playlist-page .section-top h2 em {
+	color: #AB0412;
+	font-style: normal;
+}

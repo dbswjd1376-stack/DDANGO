@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="ddango_pll">
+
+<!-- 1. 유저가 플리에 좋아요 눌렀는지 확인용 -->
+    <select id="checkPlayListLike" parameterType="map" resultType="int">
+        select count(*)
+        from PLAYLIST_LIKE
+        where p_id = #{p_id} and u_id = #{u_id}
+    </select>
+
+    <!-- 2. 좋아요 추가 -->
+    <insert id="insertPlayListLike" parameterType="map">
+        insert into PLAYLIST_LIKE (pl_id, p_id, u_id)
+        values (playlist_like_seq.nextval, #{p_id}, #{u_id})
+    </insert>
+
+    <!-- 3. 좋아요 취소 -->
+    <delete id="deletePlayListLike" parameterType="map">
+        delete from PLAYLIST_LIKE
+        where p_id = #{p_id} and u_id = #{u_id}
+    </delete>
+
+    <!-- 4. 플리의 총 좋아요 개수 조회 -->
+    <select id="countPlayListLike" resultType="int">
+        select count(*)
+        from PLAYLIST_LIKE
+        where p_id = #{p_id}
+    </select>
+
+    <!-- 5. 좋아요 누른 플리 목록 조회 -->
+    <select id="selectPlayListLike" resultType="com.yj.secondproject.playlist.PlayListDTO">
+        select p.p_id,
+        p.p_img,
+        p.p_name,
+        p.p_description as p_desc,
+        p.p_date,
+        p.u_id,
+        u.u_nickname,
+        (select count(*) from PLAYLIST_LIKE pl where pl.p_id = p.p_id) as like_count
+        from PLAYLIST p
+        join PLAYLIST_LIKE l on p.p_id = l.p_id
+        left join USERS u on p.u_id = u.u_id
+        where l.u_id = #{u_id}
+        order by l.pl_id desc
+    </select>
+
+</mapper>

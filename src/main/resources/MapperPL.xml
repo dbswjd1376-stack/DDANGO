@@ -8,9 +8,11 @@
 	<!-- 전체 플레이리스트 조회 (최신순 정렬, DB의 p_description 컬럼을 DTO의 p_desc 필드에 매핑) -->
 	<select id="selectAllPlayList"
 		resultType="com.yj.secondproject.playlist.PlayListDTO">
-		select p_id, p_img, p_name, p_description as p_desc, p_date, u_id
-		from PlayList
-		order by p_date desc
+		select p.p_id, p.p_img, p.p_name, p.p_description as p_desc, p.p_date, p.u_id, u.u_nickname,
+		       (select count(*) from PLAYLIST_LIKE pl where pl.p_id = p.p_id) as like_count
+		from PlayList p
+		left join USERS u on p.u_id = u.u_id
+		order by p.p_date desc
 	</select>
 
 	<!-- 새 플레이리스트 등록 (p_id는 시퀀스로 자동 증가, 등록일은 sysdate) -->
@@ -24,18 +26,22 @@
 	<!-- 로그인한 유저(u_id)가 만든 플레이리스트만 조회 (최신순 정렬) -->
 	<select id="myPlayList"
 		resultType="com.yj.secondproject.playlist.PlayListDTO">
-		select p_id, p_img, p_name, p_description as p_desc, p_date, u_id
-		from PlayList
-		where u_id = #{u_id}
-		order by p_date desc
+		select p.p_id, p.p_img, p.p_name, p.p_description as p_desc, p.p_date, p.u_id, u.u_nickname,
+		       (select count(*) from PLAYLIST_LIKE pl where pl.p_id = p.p_id) as like_count
+		from PlayList p
+		left join USERS u on p.u_id = u.u_id
+		where p.u_id = #{u_id}
+		order by p.p_date desc
 	</select>
 
 	<!-- 수정 화면에 기존 값을 채우기 위한 플레이리스트 1건 조회 -->
 	<select id="selectOnePlayList"
 		resultType="com.yj.secondproject.playlist.PlayListDTO">
-		select p_id, p_img, p_name, p_description as p_desc, p_date, u_id
-		from PlayList
-		where p_id = #{no}
+		select p.p_id, p.p_img, p.p_name, p.p_description as p_desc, p.p_date, p.u_id, u.u_nickname,
+		       (select count(*) from PLAYLIST_LIKE pl where pl.p_id = p.p_id) as like_count
+		from PlayList p
+		left join USERS u on p.u_id = u.u_id
+		where p.p_id = #{no}
 	</select>
 
 	<!-- 본인 플레이리스트만 수정되도록 p_id와 u_id를 함께 조건으로 확인 -->
@@ -48,19 +54,21 @@
 		where p_id = #{p_id} and u_id = #{u_id}
 	</update>
 
-	<!-- 플레이리스트 삭제 -->
-	<delete id="delPlayList">
-		delete from PlayList where p_id = #{no}
+	<!-- 플레이리스트 삭제 (본인 소유만 삭제) -->
+	<delete id="delPlayList" parameterType="map">
+		delete from PlayList where p_id = #{no} and u_id = #{u_id}
 	</delete>
 
 	<!-- 01 / EDITOR'S PICK: 특정 u_id(에디터)의 최신 플레이리스트 3개 조회 -->
 	<select id="selectEditorPlayList"
 		resultType="com.yj.secondproject.playlist.PlayListDTO">
 		select * from (
-		select p_id, p_img, p_name, p_description as p_desc, p_date, u_id
-		from PLAYLIST
-		where u_id = #{u_id}
-		order by p_date desc
+		select p.p_id, p.p_img, p.p_name, p.p_description as p_desc, p.p_date, p.u_id, u.u_nickname,
+		       (select count(*) from PLAYLIST_LIKE pl where pl.p_id = p.p_id) as like_count
+		from PLAYLIST p
+		left join USERS u on p.u_id = u.u_id
+		where p.u_id = #{u_id}
+		order by p.p_date desc
 		)
 		where rownum &lt;= 3
 	</select>
@@ -69,9 +77,11 @@
 	<select id="selectRandomPlayList"
 		resultType="com.yj.secondproject.playlist.PlayListDTO">
 		select * from (
-		select p_id, p_img, p_name, p_description as p_desc, p_date, u_id
-		from PLAYLIST
-		where u_id != #{u_id}
+		select p.p_id, p.p_img, p.p_name, p.p_description as p_desc, p.p_date, p.u_id, u.u_nickname,
+		       (select count(*) from PLAYLIST_LIKE pl where pl.p_id = p.p_id) as like_count
+		from PLAYLIST p
+		left join USERS u on p.u_id = u.u_id
+		where p.u_id != #{u_id}
 		order by DBMS_RANDOM.VALUE
 		)
 		where rownum &lt;= 3
@@ -103,5 +113,6 @@ FROM (
     WHERE UPPER(track_name) LIKE UPPER(#{title}) || '%'
 ) t
 WHERE t.rn = 1
+  AND ROWNUM &lt;= 20
 	</select>
 </mapper>

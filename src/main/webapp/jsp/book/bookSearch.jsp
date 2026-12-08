@@ -105,13 +105,7 @@
                     <textarea name="quote"
                               id="bookQuote"
                               placeholder="마음에 남은 문장을 입력해주세요."></textarea>
-
-                    <p class="input-notice">
-                        DB에 없는 책은 입력한 문구를 중심으로 감정을 분석해요.
-                    </p>
-
                 </div>
-
             </section>
 
 
@@ -171,7 +165,7 @@
 
                     <ul class="book-list">
                         <li>변신</li>
-                        <li>지킬 박사와 하이드</li>
+                        <li>지킬 박사와 하이드씨</li>
                     </ul>
 
                     <p class="input-notice">
@@ -241,9 +235,23 @@
             <h3>원하는 분위기로 바꿔볼까요?</h3>
 
             <div class="mood-options">
-                <span class="mood-option active">기본 추천</span>
-                <span class="mood-option">추천2</span>
-                <span class="mood-option">추천3</span>
+    <span class="mood-option active">
+        <small>01</small>
+        <strong>AI PICK</strong>
+        <em>기본 감정 조합</em>
+    </span>
+
+                <span class="mood-option">
+        <small>02</small>
+        <strong>ALTERNATIVE</strong>
+        <em>두 번째 감정 조합</em>
+    </span>
+
+                <span class="mood-option">
+        <small>03</small>
+        <strong>ALTERNATIVE</strong>
+        <em>세 번째 감정 조합</em>
+    </span>
             </div>
 
         </div>
@@ -301,9 +309,9 @@
             <div id="book-playlist-detail" hidden>
 
                 <!-- 플레이리스트 목록으로 돌아가기 -->
-                <button type="button"
-                        id="book-back-to-playlists">
-                    ← 전체 플레이리스트 목록
+                <button type="button" id="book-back-to-playlists">
+                    <span class="back-icon" aria-hidden="true"></span>
+                    <span>전체 플레이리스트</span>
                 </button>
                 <div class="book-detail-layout">
 
