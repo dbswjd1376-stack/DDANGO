@@ -1,20 +1,9 @@
 
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DDANGO | 도서로 노래 추천</title>
 
-    <link rel="stylesheet"
-          href="${pageContext.request.contextPath}/css/booksearch.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/bookplaylist.css">
-</head>
-
-<body>
-
-<main class="page-container">
+<div class="page-container">
 
     <!-- 페이지 소개 -->
     <section class="intro-area">
@@ -260,7 +249,7 @@
 
 
     <!-- 04 GENRE + PLAYLIST -->
-    <section id="playlistBox"
+    <div id="playlistBox"
              class="result-section playlist-section"
              style="display: none;">
 
@@ -355,18 +344,12 @@
             </div>
         </div>
 
-    </section>
-
+    </div>
 
     <!-- 기존 도서 검색 결과 -->
     <section id="searchResult"></section>
 
-
-</main>
-
+</div>
 
 <script src="${pageContext.request.contextPath}/js/book/booksearch.js"></script>
 <script src="${pageContext.request.contextPath}/js/book/bookAPI.js"></script>
-
-</body>
-</html>

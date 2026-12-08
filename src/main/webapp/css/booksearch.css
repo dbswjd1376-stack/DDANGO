@@ -1,15 +1,8 @@
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
 
 /* =================================
-   1. 기본 설정
+1. 기본 설정 (.page-container 내부 전용)
 ================================= */
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
 
 :root {
     --background: #f3f0e8;
@@ -20,149 +13,94 @@
     --line: #d9d1c5;
     --orange: #ff9164;
     --orange-light: #f6d4bd;
-    --pink: #e97991;
+    --pink: #F0C7BB;
+    --pink-light: #F5E5DF;
+    --pink-border: #E8B9AC;
+    --pink-dark: #AB0412;
+    --olive: #6B754B;
+    --olive-dark: #515B38;
+    --olive-soft: #E8E9DF;
+    --burgundy: #AB0412;
+    --burgundy-dark: #85030E;
+    --cream: #F3F0E8;
+    --text-main: #292A25;
+    --text-sub: #77766D;
+    --transition: 0.22s ease;
 }
 
-body {
-    background: var(--background);
-    color: var(--dark);
-    font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
-    line-height: 1.6;
+.page-container,
+.page-container * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-button,
-input,
-textarea,
-select {
+.page-container button,
+.page-container input,
+.page-container textarea,
+.page-container select {
     font: inherit;
 }
 
-a {
+.page-container a {
     color: inherit;
     text-decoration: none;
 }
 
-
 /* =================================
-   2. 상단 헤더
-================================= */
-
-.header {
-    width: 100%;
-    height: 90px;
-    border-bottom: 1px solid #aaa49a;
-    background: var(--background);
-}
-
-.header-inner {
-    position: relative;
-    width: calc(100% - 120px);
-    max-width: 1600px;
-    height: 100%;
-    margin: 0 auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.logo {
-    font-size: 26px;
-    font-weight: 800;
-    letter-spacing: -1px;
-}
-
-.logo span {
-    color: #AB0412;
-    font-size: 17px;
-    letter-spacing: 1px;
-}
-
-.header-nav {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-
-    display: flex;
-    align-items: center;
-    gap: 0;
-
-    padding: 7px 12px;
-    background: #eae5db;
-    border: 1px solid #ded8cd;
-    border-radius: 30px;
-}
-
-.nav-btn {
-    padding: 2px 5px;
-    color: #777166;
-    font-size: 16px;
-    white-space: nowrap;
-}
-
-.nav-btn.active {
-    color: var(--dark);
-    font-weight: 700;
-}
-
-
-/* =================================
-   3. 메인 전체 레이아웃
+2. 메인 전체 레이아웃
 ================================= */
 
 .page-container {
-    width: calc(100% - 120px);
-    max-width: 1600px;
-    margin: 28px auto 80px;
+    width: min(1400px, calc(100% - 140px));
+    margin: 36px auto 80px;
+    color: var(--dark);
+    font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
+    line-height: 1.6;
 
     display: grid;
-    grid-template-columns: minmax(350px, 0.42fr) minmax(0, 1fr);
-    column-gap: 40px;
-    row-gap: 28px;
+    grid-template-columns: minmax(320px, 0.42fr) minmax(0, 1fr);
+    column-gap: 36px;
+    row-gap: 42px;
     align-items: start;
 }
 
-
 /* =================================
-   4. 왼쪽 소개 영역
+3. 왼쪽 소개 영역
 ================================= */
 
 .intro-area {
     grid-column: 1;
     grid-row: 1;
-
-    padding-top: 5px;
+    padding-top: 3px;
 }
 
 .intro-label {
     display: block;
-    margin-bottom: 20px;
-
+    margin-bottom: 18px;
     color: #9c9589;
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
 }
 
 .intro-area h1 {
-    font-size: clamp(38px, 3.4vw, 58px);
+    font-size: 39px;
     font-weight: 800;
-    line-height: 1.35;
-    letter-spacing: -3px;
+    line-height: 1.3;
+    letter-spacing: -2px;
 }
 
 .intro-area h1 span {
-    color: var(--dark);
+    color: #AB0412;
 }
 
 .intro-description {
-    margin-top: 25px;
-
+    margin-top: 10px;
     color: #898276;
-    font-size: 15px;
+    font-size: 13px;
     line-height: 2;
 }
-
 
 .intro-area .music-library-card {
     position: relative;
@@ -170,6 +108,7 @@ a {
     display: grid;
     align-items: end;
     min-height: 168px;
+    margin-top: 25px;
     padding: clamp(14px, 2cqi, 22px);
     overflow: hidden;
     border: 1px solid #583338;
@@ -239,55 +178,60 @@ a {
     to { transform: rotate(1turn); }
 }
 
-
-
-
-
 /* =================================
-   5. YOUR BOOK JOURNEY
+4. YOUR BOOK JOURNEY
 ================================= */
 
 .journey {
     grid-column: 1;
     grid-row: 2;
-
     width: 100%;
-    padding: 20px 22px;
+    margin-top: 42px;
+    padding: 22px 26px;
 
-    background: #e9e3d8;
-    border: 1px solid #d9d1c5;
-    border-radius: 24px;
+    background: var(--card-light);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--olive);
+    border-radius: 5px;
+    box-shadow: 0 3px 12px rgba(45, 42, 32, 0.035);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.journey:hover {
+    border-color: var(--olive);
+    box-shadow: 0 5px 16px rgba(45, 42, 32, 0.07);
 }
 
 .journey-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    line-height: 1.2;
 }
 
 .journey .section-label {
-    color: #777064;
-    font-size: 12px;
+    color: #795B53;
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.2px;
 }
 
 .journey-number {
-    color: #aaa195;
-    font-size: 11px;
+    color: #98746A;
+    font-size: 9px;
 }
 
 #journeyText {
-    margin-top: 10px;
-
-    color: var(--pink);
-    font-size: 18px;
-    font-weight: 800;
+    margin-top: 12px;
+    color: var(--text-main);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    line-height: 1.6;
 }
 
-
 /* =================================
-   6. 오른쪽 입력 카드
+5. 오른쪽 입력 카드
 ================================= */
 
 .recommend-container {
@@ -296,11 +240,11 @@ a {
 
     width: 100%;
     min-width: 0;
-    padding: 32px 38px;
+    padding: 36px 40px;
 
     background: var(--card);
     border: 1px solid #dcd4c8;
-    border-radius: 34px;
+    border-radius: 25px;
 }
 
 .form-section {
@@ -308,63 +252,59 @@ a {
 }
 
 .section-heading {
-    margin-bottom: 24px;
+    margin-bottom: 26px;
 }
 
 .section-label {
     display: block;
     color: #e77d42;
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.5px;
 }
 
 .section-heading h2 {
-    margin-top: 9px;
-
+    margin-top: 5px;
     color: var(--dark);
-    font-size: 23px;
+    font-size: 18px;
     font-weight: 800;
     letter-spacing: -1px;
 }
 
 .section-description {
-    margin-top: 7px;
+    margin-top: 4px;
     color: #91887c;
-    font-size: 14px;
+    font-size: 11px;
 }
 
 .section-divider {
     width: 100%;
     height: 1px;
-    margin: 38px 0 27px;
-
+    margin: 42px 0 32px;
     background: #d6cec2;
     border: none;
 }
 
-
 /* =================================
-   7. 도서 제목 / 문구 입력
+6. 도서 제목 / 문구 입력
 ================================= */
 
 .input-group {
-    margin-top: 21px;
+    margin-top: 24px;
     position: relative;
 }
 
 .input-group label {
     display: block;
-    margin-bottom: 9px;
-
+    margin-bottom: 5px;
     color: var(--dark);
-    font-size: 14px;
+    font-size: 11px;
     font-weight: 700;
 }
 
 .input-group label span {
     color: #a59b8e;
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 400;
 }
 
@@ -372,26 +312,30 @@ a {
 .input-group textarea {
     display: block;
     width: 100%;
-    padding: 13px 22px;
-
+    padding: 9px 17px;
     color: var(--dark);
     background: #faf8f2;
     border: 1px solid #d7cfc3;
     border-radius: 35px;
-
     outline: none;
-    font-size: 15px;
+    font-size: 12px;
     transition: 0.2s;
 }
 
 .input-group input {
-    height: 59px;
+    height: 41px;
     background: #e8f0ff;
 }
 
+#bookTitle:focus {
+    border-color: #AB0412;
+    background: #FAF8F2;
+    box-shadow: 0 0 0 3px rgba(171, 4, 18, 0.08);
+}
+
 .input-group textarea {
-    height: 59px;
-    min-height: 59px;
+    height: 41px;
+    min-height: 41px;
     resize: vertical;
     border-radius: 35px;
 }
@@ -408,31 +352,30 @@ a {
 }
 
 .input-notice {
-    margin-top: 12px;
+    margin-top: 6px;
     color: #9b9184;
-    font-size: 12px;
+    font-size: 10px;
     line-height: 1.7;
 }
 
-
 /* =================================
-   8. MODE 추천 방식 선택
+7. MODE 추천 방식 선택
 ================================= */
 
 .mode-section .section-heading {
-    margin-bottom: 15px;
+    margin-bottom: 11px;
 }
 
 .mode-buttons {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    gap: 18px;
 }
 
 .mode-btn {
     min-width: 0;
-    min-height: 105px;
-    padding: 17px 20px;
+    min-height: 69px;
+    padding: 10px 15px;
 
     display: flex;
     flex-direction: column;
@@ -442,15 +385,25 @@ a {
     color: #55544e;
     background: #f2eee6;
     border: 1px solid #d8d0c4;
-    border-radius: 23px;
+    border-radius: 15px;
 
     text-align: left;
     cursor: pointer;
-    transition: 0.2s;
+    transition:
+            background var(--transition),
+            color var(--transition),
+            border-color var(--transition),
+            transform var(--transition),
+            box-shadow var(--transition);
 }
 
 .mode-btn:hover {
     border-color: #AB0412;
+    transform: translateY(-2px);
+}
+
+.mode-btn:active {
+    transform: translateY(0);
 }
 
 .mode-btn.active {
@@ -465,108 +418,114 @@ a {
 }
 
 .mode-btn strong {
-    font-size: 16px;
+    font-size: 13px;
     font-weight: 800;
 }
 
 .mode-btn small {
-    margin-top: 7px;
+    margin-top: 3px;
     color: #968d81;
-    font-size: 13px;
+    font-size: 10px;
 }
 
 .mode-section > .input-notice,
 .supported-books .input-notice {
-    margin-top: 13px;
+    margin-top: 5px;
 }
 
-
 /* =================================
-   9. 챕터별 지원 도서
+8. 챕터별 지원 도서
 ================================= */
 
 .supported-books {
-    margin-top: 20px;
+    margin-top: 26px;
 }
 
 .supported-books h3 {
     color: #5e5a52;
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 700;
 }
 
 .support-description {
-    margin-top: 4px;
+    margin-top: 2px;
     color: #9a9185;
-    font-size: 12px;
+    font-size: 10px;
 }
 
 .book-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-
-    margin-top: 10px;
+    gap: 5px;
+    margin-top: 6px;
     list-style: none;
 }
 
 .book-list li {
-    padding: 6px 13px;
-
+    padding: 4px 10px;
     color: #777064;
     background: #f7f3eb;
     border: 1px solid #ddd5c9;
     border-radius: 20px;
-
-    font-size: 12px;
+    font-size: 10px;
 }
 
-
 /* =================================
-   10. 검색 / 초기화 버튼
+9. 검색 / 초기화 버튼
 ================================= */
 
 .search-buttons {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 13px;
-    margin-top: 27px;
+    gap: 9px;
+    margin-top: 34px;
+}
+
+.search-buttons button {
+    transition:
+            background var(--transition),
+            color var(--transition),
+            border-color var(--transition),
+            transform var(--transition),
+            box-shadow var(--transition);
+}
+
+.search-buttons button:hover {
+    transform: translateY(-2px);
+}
+
+.search-buttons button:active {
+    transform: translateY(0);
 }
 
 .search-submit {
     flex: 1;
-    height: 59px;
-
+    height: 43px;
     color: #fff;
     background: #20211e;
     border: none;
     border-radius: 40px;
-
-    font-size: 16px;
+    font-size: 12px;
     font-weight: 800;
     cursor: pointer;
-    transition: 0.2s;
 }
 
 .search-submit:hover {
     background: #393a35;
-    transform: translateY(-1px);
 }
 
 .search-reset {
-    min-width: 140px;
-    height: 59px;
+    min-width: 110px;
+    height: 43px;
     padding: 0 20px;
-
     color: #777064;
     background: transparent;
     border: 1px solid #cfc6b9;
     border-radius: 40px;
-
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    transition: 0.2s;
 }
 
 .search-reset:hover {
@@ -574,1218 +533,10 @@ a {
     background: #f3eee5;
 }
 
-
 /* =================================
-   11. 감정 분석 영역
+10. 카카오 도서 검색 결과
 ================================= */
 
-.result-section {
-    grid-column: 2;
-    width: 100%;
-    min-width: 0;
-    padding: 32px 38px;
-
-    background: var(--card);
-    border: 1px solid #dcd4c8;
-    border-radius: 30px;
-}
-
-.mood-section {
-    grid-row: 3;
-    margin-top: 0;
-}
-
-.result-section .section-heading {
-    margin-bottom: 22px;
-}
-
-#moodResult {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 18px;
-}
-
-#moodResult:empty {
-    display: none;
-}
-
-#moodResult .mood-tag,
-.mood-tags .mood-tag {
-    display: inline-block;
-    padding: 9px 17px;
-
-    color: #8b6170;
-    background: #f5dce0;
-    border: 1px solid #edc4ce;
-    border-radius: 30px;
-
-    font-size: 13px;
-}
-
-.mood-example {
-    padding: 20px;
-    background: #f1ece3;
-    border: 1px solid #ddd5c9;
-    border-radius: 18px;
-}
-
-.sub-label {
-    display: block;
-    margin-bottom: 13px;
-
-    color: #888074;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.mood-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-}
-
-
-/* =================================
-   12. 감정 옵션
-================================= */
-
-.mood-custom {
-    margin-top: 25px;
-}
-
-.mood-custom h3 {
-    margin-bottom: 14px;
-    font-size: 16px;
-}
-
-.mood-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-}
-
-.mood-option {
-    padding: 9px 16px;
-
-    color: #81786d;
-    background: #f5f1e9;
-    border: 1px solid #d9d1c5;
-    border-radius: 30px;
-
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.mood-option.active {
-    color: #fff;
-    background: linear-gradient(110deg, #e88a9b, #b18bc8);
-    border-color: transparent;
-}
-
-
-/* =================================
-   13. 장르 선택 영역
-================================= */
-
-.playlist-section {
-    grid-row: 4;
-    margin-top: 0;
-}
-
-.genre-area {
-    max-width: 400px;
-    margin-top: 20px;
-}
-
-.genre-area label {
-    display: block;
-    margin-bottom: 10px;
-    font-size: 14px;
-    font-weight: 700;
-}
-
-.genre-area select {
-    width: 100%;
-    height: 55px;
-    padding: 0 20px;
-
-    color: var(--dark);
-    background: #f8f5ee;
-    border: 1px solid #d7cfc3;
-    border-radius: 30px;
-
-    outline: none;
-    cursor: pointer;
-}
-
-.genre-area select:focus {
-    border-color: #AB0412;
-}
-
-
-/* =================================
-   14. 플레이리스트 / 곡 목록
-================================= */
-
-.playlist-area {
-    margin-top: 25px;
-}
-
-#playlistMsg,
-#trackMsg {
-    margin: 18px 0 12px;
-    color: #5e594f;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-#playlistList,
-#trackList {
-    list-style: none;
-}
-
-#playlistList li,
-#trackList li {
-    padding: 15px 18px;
-    margin-bottom: 9px;
-
-    background: #f5f1e9;
-    border: 1px solid #ddd5c9;
-    border-radius: 14px;
-
-    font-size: 13px;
-}
-
-
-/* =================================
-   15. 도서 검색 결과
-================================= */
-
-#searchResult {
-    grid-column: 2;
-    grid-row: 5;
-    width: 100%;
-    min-width: 0;
-}
-
-#searchResult:empty {
-    display: none;
-}
-
-
-/* =================================
-   16. 하단 안내 문구
-================================= */
-
-.demo-notice {
-    grid-column: 2;
-    grid-row: 6;
-
-    color: #a39a8e;
-    font-size: 11px;
-    text-align: center;
-}
-
-
-/* =================================
-   17. 태블릿 / 작은 화면
-================================= */
-
-@media (max-width: 1000px) {
-
-    .header-inner,
-    .page-container {
-        width: calc(100% - 60px);
-    }
-
-    .page-container {
-        grid-template-columns: minmax(260px, 0.4fr) minmax(0, 1fr);
-        column-gap: 22px;
-    }
-
-    .recommend-container {
-        padding: 28px 25px;
-    }
-
-    .intro-area h1 {
-        font-size: 38px;
-    }
-
-    .intro-area::after {
-        height: 240px;
-    }
-
-    .mode-buttons {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-/* =================================
-   18. 모바일
-================================= */
-
-@media (max-width: 700px) {
-
-    .header {
-        height: 70px;
-    }
-
-    .header-inner {
-        width: calc(100% - 36px);
-    }
-
-    .logo {
-        font-size: 20px;
-    }
-
-    .header-nav {
-        position: static;
-        transform: none;
-        padding: 5px 8px;
-    }
-
-    .nav-btn {
-        font-size: 11px;
-    }
-
-    .page-container {
-        width: calc(100% - 32px);
-        margin-top: 30px;
-
-        display: flex;
-        flex-direction: column;
-        gap: 22px;
-    }
-
-    .intro-area {
-        width: 100%;
-        padding-top: 0;
-    }
-
-    .intro-area h1 {
-        font-size: 39px;
-    }
-
-    .intro-description {
-        font-size: 14px;
-    }
-
-    .intro-area::after {
-        height: 190px;
-        margin-top: 22px;
-    }
-
-    .journey {
-        width: 100%;
-        padding: 19px;
-    }
-
-    .recommend-container {
-        width: 100%;
-        padding: 26px 20px;
-        border-radius: 24px;
-    }
-
-    .section-heading h2 {
-        font-size: 21px;
-    }
-
-    .mode-buttons {
-        grid-template-columns: 1fr;
-    }
-
-    .mode-btn {
-        min-height: 95px;
-    }
-
-    .search-buttons {
-        flex-direction: column;
-    }
-
-    .search-submit,
-    .search-reset {
-        width: 100%;
-        flex: auto;
-    }
-
-    .result-section {
-        width: 100%;
-        padding: 26px 20px;
-        border-radius: 24px;
-    }
-
-    #searchResult,
-    .demo-notice {
-        width: 100%;
-    }
-}
-
-/* =================================
-   전체 크기 축소 및 간격 조정
-================================= */
-
-/* 전체 페이지 폭 */
-.page-container {
-    max-width: 1400px;
-    width: calc(100% - 140px);
-    margin-top: 25px;
-    grid-template-columns: minmax(300px, 0.38fr) minmax(0, 1fr);
-    column-gap: 30px;
-    row-gap: 20px;
-}
-
-/* 상단 헤더 */
-.header {
-    height: 76px;
-}
-
-.header-inner {
-    max-width: 1400px;
-    width: calc(100% - 140px);
-}
-
-.logo {
-    font-size: 22px;
-}
-
-.nav-btn {
-    font-size: 14px;
-}
-
-/* 왼쪽 소개 문구 */
-.intro-area {
-    padding-top: 3px;
-}
-
-.intro-label {
-    font-size: 11px;
-    margin-bottom: 14px;
-}
-
-.intro-area h1 {
-    font-size: 39px;
-    line-height: 1.3;
-    letter-spacing: -2px;
-}
-
-.intro-description {
-    margin-top: 17px;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-/* 왼쪽 그라데이션 이미지 */
-.intro-area::after {
-    height: 225px;
-    margin-top: 22px;
-    border-radius: 22px;
-}
-
-/* JOURNEY 카드 */
-.journey {
-    padding: 16px 19px;
-    border-radius: 19px;
-}
-
-.journey .section-label {
-    font-size: 10px;
-}
-
-#journeyText {
-    margin-top: 7px;
-    font-size: 15px;
-}
-
-/* 오른쪽 메인 카드 */
-.recommend-container {
-    padding: 27px 30px;
-    border-radius: 27px;
-}
-
-/* 섹션 제목 */
-.section-heading {
-    margin-bottom: 19px;
-}
-
-.section-label {
-    font-size: 10px;
-}
-
-.section-heading h2 {
-    margin-top: 7px;
-    font-size: 20px;
-}
-
-.section-description {
-    margin-top: 5px;
-    font-size: 12px;
-}
-
-.section-divider {
-    margin: 27px 0 23px;
-}
-
-/* 입력 영역 */
-.input-group {
-    margin-top: 16px;
-}
-
-.input-group label {
-    margin-bottom: 7px;
-    font-size: 12px;
-}
-
-.input-group label span {
-    font-size: 11px;
-}
-
-.input-group input,
-.input-group textarea {
-    padding: 11px 18px;
-    font-size: 13px;
-}
-
-.input-group input {
-    height: 48px;
-}
-
-.input-group textarea {
-    height: 48px;
-    min-height: 48px;
-}
-
-.input-notice {
-    margin-top: 8px;
-    font-size: 11px;
-}
-
-/* 추천 방식 버튼 */
-.mode-buttons {
-    gap: 11px;
-}
-
-.mode-btn {
-    min-height: 88px;
-    padding: 14px 17px;
-    border-radius: 18px;
-}
-
-.mode-btn strong {
-    font-size: 14px;
-}
-
-.mode-btn small {
-    margin-top: 5px;
-    font-size: 11px;
-}
-
-/* 지원 도서 */
-.supported-books {
-    margin-top: 15px;
-}
-
-.supported-books h3 {
-    font-size: 12px;
-}
-
-.support-description,
-.book-list li {
-    font-size: 11px;
-}
-
-.book-list {
-    margin-top: 8px;
-    gap: 6px;
-}
-
-.book-list li {
-    padding: 5px 11px;
-}
-
-.supported-books .input-notice {
-    margin-top: 8px;
-}
-
-/* 검색 버튼 */
-.search-buttons {
-    margin-top: 21px;
-    gap: 10px;
-}
-
-.search-submit,
-.search-reset {
-    height: 49px;
-    font-size: 13px;
-}
-
-.search-reset {
-    min-width: 120px;
-}
-
-/* 감정 / 장르 결과 카드 */
-.result-section {
-    padding: 27px 30px;
-    border-radius: 25px;
-}
-
-.result-section .section-heading {
-    margin-bottom: 18px;
-}
-
-.mood-example {
-    padding: 16px;
-    border-radius: 15px;
-}
-
-.sub-label {
-    font-size: 11px;
-}
-
-#moodResult .mood-tag,
-.mood-tags .mood-tag {
-    padding: 7px 13px;
-    font-size: 11px;
-}
-
-.mood-custom {
-    margin-top: 20px;
-}
-
-.mood-custom h3 {
-    font-size: 14px;
-}
-
-.mood-option {
-    padding: 7px 13px;
-    font-size: 11px;
-}
-
-.genre-area {
-    max-width: 320px;
-    margin-top: 15px;
-}
-
-.genre-area label {
-    font-size: 12px;
-}
-
-.genre-area select {
-    height: 45px;
-    font-size: 13px;
-}
-
-/* 플레이리스트 */
-.playlist-area {
-    margin-top: 20px;
-}
-
-#playlistMsg,
-#trackMsg {
-    font-size: 12px;
-}
-
-#playlistList li,
-#trackList li {
-    padding: 12px 15px;
-    font-size: 12px;
-}
-
-/* 하단 안내 */
-.demo-notice {
-    font-size: 10px;
-}
-
-
-/* =================================
-   작은 화면
-================================= */
-
-@media (max-width: 1000px) {
-    .page-container {
-        width: calc(100% - 60px);
-    }
-
-    .intro-area h1 {
-        font-size: 32px;
-    }
-
-    .intro-area::after {
-        height: 190px;
-    }
-
-    .recommend-container {
-        padding: 23px 20px;
-    }
-}
-
-/* =================================
-   세로 길이 집중 축소
-================================= */
-
-/* 전체 왼쪽 영역 간격 */
-.page-container {
-    margin-top: 20px;
-    row-gap: 10px;
-}
-
-/* 왼쪽 소개 글씨 */
-.intro-label {
-    margin-bottom: 10px;
-    font-size: 10px;
-}
-
-.intro-area h1 {
-    font-size: 34px;
-    line-height: 1.22;
-    letter-spacing: -1.8px;
-}
-
-.intro-description {
-    margin-top: 12px;
-    font-size: 12px;
-    line-height: 1.65;
-}
-
-/* 왼쪽 네모 그라데이션 이미지 */
-.intro-area::after {
-    height: 145px;
-    margin-top: 16px;
-    border-radius: 19px;
-}
-
-/* JOURNEY 카드 */
-.journey {
-    padding: 11px 17px;
-    border-radius: 16px;
-}
-
-/* JOURNEY 제목과 숫자 */
-.journey-heading {
-    align-items: center;
-    line-height: 1.2;
-}
-
-.journey .section-label {
-    font-size: 10px;
-    letter-spacing: 1.2px;
-}
-
-.journey-number {
-    font-size: 9px;
-}
-
-/* 책 제목과 추천 방식 문구를 제목에 더 가깝게 */
-#journeyText {
-    margin-top: 3px;
-    font-size: 14px;
-    line-height: 1.35;
-}
-
-/* 오른쪽 큰 카드 */
-.recommend-container {
-    padding: 21px 27px;
-    border-radius: 25px;
-}
-
-/* BOOK / MODE 제목 영역 */
-.section-heading {
-    margin-bottom: 13px;
-}
-
-.section-heading h2 {
-    margin-top: 5px;
-    font-size: 18px;
-}
-
-.section-description {
-    margin-top: 4px;
-    font-size: 11px;
-}
-
-/* 입력창 간격과 높이 */
-.input-group {
-    margin-top: 12px;
-}
-
-.input-group label {
-    margin-bottom: 5px;
-    font-size: 11px;
-}
-
-.input-group input {
-    height: 41px;
-    padding: 9px 17px;
-    font-size: 12px;
-}
-
-.input-group textarea {
-    height: 41px;
-    min-height: 41px;
-    padding: 9px 17px;
-    font-size: 12px;
-}
-
-.input-notice {
-    margin-top: 6px;
-    font-size: 10px;
-}
-
-/* BOOK과 MODE 사이 */
-.section-divider {
-    margin: 20px 0 17px;
-}
-
-/* 추천 방식 */
-.mode-section .section-heading {
-    margin-bottom: 11px;
-}
-
-.mode-buttons {
-    gap: 10px;
-}
-
-.mode-btn {
-    min-height: 69px;
-    padding: 10px 15px;
-    border-radius: 15px;
-}
-
-.mode-btn strong {
-    font-size: 13px;
-}
-
-.mode-btn small {
-    margin-top: 3px;
-    font-size: 10px;
-}
-
-/* 지원 도서 */
-.supported-books {
-    margin-top: 10px;
-}
-
-.supported-books h3 {
-    font-size: 11px;
-}
-
-.support-description {
-    margin-top: 2px;
-    font-size: 10px;
-}
-
-.book-list {
-    margin-top: 6px;
-    gap: 5px;
-}
-
-.book-list li {
-    padding: 4px 10px;
-    font-size: 10px;
-}
-
-.supported-books .input-notice {
-    margin-top: 5px;
-}
-
-/* 하단 버튼 */
-.search-buttons {
-    margin-top: 15px;
-    gap: 9px;
-    display: flex;
-    flex-wrap: wrap;
-}
-
-.search-submit,
-.search-reset {
-    height: 43px;
-    font-size: 12px;
-}
-
-.search-reset {
-    min-width: 110px;
-}
-
-/* 감정 및 장르 카드 */
-.result-section {
-    padding: 22px 27px;
-}
-
-.result-section .section-heading {
-    margin-bottom: 13px;
-}
-
-.mood-example {
-    padding: 13px;
-}
-
-.mood-custom {
-    margin-top: 15px;
-}
-
-.genre-area {
-    margin-top: 10px;
-}
-
-.genre-area select {
-    height: 40px;
-}
-
-.playlist-area {
-    margin-top: 14px;
-}
-
-/* =================================
-   모바일에서도 세로 간격 축소
-================================= */
-
-@media (max-width: 700px) {
-    .page-container {
-        row-gap: 14px;
-    }
-
-    .intro-area h1 {
-        font-size: 32px;
-    }
-
-    .intro-area::after {
-        height: 125px;
-    }
-
-    .journey {
-        padding: 11px 15px;
-    }
-
-    .recommend-container {
-        padding: 20px 17px;
-    }
-
-    .result-section {
-        padding: 20px 17px;
-    }
-}
-/* 감정 분석 중 안내 문구 */
-#moodLoading {
-    display: none;
-    width: 100%;
-    flex-basis: 100%;
-    box-sizing: border-box;
-
-    text-align: center;
-    margin: 12px 0 0;
-    padding: 10px 0;
-
-    font-size: 13px;
-    color: #8b8175;
-}
-
-/* 기존 추천 선택 요소 클릭 보장 */
-.mood-options {
-    position: relative;
-    z-index: 2;
-}
-
-.mood-option {
-    display: inline-block;
-    position: relative;
-    cursor: pointer;
-    pointer-events: auto;
-    user-select: none;
-}
-
-.book-search-result{
-	display: none;
-	background-color: white;
-	position: absolute;
-	top: 70px;
-	width: 100%;
-	z-index: 9;
-}
-
-.book-list{
-	width: 50%;
-}
-.book-wrap{
-	display: flex;
-}
-.book-preview{
-	width: 50%;
-}
-
-
-/* =================================
-   전체 여백 및 포인트 컬러 조정
-================================= */
-
-/* 음악으로 듣다 문구 색상 */
-.intro-area h1 span {
-    color: #AB0412;
-}
-
-/* 왼쪽 소개 영역 전체 간격 */
-.intro-label {
-    margin-bottom: 18px;
-}
-
-.intro-description {
-    margin-top: 10px;
-    line-height: 2;
-}
-
-/* 내 플리로 가는 카드 */
-.intro-area .music-library-card {
-    margin-top: 25px;
-}
-
-/* 내 플리 카드와 YOUR BOOK JOURNEY 사이 간격 */
-.page-container {
-    row-gap: 42px;
-}
-
-/* YOUR BOOK JOURNEY 카드 */
-.journey {
-    padding: 20px 22px;
-}
-
-/* JOURNEY 제목과 내용 사이 */
-#journeyText {
-    margin-top: 12px;
-}
-
-/* 오른쪽 메인 카드 여백 */
-.recommend-container {
-    padding: 36px 40px;
-}
-
-/* 각 섹션 제목 아래 간격 */
-.section-heading {
-    margin-bottom: 26px;
-}
-
-/* 입력 항목 사이 간격 */
-.input-group {
-    margin-top: 24px;
-}
-
-/* BOOK과 MODE 사이 간격 */
-.section-divider {
-    margin: 42px 0 32px;
-}
-
-/* 추천 방식 버튼 사이 간격 */
-.mode-buttons {
-    gap: 18px;
-}
-
-/* 지원 도서 영역 */
-.supported-books {
-    margin-top: 26px;
-}
-
-/* 검색 버튼 위쪽 */
-.search-buttons {
-    margin-top: 34px;
-}
-
-/* 감정 분석 카드 내부 여백 */
-.result-section {
-    padding: 36px 40px;
-}
-
-/* 감정 선택 영역 */
-.mood-custom {
-    margin-top: 32px;
-}
-
-/* 장르 선택 영역 */
-.genre-area {
-    margin-top: 26px;
-}
-
-/* 플레이리스트 영역 */
-.playlist-area {
-    margin-top: 32px;
-}
-
-/* =================================
-   모바일 간격 조정
-================================= */
-
-@media (max-width: 700px) {
-
-    .page-container {
-        row-gap: 28px;
-    }
-
-    .intro-area .music-library-card {
-        margin-top: 24px;
-    }
-
-    .journey {
-        padding: 20px;
-    }
-
-    .recommend-container {
-        padding: 28px 22px;
-    }
-
-    .section-divider {
-        margin: 30px 0 24px;
-    }
-
-    .input-group {
-        margin-top: 20px;
-    }
-
-    .search-buttons {
-        margin-top: 26px;
-    }
-
-    .result-section {
-        padding: 28px 22px;
-    }
-}
-
-/* =================================
-   간격 최종 조정
-================================= */
-
-/* 1. YOUR BOOK JOURNEY를 위 카드에서 확실히 띄우기 */
-.journey {
-    margin-top: 42px;
-}
-
-/* 2. 03 / MOOD 영역 내부 세로 간격 줄이기 */
-.mood-section .section-heading {
-    margin-bottom: 8px;
-}
-
-.mood-custom {
-    margin-top: 10px;
-}
-
-.mood-custom h3 {
-    margin-bottom: 8px;
-}
-
-.mood-options {
-    row-gap: 6px;
-}
-
-/* 3. 장르 영역 내부 세로 간격 줄이기 */
-.genre-area {
-    margin-top: 8px;
-}
-
-.genre-area label {
-    margin-bottom: 6px;
-}
-
-.genre-area select {
-    height: 40px;
-
-}
-
-/* 4. 모바일 화면에서도 JOURNEY 간격 유지 */
-@media (max-width: 700px) {
-    .journey {
-        margin-top: 28px;
-    }
-
-    .mood-custom {
-        margin-top: 9px;
-    }
-
-    .genre-area {
-        margin-top: 8px;
-    }
-}
-
-
-/* =========================================
-   19. DDANGO 컬러 통일
-========================================= */
-
-:root {
-    --pink: #F0C7BB;
-    --pink-light: #F5E5DF;
-    --pink-border: #E8B9AC;
-    --pink-dark: #AB0412;
-}
-
-/* 감정 태그 */
-#moodResult .mood-tag,
-.mood-tags .mood-tag {
-    color: #8C4F4C;
-    background: #F0C7BB;
-    border: 1px solid #E8B9AC;
-    border-radius: 30px;
-}
-
-/* 감정 추천 선택 버튼 */
-.mood-option {
-    color: #78635C;
-    background: #F5E5DF;
-    border: 1px solid #E8B9AC;
-    transition: 0.2s ease;
-}
-
-.mood-option:hover {
-    background: #F0C7BB;
-    border-color: #DDA99A;
-}
-
-.mood-option.active {
-    color: #fff;
-    background: #AB0412;
-    border-color: #AB0412;
-}
-
-/* 감정 예시 영역 */
-.mood-example {
-    background: #F5E5DF;
-    border-color: #E8D0C7;
-}
-
-/* 감정 분석 로딩 */
-#moodLoading {
-    color: #956C62;
-}
-
-
-/* =========================================
-   20. YOUR BOOK JOURNEY
-========================================= */
-
-.journey {
-    background: #F0C7BB;
-    border: 1px solid #E8B9AC;
-}
-
-.journey .section-label {
-    color: #795B53;
-}
-
-.journey-number {
-    color: #98746A;
-}
-
-#journeyText {
-    color: #AB0412;
-    font-weight: 800;
-}
-
-
-/* =========================================
-   21. 카카오 도서 검색 결과
-========================================= */
-
-.input-group {
-    position: relative;
-}
-
-/* 검색 결과 전체 */
 .book-search-result {
     display: none;
     position: absolute;
@@ -1796,68 +547,62 @@ a {
     max-height: 360px;
     overflow: hidden;
 
-    background: #F5F1E9;
-    border: 1px solid #D9D1C5;
-    border-radius: 20px;
-    box-shadow: 0 12px 30px rgba(45, 35, 25, 0.12);
-
+    background: var(--card-light);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    box-shadow: 0 12px 28px rgba(35, 32, 25, 0.12);
     z-index: 20;
 }
 
-/* 검색 도서 목록 */
 .book-search-result .book-list {
     width: 50%;
     max-height: 360px;
     overflow-y: auto;
-
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
     gap: 0;
-
     padding: 10px;
     margin: 0;
-
-    border-right: 1px solid #DED5C9;
+    background: #F5F1E9;
+    border-right: 1px solid var(--line);
 }
 
-/* 개별 검색 결과 */
-.book-search-result .book-wrap {
+.book-search-result .book-list .book-wrap {
     width: 100%;
     min-width: 0;
-
     display: flex;
     align-items: center;
-    gap: 12px;
-
-    padding: 10px;
+    gap: 14px;
+    padding: 13px 15px;
     margin-bottom: 5px;
-
     background: transparent;
     border: 1px solid transparent;
+    border-bottom: 1px solid var(--line);
     border-radius: 12px;
-
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: background var(--transition), padding var(--transition);
 }
 
-.book-search-result .book-wrap:hover {
-    background: #F0C7BB;
-    border-color: #E8B9AC;
+.book-search-result .book-list .book-wrap:hover {
+    background: #F3E8E5;
+    border-color: rgba(133, 3, 14, 0.25);
+    padding-left: 19px;
 }
 
-/* 도서 표지 */
-.book-search-result .book-wrap img {
+.book-search-result .book-list .book-wrap:hover > div:last-child > div:first-child {
+    color: #85030E;
+}
+
+.book-search-result .book-list img {
     display: block;
     width: 48px;
-    height: 68px;
+    height: 66px;
     object-fit: cover;
-
-    border-radius: 5px;
-    box-shadow: 0 3px 7px rgba(0,0,0,0.12);
+    border-radius: 2px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
 }
 
-/* 도서 정보 */
 .book-search-result .book-wrap > div:last-child {
     min-width: 0;
 }
@@ -1867,7 +612,6 @@ a {
     font-size: 12px;
     font-weight: 800;
     line-height: 1.5;
-
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -1881,31 +625,29 @@ a {
 }
 
 /* 오른쪽 도서 미리보기 */
-.book-preview {
+.book-search-result .book-preview {
     width: 50%;
     min-width: 0;
     max-height: 360px;
     overflow-y: auto;
-
-    padding: 18px;
-    background: #F5F1E9;
+    padding: 22px;
+    background: var(--card-light);
 }
 
-/* 미리보기 내부 */
 .book-preview .book-wrap {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-
     width: 100%;
 }
 
-.book-preview .book-wrap img {
-    width: 65px;
-    height: 90px;
+.book-search-result .book-preview img {
+    width: 72px;
+    height: 100px;
     object-fit: cover;
-    border-radius: 6px;
+    border-radius: 2px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .book-preview .book-wrap > div:last-child {
@@ -1928,1702 +670,128 @@ a {
     border-top: 1px solid #DED5C9;
 }
 
-/* 도서 소개글 */
-.book-preview textarea {
-    width: 100%;
-    min-height: 115px;
-    padding: 12px;
-
-    resize: none;
-    border: 1px solid #DED5C9;
-    border-radius: 12px;
-
-    background: #FAF8F2;
-    color: #746D63;
-
-    font-size: 11px;
-    line-height: 1.8;
-}
-
-
-/* =========================================
-   22. 검색창 포커스
-========================================= */
-
-#bookTitle:focus {
-    border-color: #AB0412;
-    background: #FAF8F2;
-    box-shadow: 0 0 0 3px rgba(171, 4, 18, 0.08);
-}
-
-
-/* =========================================
-   23. 모바일 도서 검색
-========================================= */
-
-@media (max-width: 700px) {
-
-    .book-search-result {
-        max-height: 300px;
-        min-height: 180px;
-    }
-
-    .book-search-result .book-list {
-        padding: 6px;
-    }
-
-    .book-search-result .book-wrap {
-        padding: 7px;
-        gap: 7px;
-    }
-
-    .book-search-result .book-wrap img {
-        width: 36px;
-        height: 52px;
-    }
-
-    .book-search-result .book-wrap > div:last-child > div:first-child {
-        font-size: 10px;
-    }
-
-    .book-preview {
-        padding: 10px;
-    }
-
-    .book-preview .book-wrap img {
-        width: 45px;
-        height: 65px;
-    }
-
-    .book-preview textarea {
-        min-height: 90px;
-        font-size: 10px;
-    }
-}
-
-/* =========================================
-   DDANGO DESIGN REFINEMENT
-   Olive · Burgundy · Cream
-========================================= */
-
-:root {
-    --olive: #6B754B;
-    --olive-dark: #515B38;
-    --olive-soft: #E8E9DF;
-
-    --burgundy: #AB0412;
-    --burgundy-dark: #85030E;
-
-    --cream: #F3F0E8;
-    --card: #EAE4DA;
-    --card-light: #F5F1E9;
-
-    --text-main: #292A25;
-    --text-sub: #77766D;
-    --line: #D9D1C5;
-
-    --transition: 0.22s ease;
-}
-
-/* =========================================
-   1. YOUR BOOK JOURNEY
-========================================= */
-
-.journey {
-    background: var(--card-light);
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--olive);
-
-    border-radius: 5px;
-    padding: 22px 26px;
-
-    box-shadow: 0 3px 12px rgba(45, 42, 32, 0.035);
-
-    transition:
-            border-color var(--transition),
-            box-shadow var(--transition);
-}
-
-.journey:hover {
-    border-color: var(--olive);
-    box-shadow: 0 5px 16px rgba(45, 42, 32, 0.07);
-}
-
-.journey h2 {
-    color: var(--olive);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-#journeyText {
-    color: var(--text-main);
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: -0.3px;
-    line-height: 1.6;
-}
-
-/* =========================================
-   2. MOOD TAGS
-========================================= */
-
-.mood-tag {
-    background: #E8E9DF;
-    color: var(--olive-dark);
-    border: 1px solid #D4D8C8;
-
-    border-radius: 3px;
-    transition: all var(--transition);
-}
-
-.mood-tag:hover {
-    background: var(--olive);
-    color: #fff;
-    border-color: var(--olive);
-}
-
-.mood-option {
-    background: var(--card-light);
-    color: var(--text-sub);
-    border: 1px solid var(--line);
-
-    border-radius: 4px;
-    transition: all var(--transition);
-}
-
-.mood-option:hover {
-    background: var(--olive-soft);
-    border-color: var(--olive);
-    color: var(--olive-dark);
-    transform: translateY(-2px);
-}
-
-.mood-option.active {
-    background: var(--olive);
-    color: #fff;
-    border-color: var(--olive);
-    box-shadow: 0 3px 9px rgba(107, 117, 75, 0.2);
-}
-
-/* =========================================
-   3. BUTTON INTERACTION
-========================================= */
-
-.search-buttons button,
-.mode-buttons button {
-    transition:
-            background var(--transition),
-            color var(--transition),
-            border-color var(--transition),
-            transform var(--transition),
-            box-shadow var(--transition);
-}
-
-.search-buttons button:hover,
-.mode-buttons button:hover {
-    transform: translateY(-2px);
-}
-
-.search-buttons button:active,
-.mode-buttons button:active {
-    transform: translateY(0);
-}
-
-/* =========================================
-   4. PLAYLIST CARDS
-========================================= */
-
-/* playlistList 내부의 각 카드 */
-#playlistList > * {
-    border: 1px solid var(--line);
-    border-radius: 5px;
-    background: var(--card-light);
-
-    transition:
-            transform var(--transition),
-            border-color var(--transition),
-            background var(--transition),
-            box-shadow var(--transition);
-
-    cursor: pointer;
-}
-
-/* 마우스를 올렸을 때 */
-#playlistList > *:hover {
-    transform: translateY(-4px);
-    border-color: var(--olive);
-    background: #F8F6F0;
-
-    box-shadow: 0 8px 20px rgba(45, 42, 32, 0.09);
-}
-
-/* 선택된 플레이리스트 */
-#playlistList > *.active,
-#playlistList > *.selected,
-#playlistList > *[aria-selected="true"],
-#playlistList > *[data-selected="true"] {
-    border: 2px solid var(--olive);
-    background: var(--olive-soft);
-
-    box-shadow: 0 4px 14px rgba(107, 117, 75, 0.15);
-}
-
-/* 플레이리스트 커버 */
-.music-playlist-cover {
-    transition:
-            transform 0.3s ease,
-            filter 0.3s ease;
-}
-
-#playlistList > *:hover .music-playlist-cover {
-    transform: scale(1.025);
-    filter: saturate(0.88);
-}
-
-/* =========================================
-   5. SELECTED PLAYLIST DETAIL
-========================================= */
-
-#book-playlist-detail {
-    border-color: var(--line);
-}
-
-#book-selected-playlist {
-    background: var(--card-light);
-    border: 1px solid var(--line);
-    border-radius: 5px;
-}
-
-/* 앨범 커버 */
-.book-album-frame {
-    border-radius: 4px;
-    overflow: hidden;
-    box-shadow: 0 8px 22px rgba(35, 32, 25, 0.13);
-}
-
-/* 상세 영역 */
-.book-detail-layout {
-    gap: 30px;
-}
-
-.book-detail-left,
-.book-detail-right {
-    color: var(--text-main);
-}
-
-/* =========================================
-   6. KAKAO BOOK SEARCH
-========================================= */
-
-.book-search-result {
-    background: var(--card-light);
-    border: 1px solid var(--line);
-    border-radius: 5px;
-
-    box-shadow: 0 12px 28px rgba(35, 32, 25, 0.12);
-    overflow: hidden;
-}
-
-/* 검색 결과 목록 */
-.book-search-result .book-list {
-    background: #F5F1E9;
-    border-right: 1px solid var(--line);
-}
-
-/* 검색 결과 한 권 */
-.book-search-result .book-list .book-wrap {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-
-    padding: 13px 15px;
-    border-bottom: 1px solid var(--line);
-
-    transition:
-            background var(--transition),
-            padding var(--transition);
-}
-
-/* 검색 결과 한 권 호버 시 은은한 버건디 톤으로 변경 */
-.book-search-result .book-list .book-wrap:hover {
-    background: #F3E8E5;
-    border-color: rgba(133, 3, 14, 0.25);
-    padding-left: 19px;
-    cursor: pointer;
-}
-
-.book-search-result .book-list .book-wrap:hover > div:last-child > div:first-child {
-    color: #85030E;
-}
-
-.book-search-result .book-list img {
-    width: 48px;
-    height: 66px;
-    object-fit: cover;
-
-    border-radius: 2px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
-}
-
-/* 도서 미리보기 */
-.book-search-result .book-preview {
-    background: var(--card-light);
-    padding: 22px;
-}
-
-.book-search-result .book-preview img {
-    width: 72px;
-    height: 100px;
-    object-fit: cover;
-
-    border-radius: 2px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-}
-
 .book-search-result .book-preview textarea {
     width: 100%;
     min-height: 130px;
     resize: vertical;
-
     background: #F3F0E8;
     color: var(--text-sub);
-
     border: 1px solid var(--line);
     border-radius: 3px;
-
     padding: 13px;
     font-family: inherit;
     font-size: 13px;
     line-height: 1.8;
 }
 
-/* =========================================
-   7. INPUT FOCUS
-========================================= */
-
-#bookTitle:focus,
 .book-search-result textarea:focus {
     outline: none;
     border-color: var(--olive);
     box-shadow: 0 0 0 3px rgba(107, 117, 75, 0.1);
 }
 
-/* =========================================
-   8. RESPONSIVE
-========================================= */
-
-@media (max-width: 768px) {
-    .journey {
-        padding: 18px 20px;
-    }
-
-    .book-search-result {
-        flex-direction: column;
-    }
-
-    .book-search-result .book-list {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid var(--line);
-    }
-
-    .book-search-result .book-preview {
-        width: 100%;
-    }
-}
-
-/* ==================================================
-   DDANGO BOOK PLAYLIST
-   Editorial / Olive / Burgundy / Cream
-================================================== */
-
-:root {
-    --bp-olive: #6B754B;
-    --bp-olive-dark: #515B38;
-    --bp-olive-pale: #E9EADF;
-
-    --bp-red: #AB0412;
-    --bp-red-dark: #85030E;
-    --bp-red-pale: #F3E8E5;
-
-    --bp-cream: #F3F0E8;
-    --bp-white: #FAF8F3;
-    --bp-card: #EAE4DA;
-
-    --bp-text: #292A25;
-    --bp-muted: #817D73;
-    --bp-line: #D9D1C5;
-
-    --bp-transition: 0.22s ease;
-}
-
-/* ==================================================
-   1. AI MOOD SECTION
-================================================== */
-
-.mood-section {
-    position: relative;
-}
-
-/* AI 추천 설명 영역 */
-.mood-example {
-    position: relative;
-    padding: 28px 30px;
-    margin-top: 25px;
-
-    background: var(--bp-white);
-    border: 1px solid var(--bp-line);
-    border-top: 3px solid var(--bp-red-dark);
-    border-radius: 4px;
-
-    box-shadow: 0 5px 18px rgba(40, 35, 25, 0.045);
-}
-
-/* AI 감정 추천 라벨 */
-.mood-example .sub-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-
-    margin-bottom: 20px;
-
-    color: var(--bp-red-dark);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.8px;
-    text-transform: uppercase;
-}
-
-.mood-example .sub-label::before {
-    content: "AI";
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 27px;
-    height: 27px;
-
-    background: var(--bp-red-dark);
-    color: white;
-
-    border-radius: 3px;
-    font-size: 10px;
-    letter-spacing: 0;
-}
-
-/* AI 감정 태그 영역 */
-#moodResult {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-
-    min-height: 42px;
-}
-
-/* AI가 출력하는 감정 태그 */
-#moodResult > * {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    min-height: 38px;
-    padding: 8px 17px;
-
-    background: var(--bp-olive-pale);
-    border: 1px solid #D2D7C5;
-    border-radius: 3px;
-
-    color: var(--bp-olive-dark);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: -0.2px;
-
-    transition: all var(--bp-transition);
-}
-
-#moodResult > *:hover {
-    background: var(--bp-olive);
-    border-color: var(--bp-olive);
-    color: white;
-    transform: translateY(-2px);
-}
-
-/* ==================================================
-   2. MOOD ALTERNATIVE SELECTOR
-================================================== */
-
-.mood-custom {
-    margin-top: 30px;
-    padding: 24px 0 0;
-
-    border-top: 1px solid var(--bp-line);
-}
-
-.mood-custom h3 {
-    margin: 0 0 17px;
-
-    color: var(--bp-text);
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: -0.4px;
-}
-
-.mood-options {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-}
-
-/* 추천 선택 카드 */
-.mood-option {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 7px;
-
-    min-height: 94px;
-    padding: 16px 18px;
-
-    background: var(--bp-white);
-    border: 1px solid var(--bp-line);
-    border-radius: 4px;
-
-    color: var(--bp-text);
-    cursor: pointer;
-
-    transition:
-            background var(--bp-transition),
-            border-color var(--bp-transition),
-            transform var(--bp-transition),
-            box-shadow var(--bp-transition);
-}
-
-.mood-option small {
-    color: var(--bp-muted);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-}
-
-.mood-option strong {
-    color: var(--bp-text);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.7px;
-}
-
-.mood-option em {
-    color: var(--bp-muted);
-    font-size: 11px;
-    font-style: normal;
-}
-
-/* Hover */
-.mood-option:hover {
-    background: var(--bp-olive-pale);
-    border-color: var(--bp-olive);
-
-    transform: translateY(-3px);
-    box-shadow: 0 5px 12px rgba(70, 78, 48, 0.08);
-}
-
-/* 선택된 추천 */
-.mood-option.active {
-    background: var(--bp-red-dark);
-    border-color: var(--bp-red-dark);
-
-    box-shadow: 0 5px 14px rgba(133, 3, 14, 0.16);
-}
-
-.mood-option.active small,
-.mood-option.active strong,
-.mood-option.active em {
-    color: white;
-}
-
-/* ==================================================
-   3. GENRE SELECT
-================================================== */
-
-.genre-area {
-    margin: 22px 0 14px;
-}
-
-#genreSelect {
-    min-width: 190px;
-    height: 45px;
-    padding: 0 42px 0 15px;
-
-    background-color: var(--bp-white);
-    color: var(--bp-text);
-
-    border: 1px solid var(--bp-line);
-    border-radius: 3px;
-
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-
-    cursor: pointer;
-    transition: border-color var(--bp-transition);
-}
-
-#genreSelect:hover,
-#genreSelect:focus {
-    border-color: var(--bp-olive);
-    outline: none;
-}
-
-/* ==================================================
-   4. PLAYLIST LIST
-================================================== */
-
-#book-playlist-list-view {
-    margin-top: 28px;
-}
-
-#playlistMsg {
-    margin: 0 0 15px;
-    color: var(--bp-muted);
-    font-size: 12px;
-}
-
-/* 전체 플레이리스트 목록 */
-#playlistList {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-
-    padding: 0;
-    margin: 0;
-
-    list-style: none;
-}
-
-/* 각 플레이리스트 */
-#playlistList > li {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-
-    min-height: 112px;
-    padding: 21px 23px;
-
-    background: var(--bp-white);
-    border: 1px solid var(--bp-line);
-    border-left: 3px solid transparent;
-    border-radius: 4px;
-
-    color: var(--bp-text);
-    cursor: pointer;
-
-    transition:
-            transform var(--bp-transition),
-            border-color var(--bp-transition),
-            background var(--bp-transition),
-            box-shadow var(--bp-transition);
-}
-
-/* 카드 상단 번호 */
-#playlistList > li::before {
-    content: "PLAYLIST";
-    display: block;
-
-    margin-bottom: 12px;
-
-    color: var(--bp-olive);
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.7px;
-}
-
-/* 카드 Hover */
-#playlistList > li:hover {
-    transform: translateY(-4px);
-
-    background: #F8F7F1;
-    border-color: var(--bp-olive);
-    border-left-color: var(--bp-olive);
-
-    box-shadow: 0 8px 20px rgba(40, 35, 25, 0.08);
-}
-
-/* 선택된 카드 */
-#playlistList > li.active,
-#playlistList > li.selected,
-#playlistList > li[aria-selected="true"],
-#playlistList > li[data-selected="true"] {
-    background: var(--bp-olive-pale);
-    border-color: var(--bp-olive);
-    border-left-color: var(--bp-red-dark);
-
-    box-shadow: 0 5px 16px rgba(70, 78, 48, 0.12);
-}
-
-/* 카드 안 제목 */
-#playlistList > li strong,
-#playlistList > li h3 {
-    margin: 0 0 8px;
-
-    color: var(--bp-text);
-    font-size: 16px;
-    font-weight: 800;
-    line-height: 1.5;
-}
-
-/* 카드 안 설명 */
-#playlistList > li p {
-    margin: 0;
-
-    color: var(--bp-muted);
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-/* 카드 안 장르/감정 정보 */
-#playlistList > li span {
-    color: var(--bp-olive-dark);
-    font-size: 11px;
-}
-
-/* ==================================================
-   5. PLAYLIST DETAIL LAYOUT
-================================================== */
-
-#book-playlist-detail {
-    margin-top: 26px;
-    padding: 25px;
-
-    background: var(--bp-white);
-    border: 1px solid var(--bp-line);
-    border-radius: 4px;
-}
-
-/* 목록으로 돌아가기 */
-#book-back-to-playlists {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-
-    margin-bottom: 25px;
-    padding: 10px 0;
-
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid var(--bp-line);
-
-    color: var(--bp-muted);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-
-    cursor: pointer;
-    transition: all var(--bp-transition);
-}
-
-#book-back-to-playlists:hover {
-    color: var(--bp-red-dark);
-    border-color: var(--bp-red-dark);
-    padding-left: 5px;
-}
-
-/* 좌우 레이아웃 */
-.book-detail-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
-    gap: 30px;
-    align-items: start;
-}
-
-.book-detail-left,
-.book-detail-right {
+/* =================================
+11. 결과 섹션 공통 및 03 / MOOD + 04 / GENRE 연결 구조
+================================= */
+
+.result-section {
+    grid-column: 2;
+    width: 100%;
     min-width: 0;
 }
 
-/* ==================================================
-   6. YOUTUBE PLAYER
-================================================== */
-
-#book-music-player-area {
-    width: 100%;
-}
-
-.book-album-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-
-    overflow: hidden;
-    background: #22231F;
-    border-radius: 4px;
-
-    box-shadow: 0 8px 24px rgba(30, 28, 22, 0.13);
-}
-
-#book-music-player,
-#book-playlist-cover {
-    display: block;
-    width: 100%;
-    height: 100%;
-
-    border: none;
-    object-fit: cover;
-}
-
-#book-player-status {
-    min-height: 20px;
-    margin: 10px 0 0;
-
-    color: var(--bp-muted);
-    font-size: 11px;
-}
-
-/* ==================================================
-   7. PLAYLIST INFORMATION BELOW VIDEO
-================================================== */
-
-#book-selected-playlist {
-    margin-top: 17px;
-    padding: 21px 22px;
-
-    background: var(--bp-cream);
-    border: 1px solid var(--bp-line);
-    border-left: 3px solid var(--bp-red-dark);
-    border-radius: 3px;
-}
-
-/* 플레이리스트 제목 */
-#book-selected-playlist h2,
-#book-selected-playlist h3 {
-    margin: 0 0 10px;
-
-    color: var(--bp-text);
-    font-size: 20px;
-    font-weight: 800;
-    line-height: 1.45;
-    letter-spacing: -0.7px;
-}
-
-/* 플레이리스트 설명 */
-#book-selected-playlist p {
-    margin: 5px 0;
-
-    color: var(--bp-muted);
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-/* 장르 및 감정 메타 정보 */
-#book-selected-playlist span {
-    color: var(--bp-olive-dark);
-    font-size: 11px;
-    font-weight: 700;
-}
-
-/* ==================================================
-   8. TRACK LIST
-================================================== */
-
-.book-detail-right {
-    padding: 22px;
-
-    background: #F5F2EB;
-    border: 1px solid var(--bp-line);
-    border-radius: 4px;
-}
-
-.book-detail-right h2 {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    margin: 0 0 20px;
-    padding-bottom: 15px;
-
-    color: var(--bp-text);
-    border-bottom: 2px solid var(--bp-text);
-
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-}
-
-.book-detail-right h2::after {
-    content: "TRACK LIST";
-    color: var(--bp-olive);
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-}
-
-#trackMsg {
-    margin: 0 0 12px;
-    color: var(--bp-muted);
-    font-size: 11px;
-}
-
-/* 수록곡 목록 */
-#trackList {
-    padding: 0;
+/* 03 / MOOD - 공통 블록의 위쪽 */
+.mood-section {
+    grid-row: 3;
+    background: #eae4da;
+    border: 1px solid #D9D1C5;
+    border-bottom: none;
+    border-radius: 13px 13px 0 0;
     margin: 0;
-
-    list-style: none;
+    padding: 28px 32px;
 }
 
-/* 개별 곡 */
-#trackList > li {
+/* 04 / GENRE - 공통 블록의 아래쪽 */
+.playlist-section {
+    grid-row: 4;
     position: relative;
-    display: flex;
-    align-items: center;
-    gap: 13px;
-
-    min-height: 65px;
-    padding: 12px 10px;
-
-    border-bottom: 1px solid #DED8CD;
-
-    transition:
-            background var(--bp-transition),
-            padding var(--bp-transition);
-}
-
-#trackList > li:hover {
-    padding-left: 15px;
-    background: #EAEADF;
-}
-
-/* 곡 제목 */
-#trackList > li strong {
-    display: block;
-    margin-bottom: 4px;
-
-    color: var(--bp-text);
-    font-size: 13px;
-    font-weight: 700;
-}
-
-/* 아티스트 */
-#trackList > li span {
-    color: var(--bp-muted);
-    font-size: 11px;
-}
-
-/* 곡 번호 */
-#trackList > li::before {
-    counter-increment: track-number;
-    content: counter(track-number, decimal-leading-zero);
-
-    flex-shrink: 0;
-
-    color: var(--bp-olive);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-}
-
-#trackList {
-    counter-reset: track-number;
-}
-
-/* ==================================================
-   9. RESPONSIVE
-================================================== */
-
-@media (max-width: 900px) {
-    .book-detail-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .mood-options {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 600px) {
-    .mood-example {
-        padding: 21px 18px;
-    }
-
-    #playlistList {
-        grid-template-columns: 1fr;
-    }
-
-    #book-playlist-detail {
-        padding: 15px;
-    }
-
-    .book-detail-right {
-        padding: 17px;
-    }
-
-    #book-selected-playlist h2,
-    #book-selected-playlist h3 {
-        font-size: 17px;
-    }
-}
-
-/* =========================================
-   03 / MOOD - COMPACT REFINEMENT
-========================================= */
-
-/* MOOD 영역 전체 간격 */
-.mood-section {
-    padding-top: 25px;
-    padding-bottom: 25px;
-}
-
-/* 감정 추천 영역 */
-.mood-example {
-    margin-top: 16px;
-    padding: 19px 23px;
-
-    border-radius: 10px;
-    border-top: 3px solid #85030E;
-}
-
-/* AI 추천 라벨 */
-.mood-example .sub-label {
-    margin-bottom: 12px;
-    color: #85030E;
-}
-
-/* AI 아이콘 */
-.mood-example .sub-label::before {
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    background: #85030E;
-}
-
-/* 감정 태그 */
-#moodResult {
-    gap: 8px;
-}
-
-#moodResult > * {
-    min-height: 32px;
-    padding: 6px 14px;
-
-    border-radius: 7px;
-    background: #E9EADF;
-    color: #515B38;
-}
-
-/* 감정 선택 영역 */
-.mood-custom {
-    margin-top: 19px;
-    padding-top: 17px;
-}
-
-.mood-custom h3 {
-    margin-bottom: 12px;
-    font-size: 14px;
-}
-
-/* 추천 버튼 3개 */
-.mood-options {
-    gap: 9px;
-}
-
-.mood-option {
-    min-height: 68px;
-    padding: 11px 15px;
-    gap: 4px;
-
-    border-radius: 9px;
-    background: #F5F1E9;
+    background: #eae4da;
     border: 1px solid #D9D1C5;
+    border-top: none;
+    border-radius: 0 0 13px 13px;
+    margin-top: -42px;
+    padding: 28px 32px;
 }
 
-/* 번호 */
-.mood-option small {
-    font-size: 9px;
-    letter-spacing: 1.2px;
+/* 가운데 연한 회색 구분선 */
+.playlist-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 32px;
+    right: 32px;
+    height: 1px;
+    background: #D5CEC3;
 }
 
-/* 버튼 이름 */
-.mood-option strong {
-    font-size: 11px;
+.mood-section .section-heading,
+.playlist-section .section-heading {
+    margin-bottom: 18px;
 }
 
-/* 설명 */
-.mood-option em {
-    font-size: 10px;
+.mood-section .section-label,
+.playlist-section .section-label {
+    color: #E9A18F;
 }
 
-/* Hover: 버건디 테두리 + 살짝 상승 */
-.mood-option:hover {
-    background: #F3E8E5;
-    border-color: #AB0412;
-    color: #85030E;
-
-    transform: translateY(-3px);
-    box-shadow: 0 6px 13px rgba(133, 3, 14, 0.10);
-}
-
-/* 선택 상태 */
-.mood-option.active {
-    background: #85030E;
-    border-color: #85030E;
-
-    transform: translateY(-2px);
-    box-shadow: 0 5px 13px rgba(133, 3, 14, 0.2);
-}
-
-.mood-option.active small,
-.mood-option.active strong,
-.mood-option.active em {
-    color: #fff;
-}
-
-
-/* =========================================
-   PLAYLIST LIST - ROUNDED & INTERACTIVE
-========================================= */
-
-#book-playlist-list-view {
-    margin-top: 20px;
-}
-
-#playlistList {
-    gap: 12px;
-}
-
-/* 플레이리스트 카드 */
-#playlistList > li {
-    min-height: 100px;
-    padding: 17px 20px;
-
-    border-radius: 10px;
-    border: 1px solid #D9D1C5;
-    border-left: 3px solid transparent;
-
-    background: #F8F6F0;
-
-    transition:
-            transform 0.28s ease,
-            box-shadow 0.28s ease,
-            border-color 0.28s ease,
-            background 0.28s ease;
-}
-
-/* Hover: 살짝 확대 + 그림자 */
-#playlistList > li:hover {
-    transform: translateY(-4px) scale(1.01);
-
-    background: #F1F0E7;
-    border-color: #6B754B;
-    border-left-color: #AB0412;
-
-    box-shadow: 0 9px 20px rgba(50, 48, 35, 0.12);
-}
-
-/* 선택된 플레이리스트 */
-#playlistList > li.active,
-#playlistList > li.selected,
-#playlistList > li[aria-selected="true"],
-#playlistList > li[data-selected="true"] {
-    background: #E9EADF;
-    border: 1px solid #6B754B;
-    border-left: 4px solid #85030E;
-
-    box-shadow: 0 5px 15px rgba(107, 117, 75, 0.14);
-}
-
-/* 카드 제목 */
-#playlistList > li strong,
-#playlistList > li h3 {
-    font-size: 15px;
-    transition: color 0.25s ease;
-}
-
-#playlistList > li:hover strong,
-#playlistList > li:hover h3 {
-    color: #85030E;
-}
-
-/* 카드 위쪽 PLAYLIST 라벨 */
-#playlistList > li::before {
-    color: #85030E;
-    font-size: 9px;
-}
-
-
-/* =========================================
-   PLAYLIST DETAIL
-========================================= */
-
-#book-playlist-detail {
-    padding: 22px;
-    border-radius: 10px;
-    background: #F8F6F0;
-}
-
-/* 목록으로 돌아가기 */
-#book-back-to-playlists {
-    border-radius: 6px;
-    padding: 9px 13px;
-
-    background: #F1EEE6;
-    border: 1px solid #D9D1C5;
-
-    transition: all 0.25s ease;
-}
-
-#book-back-to-playlists:hover {
-    background: #85030E;
-    color: white;
-    border-color: #85030E;
-
-    transform: translateX(-3px);
-}
-
-
-/* =========================================
-   VIDEO + PLAYLIST INFORMATION
-========================================= */
-
-.book-album-frame {
-    border-radius: 10px;
-    transition: box-shadow 0.3s ease;
-}
-
-.book-album-frame:hover {
-    box-shadow: 0 12px 28px rgba(133, 3, 14, 0.13);
-}
-
-#book-selected-playlist {
-    margin-top: 14px;
-    padding: 18px 20px;
-
-    border-radius: 9px;
-    border-left: 4px solid #85030E;
-
-    background: #F1EEE6;
-}
-
-/* 플레이리스트 제목 */
-#book-selected-playlist h2,
-#book-selected-playlist h3 {
-    font-size: 19px;
-    color: #292A25;
-}
-
-/* 장르 등 정보 */
-#book-selected-playlist span {
-    color: #85030E;
-}
-
-
-/* =========================================
-   TRACK LIST
-========================================= */
-
-.book-detail-right {
-    padding: 19px;
-    border-radius: 10px;
-    background: #F5F1E9;
-}
-
-.book-detail-right h2 {
-    border-bottom-color: #85030E;
-}
-
-#trackList > li {
-    border-radius: 6px;
-    margin-bottom: 3px;
-
-    transition:
-            background 0.23s ease,
-            transform 0.23s ease,
-            padding 0.23s ease;
-}
-
-/* 곡에 마우스를 올리면 */
-#trackList > li:hover {
-    background: #E9EADF;
-    transform: translateX(4px);
-    padding-left: 14px;
-}
-
-/* 곡 번호 */
-#trackList > li::before {
-    color: #85030E;
-}
-
-/* ==================================================
-   03 / MOOD — COMPLETE REDESIGN
-   Deep Brown × Burgundy × Olive
-================================================== */
-
-.mood-section {
-    padding: 24px 30px !important;
-    margin-top: 0;
-
-    background:
-            radial-gradient(
-                    ellipse at 90% 0%,
-                    rgba(107, 87, 75, 0.20),
-                    transparent 55%
-            ),
-            linear-gradient(
-                    145deg,
-                    #302722 0%,
-                    #25201E 65%,
-                    #352426 100%
-            ) !important;
-
-    border: 1px solid rgba(235, 222, 210, 0.13);
-    border-radius: 13px;
-
-    box-shadow:
-            0 12px 30px rgba(35, 25, 22, 0.14),
-            inset 0 1px 0 rgba(255,255,255,0.035);
-}
-
-/* =========================================
-   SECTION HEADING
-========================================= */
-
-.mood-section .section-heading {
-    margin-bottom: 15px !important;
-}
-
-.mood-section .section-label {
-    display: inline-block;
-    margin-bottom: 7px;
-
-    color: #C18D82;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-.mood-section .section-heading h2 {
-    margin: 0 0 5px;
-
-    color: #F4EEE7;
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: -0.7px;
-}
-
-.mood-section .section-description {
-    margin: 0;
-
-    color: #B8AAA0;
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-/* =========================================
-   AI MOOD RECOMMENDATION
-========================================= */
-
-.mood-section .mood-example {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 13px;
-
-    margin: 0 !important;
-    padding: 13px 17px;
-
-    background:
-            linear-gradient(
-                    110deg,
-                    rgba(107, 87, 75, 0.50),
-                    rgba(58, 42, 39, 0.65)
-            );
-
-    border: 1px solid rgba(194, 153, 137, 0.22);
-    border-left: 3px solid #AB0412;
-    border-radius: 8px;
-
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.035);
-}
-
-/* AI RECOMMENDATION LABEL */
-.mood-section .mood-example .sub-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-
-    margin: 0 !important;
-
-    color: #E5C9BD;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.2px;
-    white-space: nowrap;
-}
-
-.mood-section .mood-example .sub-label::before {
-    content: "AI";
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 23px;
-    height: 21px;
-
-    background: #85030E;
-    color: #fff;
-
-    border-radius: 4px;
-    font-size: 9px;
-    letter-spacing: 0;
-}
-
-/* 감정 태그 */
-.mood-section #moodResult {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 7px;
-
-    min-height: 27px;
-    flex: 1;
-}
-
-.mood-section #moodResult > * {
-    display: inline-flex;
-    align-items: center;
-
-    min-height: 27px;
-    padding: 4px 11px;
-
-    background: rgba(107, 117, 75, 0.23);
-    border: 1px solid rgba(151, 165, 113, 0.32);
-    border-radius: 5px;
-
-    color: #DCE0CF;
-    font-size: 11px;
-    font-weight: 600;
-
-    transition: all 0.2s ease;
-}
-
-.mood-section #moodResult > *:hover {
-    background: #6B754B;
-    border-color: #8D9A68;
-    color: white;
-    transform: translateY(-2px);
-}
-
-/* =========================================
-   MOOD ALTERNATIVE SELECTOR
-========================================= */
-
-.mood-section .mood-custom {
-    margin-top: 16px !important;
-    padding-top: 13px !important;
-
-    border-top: 1px solid rgba(235, 222, 210, 0.13);
-}
-
-.mood-section .mood-custom h3 {
-    margin: 0 0 9px !important;
-
-    color: #D7C9BE;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1px;
-}
-
-/* 버튼 전체 */
-.mood-section .mood-options {
-    display: flex;
-    align-items: stretch;
-    gap: 7px;
-
-    width: 100%;
-}
-
-/* 각 추천 버튼 — 확실히 작게 */
-.mood-section .mood-option {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 8px;
-
-    flex: 0 1 auto;
-    min-width: 0;
-    min-height: 36px !important;
-    height: 36px;
-
-    padding: 0 12px !important;
-
-    background: rgba(255,255,255,0.045);
-    border: 1px solid rgba(235, 222, 210, 0.16);
-    border-radius: 5px;
-
-    color: #C8B9AE;
-    cursor: pointer;
-
-    transition:
-            background 0.22s ease,
-            border-color 0.22s ease,
-            color 0.22s ease,
-            transform 0.22s ease,
-            box-shadow 0.22s ease;
-}
-
-/* 버튼 번호 */
-.mood-section .mood-option small {
-    color: #A78B7D;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-}
-
-/* 버튼 이름 */
-.mood-section .mood-option strong {
-    color: inherit;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-}
-
-/* 버튼 설명 */
-.mood-section .mood-option em {
-    display: none;
-}
-
-/* hover */
-.mood-section .mood-option:hover {
-    background: rgba(107, 87, 75, 0.48);
-    border-color: #8B6D5C;
-    color: #F5EDE5;
-
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.17);
-}
-
-/* 선택된 버튼 */
-.mood-section .mood-option.active {
-    background:
-            linear-gradient(
-                    110deg,
-                    #85030E,
-                    #AB0412
-            );
-
-    border-color: #B52B35;
-    color: #fff;
-
-    box-shadow:
-            0 3px 12px rgba(133, 3, 14, 0.25),
-            inset 0 1px 0 rgba(255,255,255,0.12);
-
-    transform: translateY(-1px);
-}
-
-.mood-section .mood-option.active small,
-.mood-section .mood-option.active strong {
-    color: #fff;
-}
-
-/* =========================================
-   RESPONSIVE
-========================================= */
-
-@media (max-width: 600px) {
-    .mood-section {
-        padding: 20px 16px !important;
-    }
-
-    .mood-section .mood-example {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .mood-section .mood-options {
-        flex-wrap: wrap;
-    }
-
-    .mood-section .mood-option {
-        flex: 1 1 auto;
-    }
-}
-
-/* =========================================
-   03 / MOOD - FINAL REFINEMENT
-   Cream + Deep Brown + Burgundy
-========================================= */
-
-/* 1. MOOD 섹션
-   다른 result-section과 동일한 배경 유지 */
-.mood-section {
-    background: var(--card-light) !important;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-
-    padding: 28px 32px !important;
-
-    box-shadow: 0 4px 15px rgba(48, 39, 34, 0.045);
-}
-
-/* 섹션 제목 */
-.mood-section .section-heading {
-    margin-bottom: 18px !important;
-}
-
-.mood-section .section-label {
-    color: #6B574B;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.7px;
-}
-
-.mood-section .section-heading h2 {
+.mood-section .section-heading h2,
+.playlist-section .section-heading h2 {
     color: var(--dark);
     font-size: 21px;
     margin: 7px 0;
 }
 
-.mood-section .section-description {
+.mood-section .section-description,
+.playlist-section .section-description {
     color: var(--gray);
     font-size: 12px;
     line-height: 1.7;
 }
 
-/* =========================================
-   2. AI MOOD RECOMMENDATION
-========================================= */
+/* =================================
+12. 03 / MOOD 상세 스타일 (02/MODE 톤 통일)
+================================= */
 
-.mood-section .mood-example {
-    display: block !important;
-
-    margin: 0 !important;
-    padding: 17px 20px;
-
-    background: #F0ECE4 !important;
-    border: 1px solid #D9D1C5;
-    border-left: 3px solid #6B574B;
-    border-radius: 8px;
-
-    box-shadow: none;
+/* 감정 분석 중 안내 문구 */
+#moodLoading {
+    display: none;
+    width: 100%;
+    flex-basis: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    margin: 12px 0 0;
+    padding: 10px 0;
+    font-size: 13px;
+    color: #956C62;
 }
 
-/* AI 감정 추천 제목 - 독립된 윗줄 */
+/* AI 감정 추천 영역 */
+.mood-section .mood-example {
+    display: block;
+    margin: 0;
+    padding: 17px 20px;
+    background: #F1ECE3;
+    border: 1px solid #6B574B;
+    border-left: 3px solid #6B574B;
+    border-radius: 8px;
+}
+
 .mood-section .mood-example .sub-label {
-    display: flex !important;
+    display: flex;
     align-items: center;
     gap: 8px;
-
     width: fit-content;
-    margin: 0 0 13px !important;
-
+    margin: 0 0 13px;
     color: #6B574B;
     font-size: 12px;
     font-weight: 800;
@@ -3632,112 +800,97 @@ a {
 
 .mood-section .mood-example .sub-label::before {
     content: "AI";
-
     display: inline-flex;
     justify-content: center;
     align-items: center;
-
     width: 23px;
     height: 21px;
-
     background: #6B574B;
     color: #fff;
-
     border-radius: 4px;
     font-size: 9px;
     letter-spacing: 0;
 }
 
-/* 감정 태그 - 반드시 제목 아래에 배치 */
 .mood-section #moodResult {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-
     width: 100%;
     min-height: 30px;
 }
 
-/* 감정 태그 */
-.mood-section #moodResult > * {
+.mood-section #moodResult:empty {
+    display: none;
+}
+
+.mood-section #moodResult > *,
+.mood-tags .mood-tag {
     display: inline-flex;
     align-items: center;
-
     min-height: 30px;
     padding: 5px 13px;
-
     background: #E5E6DC;
     border: 1px solid #C9CEBB;
     border-radius: 5px;
-
     color: #515B38;
     font-size: 12px;
     font-weight: 700;
-
     transition: all 0.22s ease;
 }
 
-.mood-section #moodResult > *:hover {
+.mood-section #moodResult > *:hover,
+.mood-tags .mood-tag:hover {
     background: #6B754B;
     border-color: #6B754B;
     color: #fff;
-
     transform: translateY(-2px);
 }
 
-/* =========================================
-   3. MOOD ALTERNATIVE BUTTONS
-========================================= */
-
+/* 감정 추천 선택 버튼 영역 */
 .mood-section .mood-custom {
-    margin-top: 19px !important;
-    padding-top: 16px !important;
-
+    margin-top: 19px;
+    padding-top: 16px;
     border-top: 1px solid var(--line);
 }
 
 .mood-section .mood-custom h3 {
-    margin: 0 0 11px !important;
-
+    margin: 0 0 11px;
     color: #6B574B;
     font-size: 13px;
     font-weight: 700;
 }
 
-/* 버튼 가로 배치 */
 .mood-section .mood-options {
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-
     width: 100%;
 }
 
-/* 버튼 크기 대폭 축소 */
 .mood-section .mood-option {
     display: inline-flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
     gap: 7px;
-
     flex: 0 0 auto;
     width: auto;
     min-width: 0;
-    min-height: 34px !important;
+    min-height: 34px;
     height: 34px;
-
-    padding: 0 13px !important;
+    padding: 0 13px;
 
     background: #F5F1E9;
     border: 1px solid #D5CCC0;
     border-radius: 6px;
-
     color: #6B574B;
     cursor: pointer;
-
+    user-select: none;
     transition:
             background 0.22s ease,
             border-color 0.22s ease,
@@ -3746,335 +899,82 @@ a {
             box-shadow 0.22s ease;
 }
 
-/* 버튼 번호 */
 .mood-section .mood-option small {
     color: #8B796D;
     font-size: 9px;
     font-weight: 800;
 }
 
-/* 버튼 이름 */
 .mood-section .mood-option strong {
-    color: inherit;
+    color: #292A25;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.4px;
 }
 
-/* 버튼 설명은 숨겨서 크기 줄이기 */
 .mood-section .mood-option em {
-    display: none !important;
+    display: none;
 }
 
-/* Hover */
-.mood-section .mood-option:hover {
+/* 일반 버튼 호버: 웜 브라운 */
+.mood-section .mood-option:not(.active):hover {
     background: #6B574B;
     border-color: #6B574B;
-    color: #fff;
-
-    transform: translateY(-2px);
-
-    box-shadow: 0 4px 10px rgba(107, 87, 75, 0.18);
-}
-
-.mood-section .mood-option:hover small,
-.mood-section .mood-option:hover strong {
-    color: #fff;
-}
-
-/* 선택된 버튼 */
-.mood-section .mood-option.active {
-    background: #85030E;
-    border-color: #85030E;
-    color: #fff;
-
-    box-shadow: 0 3px 10px rgba(133, 3, 14, 0.18);
-}
-
-.mood-section .mood-option.active small,
-.mood-section .mood-option.active strong {
-    color: #fff;
-}
-
-.mood-section .mood-option.active:hover {
-    background: #AB0412;
-    border-color: #AB0412;
-}
-
-/* =========================================
-   4. SMALL SCREEN
-========================================= */
-
-@media (max-width: 600px) {
-    .mood-section {
-        padding: 22px 17px !important;
-    }
-
-    .mood-section .mood-example {
-        padding: 15px;
-    }
-
-    .mood-section .mood-options {
-        gap: 6px;
-    }
-
-    .mood-section .mood-option {
-        padding: 0 10px !important;
-    }
-}
-
-/* =========================================
-   MOOD COLOR & HOVER FINAL FIX
-========================================= */
-
-/* 03 / MOOD 전체 */
-.mood-section {
-    background: #eae4da !important;
-}
-
-/* AI 감정 추천 영역 */
-.mood-section .mood-example {
-    background: #F1ECE3 !important;
-    border: 1px solid #6B574B !important;
-    border-left: 3px solid #6B574B !important;
-    border-radius: 8px;
-}
-
-/* AI 추천 제목 */
-.mood-section .mood-example .sub-label {
-    color: #6B574B !important;
-}
-
-.mood-section .mood-example .sub-label::before {
-    background: #6B574B !important;
-    color: #FFFFFF !important;
-}
-
-/* 감정 태그 - 기존 디자인 유지 */
-.mood-section #moodResult > * {
-    transition: all 0.22s ease;
-}
-
-/* 감정 태그 hover - 기존 디자인 유지 */
-
-/* 추천 버튼 기본 - 기존 테두리 유지 */
-.mood-section .mood-option {
-    transition:
-            background 0.22s ease,
-            color 0.22s ease,
-            transform 0.22s ease,
-            box-shadow 0.22s ease;
-}
-
-/* 일반 버튼 hover */
-.mood-section .mood-option:not(.active):hover {
-    background: #6B574B !important;
-    color: #FFFFFF !important;
-
+    color: #FFFFFF;
     transform: translateY(-2px);
     box-shadow: 0 4px 10px rgba(107, 87, 75, 0.20);
 }
 
-/* 선택된 버튼 */
+.mood-section .mood-option:not(.active):hover small,
+.mood-section .mood-option:not(.active):hover strong {
+    color: #FFFFFF;
+}
+
+/* 선택된 버튼: 02/MODE 버튼 활성 색상(#f6d4bd + #ff9164)과 통일 */
 .mood-section .mood-option.active {
-    background: #85030E !important;
-    color: #FFFFFF !important;
-
-    box-shadow: 0 3px 9px rgba(133, 3, 14, 0.20);
+    background: var(--orange-light, #f6d4bd);
+    border: 1.5px solid var(--orange, #ff9164);
+    color: #20211e;
+    box-shadow: 0 4px 12px rgba(210, 125, 83, 0.16);
 }
 
-/* 선택된 버튼 내부 글자 */
-.mood-section .mood-option.active small,
+.mood-section .mood-option.active small {
+    color: #8B5E46;
+}
+
 .mood-section .mood-option.active strong {
-    color: #FFFFFF !important;
+    color: #20211e;
 }
 
-/* 선택된 버튼 hover */
+/* 선택된 버튼 호버: 갈색 + 02/MODE 오렌지 피치 블렌딩 */
 .mood-section .mood-option.active:hover {
-    background: linear-gradient(
-            120deg,
-            #5C1015 0%,
-            #3F2925 100%
-    ) !important;
-
-    color: #FFFFFF !important;
+    background: linear-gradient(125deg, #9C6F58 0%, #6B574B 100%);
+    border-color: #ff9164;
+    color: #FAF8F3;
     transform: translateY(-2px);
-
-    box-shadow:
-            0 5px 13px rgba(80, 20, 23, 0.28),
-            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    box-shadow: 0 6px 14px rgba(107, 87, 75, 0.25);
 }
 
-.mood-section .mood-option.active:hover small,
+.mood-section .mood-option.active:hover small {
+    color: #f6d4bd;
+}
+
 .mood-section .mood-option.active:hover strong {
-    color: #FFFFFF !important;
+    color: #FFFFFF;
 }
 
+/* =================================
+13. 04 / GENRE — 올리브 셀렉트 & 버건디 광택 스윕 플리
+================================= */
 
-/* =========================================
-   04 / GENRE PLAYLIST HOVER
-========================================= */
-
-/* 기본 플레이리스트 카드 */
-#playlistList > li {
-    transition:
-            background 0.25s ease,
-            border-color 0.25s ease,
-            color 0.25s ease,
-            transform 0.25s ease,
-            box-shadow 0.25s ease;
-}
-
-/* 마우스를 올렸을 때: 버건디 강조 */
-#playlistList > li:hover {
-    background: #85030E !important;
-    border-color: #85030E !important;
-    border-left: 5px solid #E9A18F !important;
-
-    transform: translateY(-3px) scale(1.01);
-
-    box-shadow:
-            0 8px 20px rgba(133, 3, 14, 0.22),
-            inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-/* 카드 제목 */
-#playlistList > li:hover strong,
-#playlistList > li:hover h3 {
-    color: #FFFFFF !important;
-}
-
-/* 카드 설명 */
-#playlistList > li:hover p {
-    color: #F3DCD5 !important;
-}
-
-/* 카드 내부 장르 / 감정 정보 */
-#playlistList > li:hover span {
-    color: #F0C7BB !important;
-}
-
-/* 카드 위 PLAYLIST 라벨 */
-#playlistList > li:hover::before {
-    color: #F0C7BB !important;
-}
-
-/* 이미 선택된 카드 */
-#playlistList > li.active,
-#playlistList > li.selected,
-#playlistList > li[aria-selected="true"],
-#playlistList > li[data-selected="true"] {
-    background: #85030E !important;
-    border-color: #85030E !important;
-    border-left: 5px solid #E9A18F !important;
-
-    box-shadow: 0 5px 16px rgba(133, 3, 14, 0.20);
-}
-
-/* 선택된 카드 내부 글자 */
-#playlistList > li.active strong,
-#playlistList > li.active h3,
-#playlistList > li.selected strong,
-#playlistList > li.selected h3,
-#playlistList > li[aria-selected="true"] strong,
-#playlistList > li[aria-selected="true"] h3,
-#playlistList > li[data-selected="true"] strong,
-#playlistList > li[data-selected="true"] h3 {
-    color: #FFFFFF !important;
-}
-
-/* =========================================
-   03 / MOOD + 04 / GENRE
-   ONE CONNECTED SECTION
-========================================= */
-
-/* 03 / MOOD - 공통 블록의 위쪽 */
-.mood-section {
-    background: #eae4da !important;
-
-    border: 1px solid #D9D1C5 !important;
-    border-bottom: none !important;
-
-    border-radius: 13px 13px 0 0 !important;
-
-    margin: 0 !important;
-    padding: 28px 32px !important;
-
-    box-shadow: none !important;
-}
-
-/* 04 / GENRE - 공통 블록의 아래쪽 */
-.playlist-section {
-    position: relative;
-
-    background: #eae4da !important;
-
-    border: 1px solid #D9D1C5 !important;
-    border-top: none !important;
-
-    border-radius: 0 0 13px 13px !important;
-
-    /* 두 영역 사이의 기존 42px 간격 제거 */
-    margin-top: -42px !important;
-
-    padding: 28px 32px !important;
-
-    box-shadow: none !important;
-}
-
-/* 가운데 연한 회색 구분선 */
-.playlist-section::before {
-    content: "";
-
-    position: absolute;
-    top: 0;
-    left: 32px;
-    right: 32px;
-
-    height: 1px;
-    background: #D5CEC3;
-}
-
-/* 두 섹션의 제목 간격 통일 */
-.mood-section .section-heading,
-.playlist-section .section-heading {
-    margin-bottom: 18px !important;
-}
-
-/* 03 / MOOD, 04 / GENRE 라벨 */
-.mood-section .section-label,
-.playlist-section .section-label {
-    color: #E9A18F !important;
-}
-
-/* 모바일 */
-@media (max-width: 700px) {
-    .mood-section {
-        padding: 22px 17px !important;
-    }
-
-    .playlist-section {
-        margin-top: -28px !important;
-        padding: 22px 17px !important;
-    }
-
-    .playlist-section::before {
-        left: 17px;
-        right: 17px;
-    }
-}
-
-
-/* =========================================
-   04 / GENRE — EDITORIAL & ANALOG REFINEMENT
-========================================= */
-
-/* 1. 장르 셀렉트 박스 고도화 */
+/* 장르 셀렉트 박스 (왼쪽 올리브 포인트 카드 스타일) */
 .playlist-section .genre-area {
+    max-width: 320px;
     margin: 18px 0 22px;
 }
 
 .playlist-section .genre-area label {
+    display: block;
     color: #5E594F;
     font-size: 12px;
     font-weight: 800;
@@ -4085,35 +985,42 @@ a {
 .playlist-section #genreSelect {
     appearance: none;
     -webkit-appearance: none;
-    min-width: 220px;
-    height: 44px;
-    padding: 0 40px 0 16px;
+    width: 100%;
+    min-width: 230px;
+    height: 46px;
+    padding: 0 42px 0 16px;
 
     background-color: #FAF8F3;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23292A25' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23515B38' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 15px center;
 
     color: #292A25;
-    border: 1px solid #C9C1B4;
-    border-radius: 6px;
+    border: 1px solid #D9D1C5;
+    border-left: 4px solid #6B754B;
+    border-radius: 7px;
 
     font-size: 13px;
     font-weight: 700;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 2px 8px rgba(45, 42, 32, 0.04);
     transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
 }
 
 .playlist-section #genreSelect:hover {
     border-color: #6B754B;
+    border-left-color: #515B38;
     background-color: #FFFFFF;
 }
 
 .playlist-section #genreSelect:focus {
-    border-color: #85030E;
-    box-shadow: 0 0 0 3px rgba(133, 3, 14, 0.12);
+    border-color: #6B754B;
+    border-left-color: #515B38;
+    box-shadow: 0 0 0 3px rgba(107, 117, 75, 0.14);
 }
 
-/* 2. 플레이리스트 그리드 레이아웃 */
+/* 플레이리스트 그리드 */
 #book-playlist-list-view {
     margin-top: 24px;
 }
@@ -4135,96 +1042,7 @@ a {
     list-style: none;
 }
 
-/* 3. 플레이리스트 카드 기본 상태 (차분한 에디토리얼 페이퍼 톤) */
-#playlistList > li {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
-
-    min-height: 118px;
-    padding: 20px 24px;
-
-    background: #FAF8F3 !important;
-    border: 1px solid #D5CCC0 !important;
-    border-left: 3px solid #6B754B !important;
-    border-radius: 8px !important;
-
-    color: #292A25 !important;
-    cursor: pointer;
-
-    transition:
-            transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-            background 0.28s ease,
-            border-color 0.28s ease,
-            box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-
-/* 우측 상단 재생 화살표 인디케이터 (호버 시 등장) */
-#playlistList > li::after {
-    content: "LISTEN →";
-    position: absolute;
-    top: 20px;
-    right: 22px;
-
-    color: #F3E8E5;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.4px;
-
-    opacity: 0;
-    transform: translateX(-8px);
-    transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* 상단 PLAYLIST 마이크로 라벨 */
-#playlistList > li::before {
-    content: "PLAYLIST";
-    display: block;
-    margin-bottom: 10px;
-
-    color: #6B754B !important;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.8px;
-    transition: color 0.25s ease, transform 0.25s ease;
-}
-
-/* 카드 내부 텍스트 기본 스타일 및 슬라이드 트랜지션 */
-#playlistList > li strong,
-#playlistList > li h3 {
-    margin: 0 0 6px;
-    color: #292A25 !important;
-    font-size: 16px;
-    font-weight: 800;
-    line-height: 1.45;
-    letter-spacing: -0.4px;
-    transition: color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-#playlistList > li p {
-    margin: 0;
-    color: #77766D !important;
-    font-size: 12.5px;
-    line-height: 1.6;
-    transition: color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-#playlistList > li span {
-    display: inline-block;
-    margin-top: 8px;
-    color: #515B38 !important;
-    font-size: 11px;
-    font-weight: 700;
-    transition: color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* =========================================
-   04 / GENRE — SUBTLE BURGUNDY TINT & GLASS SWEEP
-========================================= */
-
-/* 3. 플레이리스트 카드 기본 상태 */
+/* 플레이리스트 카드 기본 상태 */
 #playlistList > li {
     position: relative;
     display: flex;
@@ -4235,21 +1053,21 @@ a {
     min-height: 116px;
     padding: 20px 24px;
 
-    background: #FAF8F3 !important;
-    border: 1px solid #D9D1C5 !important;
-    border-radius: 8px !important;
+    background: #FAF8F3;
+    border: 1px solid #D9D1C5;
+    border-radius: 8px;
 
-    color: #292A25 !important;
+    color: #292A25;
     cursor: pointer;
 
     transition:
             transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
             background-color 0.25s ease,
             border-color 0.25s ease,
-            box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* 은은한 광택 스윕(Shimmer) 레이어 유지 */
+/* 은은한 광택 스윕(Shimmer) 레이어 */
 #playlistList > li::before {
     content: "";
     position: absolute;
@@ -4257,7 +1075,7 @@ a {
     background: linear-gradient(
             115deg,
             transparent 20%,
-            rgba(255, 255, 255, 0.65) 50%,
+            rgba(255, 255, 255, 0.6) 50%,
             transparent 80%
     );
     transform: translateX(-100%);
@@ -4265,7 +1083,7 @@ a {
     pointer-events: none;
 }
 
-/* 하단 은은한 버건디 프로그레스 바 */
+/* 하단 버건디 프로그레스 바 */
 #playlistList > li::after {
     content: "";
     position: absolute;
@@ -4273,7 +1091,7 @@ a {
     bottom: 0;
     width: 100%;
     height: 3px;
-    background: #85030E;
+    background: #AB0412;
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -4284,7 +1102,7 @@ a {
 #playlistList > li h3 {
     position: relative;
     margin: 0 0 6px;
-    color: #292A25 !important;
+    color: #292A25;
     font-size: 16px;
     font-weight: 800;
     line-height: 1.45;
@@ -4295,7 +1113,7 @@ a {
 #playlistList > li p {
     position: relative;
     margin: 0;
-    color: #77766D !important;
+    color: #77766D;
     font-size: 12.5px;
     line-height: 1.6;
     transition: color 0.25s ease;
@@ -4305,21 +1123,20 @@ a {
     position: relative;
     display: inline-block;
     margin-top: 8px;
-    color: #817D73 !important;
+    color: #817D73;
     font-size: 11px;
     font-weight: 700;
     transition: color 0.25s ease;
 }
 
-/* 4. 호버 상태: 은은한 버건디 틴트(#F3E8E5) + 광택 스윕 */
+/* 호버 상태: 로즈 버건디 틴트 + 광택 스윕 */
 #playlistList > li:hover:not(.active):not(.selected):not([aria-selected="true"]):not([data-selected="true"]) {
-    background: #F3E8E5 !important;
-    border-color: rgba(133, 3, 14, 0.35) !important;
-
+    background: #EAD4D1;
+    border-color: rgba(171, 4, 18, 0.45);
     transform: translateY(-3px);
     box-shadow:
-            0 10px 22px rgba(133, 3, 14, 0.08),
-            0 2px 6px rgba(48, 39, 34, 0.04) !important;
+            0 10px 22px rgba(171, 4, 18, 0.13),
+            0 2px 6px rgba(48, 39, 34, 0.05);
 }
 
 #playlistList > li:hover::before {
@@ -4332,33 +1149,31 @@ a {
 
 #playlistList > li:hover strong,
 #playlistList > li:hover h3 {
-    color: #85030E !important;
+    color: #85030E;
 }
 
 #playlistList > li:hover p {
-    color: #5E5248 !important;
+    color: #4A3331;
 }
 
 #playlistList > li:hover span {
-    color: #85030E !important;
+    color: #AB0412;
 }
 
-/* 클릭 순간 피드백 */
 #playlistList > li:active {
-    transform: translateY(-1px) scale(0.992) !important;
-    transition-duration: 0.1s !important;
+    transform: translateY(-1px) scale(0.992);
+    transition-duration: 0.1s;
 }
 
-/* 5. 선택 완료 상태: 한 톤 더 깊어진 은은한 버건디 틴트(#E8D0C7) */
+/* 선택 완료 상태: 깊이감 있는 버건디 로즈 */
 #playlistList > li.active,
 #playlistList > li.selected,
 #playlistList > li[aria-selected="true"],
 #playlistList > li[data-selected="true"] {
-    background: #E8D0C7 !important;
-    border: 1px solid rgba(133, 3, 14, 0.55) !important;
-
+    background: #DFC0BC;
+    border: 1.5px solid #85030E;
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(133, 3, 14, 0.12) !important;
+    box-shadow: 0 8px 18px rgba(133, 3, 14, 0.16);
 }
 
 #playlistList > li.active::after,
@@ -4377,25 +1192,406 @@ a {
 #playlistList > li[aria-selected="true"] h3,
 #playlistList > li[data-selected="true"] strong,
 #playlistList > li[data-selected="true"] h3 {
-    color: #85030E !important;
+    color: #85030E;
 }
 
 #playlistList > li.active p,
 #playlistList > li.selected p,
 #playlistList > li[aria-selected="true"] p,
 #playlistList > li[data-selected="true"] p {
-    color: #3F2925 !important;
+    color: #382321;
 }
 
 #playlistList > li.active span,
 #playlistList > li.selected span,
 #playlistList > li[aria-selected="true"] span,
 #playlistList > li[data-selected="true"] span {
-    color: #85030E !important;
+    color: #85030E;
 }
 
-/* 키보드 접근성 포커스 */
 #playlistList > li:focus-visible {
-    outline: 2px solid #85030E;
+    outline: 2px solid #AB0412;
     outline-offset: 3px;
+}
+
+.music-playlist-cover {
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+#playlistList > li:hover .music-playlist-cover {
+    transform: scale(1.025);
+    filter: saturate(0.88);
+}
+
+/* =================================
+14. 플레이리스트 상세 화면 & 트랙 리스트
+================================= */
+
+#book-playlist-detail {
+    margin-top: 26px;
+    padding: 22px;
+    background: #F8F6F0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+#book-back-to-playlists {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 25px;
+    padding: 9px 13px;
+    background: #F1EEE6;
+    border: 1px solid #D9D1C5;
+    border-radius: 6px;
+    color: #817D73;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#book-back-to-playlists:hover {
+    background: #85030E;
+    color: white;
+    border-color: #85030E;
+    transform: translateX(-3px);
+}
+
+.book-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.book-detail-left,
+.book-detail-right {
+    min-width: 0;
+    color: var(--text-main);
+}
+
+#book-music-player-area {
+    width: 100%;
+}
+
+.book-album-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #22231F;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(30, 28, 22, 0.13);
+    transition: box-shadow 0.3s ease;
+}
+
+.book-album-frame:hover {
+    box-shadow: 0 12px 28px rgba(133, 3, 14, 0.13);
+}
+
+#book-music-player,
+#book-playlist-cover {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    object-fit: cover;
+}
+
+#book-player-status {
+    min-height: 20px;
+    margin: 10px 0 0;
+    color: #817D73;
+    font-size: 11px;
+}
+
+#book-selected-playlist {
+    margin-top: 14px;
+    padding: 18px 20px;
+    background: #F1EEE6;
+    border: 1px solid var(--line);
+    border-left: 4px solid #85030E;
+    border-radius: 9px;
+}
+
+#book-selected-playlist h2,
+#book-selected-playlist h3 {
+    margin: 0 0 10px;
+    color: #292A25;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.45;
+    letter-spacing: -0.7px;
+}
+
+#book-selected-playlist p {
+    margin: 5px 0;
+    color: #817D73;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#book-selected-playlist span {
+    color: #85030E;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.book-detail-right {
+    padding: 19px;
+    background: #F5F1E9;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.book-detail-right h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 20px;
+    padding-bottom: 15px;
+    color: #292A25;
+    border-bottom: 2px solid #85030E;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.book-detail-right h2::after {
+    content: "TRACK LIST";
+    color: var(--olive);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+#trackMsg {
+    margin: 0 0 12px;
+    color: #817D73;
+    font-size: 11px;
+}
+
+#trackList {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    counter-reset: track-number;
+}
+
+#trackList > li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 65px;
+    padding: 12px 10px;
+    margin-bottom: 3px;
+    border-bottom: 1px solid #DED8CD;
+    border-radius: 6px;
+    font-size: 12px;
+    transition: background 0.23s ease, transform 0.23s ease, padding 0.23s ease;
+}
+
+#trackList > li:hover {
+    background: #E9EADF;
+    transform: translateX(4px);
+    padding-left: 14px;
+}
+
+#trackList > li strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #292A25;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#trackList > li span {
+    color: #817D73;
+    font-size: 11px;
+}
+
+#trackList > li::before {
+    counter-increment: track-number;
+    content: counter(track-number, decimal-leading-zero);
+    flex-shrink: 0;
+    color: #85030E;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* =================================
+15. 도서 검색 결과 & 하단 안내
+================================= */
+
+#searchResult {
+    grid-column: 2;
+    grid-row: 5;
+    width: 100%;
+    min-width: 0;
+}
+
+#searchResult:empty {
+    display: none;
+}
+
+.demo-notice {
+    grid-column: 2;
+    grid-row: 6;
+    color: #a39a8e;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* =================================
+16. 반응형 (태블릿 / 모바일)
+================================= */
+
+@media (max-width: 1000px) {
+    .page-container {
+        width: calc(100% - 60px);
+        grid-template-columns: minmax(260px, 0.42fr) minmax(0, 1fr);
+        column-gap: 24px;
+    }
+
+    .intro-area h1 {
+        font-size: 32px;
+    }
+
+    .recommend-container {
+        padding: 23px 20px;
+    }
+
+    .mode-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .book-detail-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .book-search-result {
+        flex-direction: column;
+    }
+
+    .book-search-result .book-list {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .book-search-result .book-preview {
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    .page-container {
+        width: calc(100% - 32px);
+        margin-top: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .intro-area {
+        width: 100%;
+        padding-top: 0;
+    }
+
+    .intro-area h1 {
+        font-size: 32px;
+    }
+
+    .intro-description {
+        font-size: 14px;
+    }
+
+    .intro-area .music-library-card {
+        margin-top: 24px;
+    }
+
+    .journey {
+        width: 100%;
+        margin-top: 28px;
+        padding: 20px;
+    }
+
+    .recommend-container {
+        width: 100%;
+        padding: 28px 22px;
+        border-radius: 24px;
+    }
+
+    .section-divider {
+        margin: 30px 0 24px;
+    }
+
+    .input-group {
+        margin-top: 20px;
+    }
+
+    .mode-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .search-buttons {
+        flex-direction: column;
+        margin-top: 26px;
+    }
+
+    .search-submit,
+    .search-reset {
+        width: 100%;
+        flex: auto;
+    }
+
+    .mood-section {
+        width: 100%;
+        padding: 22px 17px;
+    }
+
+    .playlist-section {
+        width: 100%;
+        margin-top: -28px;
+        padding: 22px 17px;
+    }
+
+    .playlist-section::before {
+        left: 17px;
+        right: 17px;
+    }
+
+    #playlistList {
+        grid-template-columns: 1fr;
+    }
+
+    #playlistList > li {
+        padding: 18px 20px;
+    }
+
+    #book-playlist-detail {
+        padding: 15px;
+    }
+
+    .book-detail-right {
+        padding: 17px;
+    }
+
+    #book-selected-playlist h2,
+    #book-selected-playlist h3 {
+        font-size: 17px;
+    }
+
+    #searchResult,
+    .demo-notice {
+        width: 100%;
+    }
 }

@@ -78,6 +78,12 @@
 
 	</c:if>
 
+	<!-- 도서로 노래추천 페이지 CSS -->
+	<c:if test="${not empty content and (content.contains('book') or content.contains('Book'))}">
+		<link rel="stylesheet" href="${pageContext.request.contextPath}/css/bookplaylist.css">
+		<link rel="stylesheet" href="${pageContext.request.contextPath}/css/booksearch.css">
+	</c:if>
+
 
 </head>
 
