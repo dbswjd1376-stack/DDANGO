@@ -4,7 +4,7 @@ let currentMoods = [];
 let currentRecommendations = [];
 // 현재 선택한 감정의 한글 이름
 let currentMoodLabel = "";
-
+0
 // 처음 접속했을 때 감정 분석 영역 숨기기
 document.querySelector(".mood-section").style.display = "none";
 
@@ -57,7 +57,7 @@ document.getElementById("bookTitle").addEventListener("input", updateJourney);
 
 
 // 검색 버튼 클릭 시 AJAX 실행 (기존 검색 + 감정 분석)
-document.getElementById("searchForm").addEventListener("submit", function(event) {
+document.getElementById("searchForm").addEventListener("submit", async function(event) {
     console.log("검색 시작 --")
     // 기본 페이지 이동 막기
     event.preventDefault();
@@ -102,16 +102,18 @@ document.getElementById("searchForm").addEventListener("submit", function(event)
     // 3) 챕터별이면 db 저장된 이모션 조합으로 플리 추출
     if (document.getElementById("mode").value == 'chapter') {
         console.log(1111);
-		console.log(mode.value);
+        console.log(mode.value);
 
 
-        fetch(`api/book?mode=chapter&title=${title}`).then(res => res.json()).then((data) => {
-            console.log(data)
-
+        const response = await fetch(`api/book?mode=chapter&title=${title}`)
+        const data = await response.json();
+        data.forEach((chapter) => {
+            console.log(chapter)
+            currentMoods = chapter.emotions.map(function(mood) {
+                return mood.nameEng;
+            });
+            loadPlaylist();
         })
-        loadPlaylist(title);
-
-
 
     } else {
         // 2) 감정 분석
@@ -588,19 +590,33 @@ function loadPlaylist() {
     const detail = document.getElementById("book-playlist-detail");
     const msg = document.getElementById("playlistMsg");
     const list = document.getElementById("playlistList");
-
+    const params = new URLSearchParams({
+        genre: document.getElementById("genreSelect").value
+    });
     const request = ++playlistRequest;
-	if(mode.value != "chapter") {
-	    // 이전 상세 화면 초기화
-    	closeBookPlaylistDetail();
-		
-	}
-	
-	
-	
+    if (mode.value != "chapter") {
+        // 이전 상세 화면 초기화
+        closeBookPlaylistDetail();
 
+
+
+        const params = new URLSearchParams({
+            genre: document.getElementById("genreSelect").value
+        });
+
+        currentMoods.forEach(function(code) {
+            params.append("mood", code);
+        });
+    } else {
+        // mode가 chapter면.
+        console.log("else 진입 ---")
+        params.set("genre", "pop");
+
+        currentMoods.forEach(function(code) {
+            params.append("mood", code);
+        });
+    }
     list.innerHTML = "";
-
     if (currentMoods.length === 0) {
         msg.textContent = "";
         box.style.display = "none";
@@ -612,15 +628,6 @@ function loadPlaylist() {
     detail.hidden = true;
 
     msg.textContent = "저장된 플리를 찾는 중…";
-
-    const params = new URLSearchParams({
-        genre: document.getElementById("genreSelect").value
-    });
-
-    currentMoods.forEach(function(code) {
-        params.append("mood", code);
-    });
-
     const coverQueries = [];
     musicApi("/db-book-playlist", params)
         .then(function(results) {
