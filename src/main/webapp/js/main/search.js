@@ -1,14 +1,14 @@
 const searchEl = document.querySelector("#search");
-const searchResult = document.querySelector("#search-result");
+const mainSearchResult = document.querySelector("#search-result");
 
 
 // 1. 검색창 클릭 시 검색 결과 표시
 
 searchEl.addEventListener("focus", () => {
 
-	if (searchResult.innerHTML.trim() !== "") {
+	if (mainSearchResult.innerHTML.trim() !== "") {
 
-		searchResult.style.display = "block";
+		mainSearchResult.style.display = "block";
 
 	}
 
@@ -21,7 +21,7 @@ document.addEventListener("click", (e) => {
 
 	if (!e.target.closest(".header-search")) {
 
-		searchResult.style.display = "none";
+		mainSearchResult.style.display = "none";
 
 	}
 
@@ -34,7 +34,7 @@ searchEl.addEventListener("keydown", (e) => {
 
 	if (e.key === "Escape") {
 
-		searchResult.style.display = "none";
+		mainSearchResult.style.display = "none";
 
 	}
 
@@ -51,8 +51,8 @@ searchEl.addEventListener("input", (e) => {
 
 	const requestId = ++searchRequestId;
 
-	searchResult.innerHTML = "";
-	searchResult.style.display = "none";
+	mainSearchResult.innerHTML = "";
+	mainSearchResult.style.display = "none";
 
 
 	// 두 글자 이상 입력했을 경우 검색
@@ -79,7 +79,7 @@ searchEl.addEventListener("input", (e) => {
 
 				if (document.activeElement === searchEl) {
 
-					searchResult.style.display = "block";
+					mainSearchResult.style.display = "block";
 
 				}
 
@@ -91,11 +91,11 @@ searchEl.addEventListener("input", (e) => {
 
 				if (requestId !== searchRequestId) return;
 
-				searchResult.textContent = "검색 중 오류가 발생했습니다.";
+				mainSearchResult.textContent = "검색 중 오류가 발생했습니다.";
 
 				if (document.activeElement === searchEl) {
 
-					searchResult.style.display = "block";
+					mainSearchResult.style.display = "block";
 
 				}
 
@@ -110,7 +110,7 @@ searchEl.addEventListener("input", (e) => {
 
 function renderSearchedMusic(data) {
 
-	searchResult.innerHTML = "";
+	mainSearchResult.innerHTML = "";
 
 
 	// 검색 결과가 없는 경우
@@ -122,7 +122,7 @@ function renderSearchedMusic(data) {
 
 		empty.textContent = "검색 결과가 없습니다.";
 
-		searchResult.appendChild(empty);
+		mainSearchResult.appendChild(empty);
 
 		return;
 
@@ -139,7 +139,7 @@ function renderSearchedMusic(data) {
         <span>${data.length} SONGS</span>
     `;
 
-	searchResult.appendChild(heading);
+	mainSearchResult.appendChild(heading);
 
 
 	// 노래 목록 출력
@@ -213,7 +213,7 @@ function renderSearchedMusic(data) {
 
 		item.appendChild(icon);
 
-		searchResult.appendChild(item);
+		mainSearchResult.appendChild(item);
 
 	});
 
