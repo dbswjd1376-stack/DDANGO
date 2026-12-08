@@ -248,22 +248,19 @@
     </section>
 
 
-    <!-- 04 GENRE + PLAYLIST -->
+
+
+    <!-- 04 GENRE -->
     <div id="playlistBox"
-             class="result-section playlist-section"
-             style="display: none;">
+         class="result-section playlist-section"
+         style="display: none;">
 
         <div class="section-heading">
-
             <span class="section-label">04 / GENRE</span>
-
             <h2>어떤 장르로 들을까요?</h2>
-
         </div>
 
-
         <div class="genre-area">
-
             <select id="genreSelect">
                 <option value="pop" selected>팝송</option>
                 <option value="jpop">J-pop</option>
@@ -271,80 +268,101 @@
                 <option value="hiphop">힙합</option>
                 <option value="ballad">발라드</option>
             </select>
-
         </div>
-
 
         <p class="input-notice">
             장르를 변경하면 선택한 감정은 유지하고
             해당 장르의 플리를 다시 검색해요.
         </p>
 
+    </div>
 
+    <!-- 04 GENRE -->
+    <div id="playlistBox"
+         class="result-section playlist-section"
+         style="display: none;">
 
-        <div class="playlist-area">
+        <div class="section-heading">
+            <span class="section-label">04 / GENRE</span>
+            <h2>어떤 장르로 들을까요?</h2>
+        </div>
 
-            <!-- 플레이리스트 목록 화면 -->
-            <div id="book-playlist-list-view">
+        <div class="genre-area">
+            <select id="genreSelect">
+                <option value="pop" selected>팝송</option>
+                <option value="jpop">J-pop</option>
+                <option value="kpop">K-pop</option>
+                <option value="hiphop">힙합</option>
+                <option value="ballad">발라드</option>
+            </select>
+        </div>
 
-                <p id="playlistMsg"></p>
+        <p class="input-notice">
+            장르를 변경하면 선택한 감정은 유지하고
+            해당 장르의 플리를 다시 검색해요.
+        </p>
 
-                <ul id="playlistList"></ul>
-<!-- 챕터별 플레이리스트 영역 -->
-<div id="chapterPlaylistContainer"></div>
-            </div>
+    </div>
 
-            <!-- 플레이리스트 상세 화면 -->
-            <div id="book-playlist-detail" hidden>
+    <!-- 04 카드 밖으로 빠져나온 전체 너비 플레이리스트 결과 영역 -->
+    <section id="bookPlaylistResults"
+             class="book-results-section"
+             aria-live="polite"
+             style="display: none;">
 
-                <!-- 플레이리스트 목록으로 돌아가기 -->
-                <button type="button" id="book-back-to-playlists">
-                    <span class="back-icon" aria-hidden="true"></span>
-                    <span>전체 플레이리스트</span>
-                </button>
-                <div class="book-detail-layout">
+        <!-- 챕터별 추천 모드 출력 영역 -->
+        <div id="chapterPlaylistContainer"></div>
 
-                    <!-- 왼쪽: 유튜브 플레이어 + 플리 정보 -->
-                    <div class="book-detail-left">
+        <!-- 전체 플리 모드: 목록 화면 -->
+        <div id="book-playlist-list-view">
+            <p id="playlistMsg"></p>
+            <ul id="playlistList"></ul>
+        </div>
 
-                        <div id="book-music-player-area">
-                            <div class="book-album-frame">
-                                <img id="book-playlist-cover" alt="" hidden>
-                                <iframe
-                                        id="book-music-player"
-                                        title="YouTube 음악 플레이어"
-                                        allow="autoplay; encrypted-media"
-                                        allowfullscreen
-                                        hidden>
-                                </iframe>
-                            </div>
-                            <p id="book-player-status" role="status"></p>
+        <!-- 플레이리스트 상세 화면 -->
+        <div id="book-playlist-detail" hidden>
 
+            <button type="button" id="book-back-to-playlists">
+                ← 전체 플레이리스트
+            </button>
+
+            <div class="book-detail-layout">
+
+                <!-- 왼쪽: 1:1 정사각형 유튜브 플레이어 + 플리 제목/장르 -->
+                <div class="book-detail-left">
+                    <div id="book-music-player-area">
+                        <div class="book-album-frame">
+                            <img id="book-playlist-cover" alt="" hidden>
+                            <iframe
+                                    id="book-music-player"
+                                    title="YouTube 음악 플레이어"
+                                    allow="autoplay; encrypted-media"
+                                    allowfullscreen
+                                    hidden>
+                            </iframe>
                         </div>
-
-                        <!-- 선택한 플레이리스트 정보 -->
-                        <div id="book-selected-playlist"></div>
-
+                        <p id="book-player-status" role="status"></p>
                     </div>
 
+                    <!-- 선택한 플레이리스트 정보 -->
+                    <div id="book-selected-playlist"></div>
+                </div>
 
-                    <!-- 오른쪽: 수록곡 목록 -->
-                    <div class="book-detail-right">
-
+                <!-- 오른쪽: 수록곡 목록 -->
+                <div class="book-detail-right">
+                    <div class="book-track-heading">
                         <h2>수록곡</h2>
-
-                        <p id="trackMsg"></p>
-
-                        <ul id="trackList"></ul>
-
                     </div>
 
+                    <p id="trackMsg"></p>
+                    <ul id="trackList"></ul>
                 </div>
 
             </div>
+
         </div>
 
-    </div>
+    </section>
 
     <!-- 기존 도서 검색 결과 -->
     <section id="searchResult"></section>
