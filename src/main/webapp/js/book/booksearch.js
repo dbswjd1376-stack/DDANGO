@@ -168,8 +168,6 @@ document.getElementById("searchForm").addEventListener("submit", async function(
 
 
 
-<<<<<<< HEAD
-=======
 
     // 2. 선택한 카카오 도서 정보 가져오기
     const selectedBook = window.selectedKakaoBook || {};
@@ -185,7 +183,6 @@ document.getElementById("searchForm").addEventListener("submit", async function(
 
         // 3) 감정 분석
     loadMood(selectedBookTitle, selectedBookDescription, selectedBookQuote);
->>>>>>> ba011a1ce91247f72d7f2d5188d0c780f8b50a14
 });
 
 
