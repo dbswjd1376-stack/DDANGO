@@ -51,29 +51,25 @@
 
                         <div class="pl-upload-box">
 
-                            <!-- 기존 대표 사진이 있으면 미리보기로 표시 -->
-                            <c:if test="${not empty pl.p_img}">
-
-                                <img class="pl-current-image"
-                                     id="playlistPreview"
+                            <!-- 기존 대표 사진이 있으면 미리보기로 표시 (새 사진 선택 시 즉시 교체) -->
+                            <img class="pl-current-image"
+                                 id="playlistPreview"
+                                 <c:if test="${not empty pl.p_img}">
                                      src="${fn:startsWith(pl.p_img, 'http') ? pl.p_img : '/'.concat(pl.p_img)}"
-                                     alt="<c:out value='${pl.p_name}'/>">
-
-                            </c:if>
-
+                                 </c:if>
+                                 alt="<c:out value='${pl.p_name}'/>"
+                                 <c:if test="${empty pl.p_img}">hidden</c:if>>
 
                             <!-- 기존 대표 이미지가 없는 경우 -->
-                            <c:if test="${empty pl.p_img}">
+                            <div class="pl-upload-record"
+                                 id="defaultRecord"
+                                 <c:if test="${not empty pl.p_img}">hidden</c:if>>
 
-                                <div class="pl-upload-record">
-
-                                    <div class="pl-upload-record-center">
-                                        DDANGO
-                                    </div>
-
+                                <div class="pl-upload-record-center">
+                                    DDANGO
                                 </div>
 
-                            </c:if>
+                            </div>
 
 
                             <strong>플레이리스트 대표 이미지</strong>
@@ -107,6 +103,7 @@
                                    name="pl_name"
                                    value="<c:out value='${pl.p_name}'/>"
                                    placeholder="제목을 입력해주세요"
+                                   maxlength="30"
                                    required>
 
                         </div>
@@ -121,6 +118,7 @@
                             <textarea id="pl_desc"
                                       name="pl_desc"
                                       placeholder="플레이 리스트 설명을 입력해주세요"
+                                      maxlength="100"
                                       required><c:out value="${pl.p_desc}"/></textarea>
 
                         </div>
@@ -153,3 +151,5 @@
     </div>
 
 </section>
+
+<script defer src="${pageContext.request.contextPath}/js/playlist/playlistAdd.js"></script>

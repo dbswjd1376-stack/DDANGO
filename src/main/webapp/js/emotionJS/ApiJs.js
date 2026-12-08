@@ -223,13 +223,10 @@ async function loadStoredPlaylists(selectedMoods, genreCode) {
 
         const coverQueries = [];
         const playlistCount = candidates.length ? 10 : 0;
-        const tracksPerPlaylist = Math.min(20, candidates.length);
         for (let index = 0; index < playlistCount; index++) {
-            const start = Math.floor(index * candidates.length / playlistCount);
-            const rows = Array.from({ length: tracksPerPlaylist }, (_, offset) =>
-                candidates[(start + offset) % candidates.length]
-            );
-            const first = rows[0];
+            const cardTracks = samplePlaylistTracks(candidates);
+            if (!cardTracks.length) continue;
+            const first = cardTracks[0];
             const playlist = displayPlaylist({
                 title: genreCode + " " + (index + 1),
                 firstTrackName: first.name,
@@ -246,20 +243,15 @@ async function loadStoredPlaylists(selectedMoods, genreCode) {
             button.addEventListener("click", () => {
                 closePlaylistDetail();
                 openedCard = button;
-                const shuffledTracks = samplePlaylistTracks(candidates);
-                const firstTrack = shuffledTracks[0];
-                const [cover, ...description] = playlistCardContent({
-                    ...playlist,
-                    firstTrackQuery: firstTrack.artistName + " " + firstTrack.name,
-                    coverUrl: firstTrack.imageUrl
-                });
-                selectedPlaylistCover.replaceChildren(cover);
+                const cardCover = button.querySelector(".music-playlist-cover");
+                const [cover, ...description] = playlistCardContent(playlist);
+                selectedPlaylistCover.replaceChildren(cardCover ? cardCover.cloneNode(true) : cover);
                 selectedPlaylist.replaceChildren(...description);
                 playlists.hidden = true;
                 playlistStatus.hidden = true;
                 playlistDetail.hidden = false;
                 backToPlaylists.focus();
-                showRecommendedTracks(playlist, shuffledTracks);
+                showRecommendedTracks(playlist, cardTracks);
             });
             item.appendChild(button);
             playlists.appendChild(item);

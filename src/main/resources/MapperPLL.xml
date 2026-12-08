@@ -37,9 +37,12 @@
         p.p_name,
         p.p_description as p_desc,
         p.p_date,
-        p.u_id
+        p.u_id,
+        u.u_nickname,
+        (select count(*) from PLAYLIST_LIKE pl where pl.p_id = p.p_id) as like_count
         from PLAYLIST p
         join PLAYLIST_LIKE l on p.p_id = l.p_id
+        left join USERS u on p.u_id = u.u_id
         where l.u_id = #{u_id}
         order by l.pl_id desc
     </select>

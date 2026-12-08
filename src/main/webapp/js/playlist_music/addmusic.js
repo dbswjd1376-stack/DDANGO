@@ -1,5 +1,8 @@
-async function addMusic(btn, playlistId, trackKey) {
-    btn.disabled = true; //중복방지
+async function addMusic(btn) {
+    const playlistId = btn.dataset.playlistId;
+    const trackKey = btn.dataset.trackKey;
+
+    btn.disabled = true; // 중복 방지
 
     try {
         const response = await fetch("/plMApi-c", {
@@ -10,6 +13,13 @@ async function addMusic(btn, playlistId, trackKey) {
                 trackKey: trackKey
             })
         });
+
+        if (response.status === 401) {
+            alert("로그인이 필요합니다.");
+            location.href = "/login";
+            return;
+        }
+
         if (!response.ok) {
             throw new Error("노래 추가 실패 (HTTP " + response.status + ")");
         }

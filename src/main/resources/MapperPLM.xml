@@ -60,4 +60,11 @@
           and p_id in (select p_id from PLAYLIST where u_id = #{u_id})
     </delete>
 
+    <!-- 플레이리스트 삭제할때 본인 플리에 속한 수록곡 전체 삭제 -->
+    <delete id="deleteAllByPlayListId" parameterType="map">
+        delete from PLAYLIST_MUSIC
+        where p_id = #{no}
+        and p_id in (select p_id from PLAYLIST where u_id = #{u_id})
+    </delete>
+
 </mapper>
