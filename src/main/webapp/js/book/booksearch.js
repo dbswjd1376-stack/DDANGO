@@ -107,6 +107,18 @@ document.getElementById("searchForm").addEventListener("submit", async function(
             console.log("검색 오류 : ", error);
         });
     // 3) 챕터별이면 db 저장된 이모션 조합으로 플리 추출
+	// 2. 선택한 카카오 도서 정보 가져오기
+	const selectedBook = window.selectedKakaoBook || {};
+
+	selectedBookTitle = selectedBook.title || title;
+	selectedBookDescription = selectedBook.description || "";
+
+	// 인용문 입력값 가져오기
+	selectedBookQuote = document.getElementById("bookQuote")?.value.trim() || "";
+	// id가 bookQuote인 입력창을 찾아 그 값의 앞뒤 공백을 제거해서 selectedBookQuote에 저장, 입력창이 없거나 값이 비어 있으면 빈 문자열 ""을 저장
+
+	
+	
     if (document.getElementById("mode").value == 'chapter') {
 
         const response = await fetch(
@@ -161,28 +173,19 @@ document.getElementById("searchForm").addEventListener("submit", async function(
         });
     } else {
         // 2) 감정 분석
-        loadMood(title);
+/*        loadMood(title);*/
 
+    // 3) 감정 분석
+    loadMood(selectedBookTitle, selectedBookDescription, selectedBookQuote);
     }
 
 
 
 
 
-    // 2. 선택한 카카오 도서 정보 가져오기
-    const selectedBook = window.selectedKakaoBook || {};
-
-    selectedBookTitle = selectedBook.title || title;
-    selectedBookDescription = selectedBook.description || "";
-
-    // 인용문 입력값 가져오기
-    selectedBookQuote = document.getElementById("bookQuote")?.value.trim() || "";
-    // id가 bookQuote인 입력창을 찾아 그 값의 앞뒤 공백을 제거해서 selectedBookQuote에 저장, 입력창이 없거나 값이 비어 있으면 빈 문자열 ""을 저장
 
 
 
-        // 3) 감정 분석
-    loadMood(selectedBookTitle, selectedBookDescription, selectedBookQuote);
 });
 
 
@@ -223,7 +226,7 @@ function loadMood(title, description, quote) {
 
 
     fetch(base + "/ai/mood?" + params.toString())
-    // ase(서버 기본 주소)에 /ai/mood 경로를 붙이고, 그 뒤에 앞서 만든 params를 쿼리 문자열로 이어 붙여서 GET 요청을 서버로 보냄
+        // ase(서버 기본 주소)에 /ai/mood 경로를 붙이고, 그 뒤에 앞서 만든 params를 쿼리 문자열로 이어 붙여서 GET 요청을 서버로 보냄
 
         .then(function(res) {
             return res.json().then(function(data) {
@@ -541,6 +544,13 @@ function setBookCardCover(cover, urls) {
 
 // 검색한 썸네일 저장
 function rememberBookPlaylistThumbnail(query, thumbnail) {
+
+
+    console.log("[커버 저장] 함수 실행");
+    console.log("[커버 저장] 검색어:", query);
+    console.log("[커버 저장] 썸네일:", thumbnail);
+
+
     if (!thumbnail?.startsWith("https://i.ytimg.com/")) return;
 
     const entries = readBookPlaylistThumbnails()
@@ -556,6 +566,12 @@ function rememberBookPlaylistThumbnail(query, thumbnail) {
         localStorage.setItem(
             bookThumbnailStorageKey,
             JSON.stringify(entries.slice(0, 60))
+        );
+
+        console.log("[커버 저장 성공]");
+        console.log(
+            "저장된 데이터:",
+            localStorage.getItem(bookThumbnailStorageKey)
         );
     } catch (error) {
         // 저장 실패해도 현재 화면의 커버는 표시 가능
@@ -582,64 +598,87 @@ let bookCoverJob = Promise.resolve();
 let bookCoverSearchPausedUntil = 0;
 /*
 function loadMissingBookPlaylistCovers(queries, request) {*/
-function loadMissingBookPlaylistCovers(queries, list) {
-    bookCoverJob = bookCoverJob.then(async function() {
+	function loadMissingBookPlaylistCovers(queries, list, request) {
 
-        let searched = false;
+	    console.log("[커버 검색 시작]");
+	    console.log("[커버 검색 대상]", queries);
 
-        for (const query of new Set(queries)) {
+	    bookCoverJob = bookCoverJob.then(async function() {
 
-            if (
-                request !== playlistRequests.get(list) ||
-                Date.now() < bookCoverSearchPausedUntil
-            ) {
-                return;
-            }
+	        let searched = false;
 
-            if (
-                !query ||
-                readBookPlaylistThumbnails().some(
-                    entry => entry.query === query
-                )
-            ) {
-                continue;
-            }
+	        for (const query of new Set(queries)) {
 
-            if (searched) {
-                await new Promise(resolve => setTimeout(resolve, 1800));
+	            // 해당 챕터 또는 플리 목록의 최신 요청인지 확인
+	            if (
+	                request !== playlistRequests.get(list) ||
+	                Date.now() < bookCoverSearchPausedUntil
+	            ) {
+	                console.log("[커버 검색 중단] 이전 요청");
+	                return;
+	            }
 
-                if (
-                    request !== playlistRequest ||
-                    Date.now() < bookCoverSearchPausedUntil
-                ) {
-                    return;
-                }
-            }
+	            if (
+	                !query ||
+	                readBookPlaylistThumbnails().some(
+	                    entry => entry.query === query
+	                )
+	            ) {
+	                continue;
+	            }
 
-            searched = true;
+	            if (searched) {
+	                await new Promise(resolve =>
+	                    setTimeout(resolve, 1800)
+	                );
 
-            try {
-                const parts = query.split(" ");
-                const artistName = parts.shift();
-                const trackName = parts.join(" ");
+	                if (
+	                    request !== playlistRequests.get(list) ||
+	                    Date.now() < bookCoverSearchPausedUntil
+	                ) {
+	                    return;
+	                }
+	            }
 
-                const result = await searchBookVideo({
-                    artist: { name: artistName },
-                    name: trackName
-                });
+	            searched = true;
 
-                rememberBookPlaylistThumbnail(
-                    query,
-                    result.thumbnail
-                );
+	            try {
 
-            } catch (error) {
-                console.log("커버 이미지 검색 실패:", error);
-            }
-        }
-    });
-}
+	                const parts = query.split(" ");
+	                const artistName = parts.shift();
+	                const trackName = parts.join(" ");
 
+	                console.log("[유튜브 검색 요청]", query);
+
+	                const result = await searchBookVideo({
+	                    artist: { name: artistName },
+	                    name: trackName
+	                });
+
+	                // 검색 도중 새로운 요청이 들어왔는지 재확인
+	                if (
+	                    request !== playlistRequests.get(list)
+	                ) {
+	                    return;
+	                }
+
+	                console.log("[유튜브 검색 결과]", result);
+
+	                rememberBookPlaylistThumbnail(
+	                    query,
+	                    result.thumbnail
+	                );
+
+	            } catch (error) {
+	                console.error(
+	                    "[커버 이미지 검색 실패]",
+	                    query,
+	                    error
+	                );
+	            }
+	        }
+	    });
+	}
 
 
 
@@ -784,13 +823,16 @@ function loadPlaylist(options = {}) {
             msg.textContent = results.length
                 ? "플리를 선택해 주세요."
                 : "이 감정과 장르 조합으로 저장된 플리가 없어요.";
-
+				loadMissingBookPlaylistCovers(
+				    coverQueries,
+				    list,
+				    request
+				);
         })
         .catch(function(error) {
 
             if (request !== playlistRequests.get(list)) return;
 
-            loadMissingBookPlaylistCovers(coverQueries, list);
 
             msg.textContent = error.message;
 
