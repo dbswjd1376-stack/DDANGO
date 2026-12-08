@@ -214,13 +214,11 @@
 			<!-- 하단 : 이용약관 및 개인정보처리방침 -->
 			<div class="dd-footer-bottom">
 
-				<button type="button" class="dd-footer-link" onclick="">
-					이용약관</button>
+				<a class="dd-footer-link" href="${pageContext.request.contextPath}/terms-of-service">이용약관</a>
 
 				<span class="dd-footer-line"></span>
 
-				<button type="button" class="dd-footer-link privacy" onclick="">
-					개인정보처리방침</button>
+				<a class="dd-footer-link privacy" href="${pageContext.request.contextPath}/privacy-policy">개인정보처리방침</a>
 
 				<span class="dd-footer-line"></span> <span
 					class="dd-footer-copyright"> © 2026 DDANGO. All rights

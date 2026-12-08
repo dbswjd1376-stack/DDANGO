@@ -1,0 +1,30 @@
+.dd-terms {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: clamp(28px, 6vw, 72px) clamp(16px, 4vw, 36px);
+    color: #20221e;
+    overflow-wrap: anywhere;
+}
+.dd-terms-header {
+    padding: clamp(22px, 5vw, 48px);
+    border: 2px solid #20221e;
+    background: linear-gradient(135deg, #462327, #291c20);
+    color: #fff5e8;
+}
+.dd-terms-header h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 52px); }
+.dd-terms-header p { margin: 0; color: #f4ddd3; }
+.dd-terms-body {
+    margin-top: 16px;
+    padding: clamp(18px, 4vw, 36px);
+    border: 1px solid #d4ccc0;
+    background: #fffdf7;
+    line-height: 1.75;
+    word-break: keep-all;
+}
+.dd-terms-body section + section { border-top: 1px solid #d4ccc0; margin-top: 24px; padding-top: 22px; }
+.dd-terms-body h2 { margin: 0 0 8px; font-size: 1.15rem; color: #8f1020; }
+.dd-terms-body p { margin: 0; }
+.dd-terms-body ol { margin: 0; padding-inline-start: 1.45em; }
+.dd-terms-body li + li { margin-top: 6px; }
+.dd-terms-body a { color: #8f1020; text-decoration: underline; text-underline-offset: .2em; }
+.dd-terms-body a:focus-visible { outline: 2px solid #8f1020; outline-offset: 3px; }
