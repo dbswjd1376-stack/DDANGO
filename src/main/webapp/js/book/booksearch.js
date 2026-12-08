@@ -4,7 +4,7 @@ let currentMoods = [];
 let currentRecommendations = [];
 // 현재 선택한 감정의 한글 이름
 let currentMoodLabel = "";
-0
+let chapterData = [];
 // 처음 접속했을 때 감정 분석 영역 숨기기
 document.querySelector(".mood-section").style.display = "none";
 
@@ -100,53 +100,59 @@ document.getElementById("searchForm").addEventListener("submit", async function(
             console.log("검색 오류 : ", error);
         });
     // 3) 챕터별이면 db 저장된 이모션 조합으로 플리 추출
-	if (document.getElementById("mode").value == 'chapter') {
+    if (document.getElementById("mode").value == 'chapter') {
 
-	    const response = await fetch(
-	        `api/book?mode=chapter&title=${encodeURIComponent(title)}`
-	    );
+        const response = await fetch(
+            `api/book?mode=chapter&title=${encodeURIComponent(title)}`
+        );
 
-	    const chapters = await response.json();
+        const chapters = await response.json();
 
-	    const container = document.getElementById("chapterPlaylistContainer");
+        const container = document.getElementById("chapterPlaylistContainer");
 
-	    container.innerHTML = "";
+        container.innerHTML = "";
 
-	    document.getElementById("playlistBox").style.display = "block";
+        document.getElementById("playlistBox").style.display = "block";
 
-	    chapters.forEach((chapter, index) => {
-			
-			console.log(chapter)
-	        const moods = chapter.emotions.map(mood => mood.nameEng);
-			
-	        // 챕터별 독립 영역 생성
-	        const chapterSection = document.createElement("section");
-	        chapterSection.className = "chapter-playlist-section";
+        // 챕터별 데이터 저장
+        chapterData = chapters.map(chapter => ({
+            title: chapter.bcTitle,
+            moods: chapter.emotions.map(mood => mood.nameEng)
+        }));
 
-	        const heading = document.createElement("h3");
-	        heading.textContent = chapter.bcTitle || `Chapter ${index + 1}`;
+        chapters.forEach((chapter, index) => {
 
-	        const msg = document.createElement("p");
-	        msg.className = "chapter-playlist-msg";
+            console.log(chapter)
+            const moods = chapter.emotions.map(mood => mood.nameEng);
 
-	        const list = document.createElement("ul");
-	        list.className = "chapter-playlist-list";
+            // 챕터별 독립 영역 생성
+            const chapterSection = document.createElement("section");
+            chapterSection.className = "chapter-playlist-section";
 
-	        chapterSection.appendChild(heading);
-	        chapterSection.appendChild(msg);
-	        chapterSection.appendChild(list);
+            const heading = document.createElement("h3");
+            heading.textContent = chapter.bcTitle || `Chapter ${index + 1}`;
 
-	        container.appendChild(chapterSection);
+            const msg = document.createElement("p");
+            msg.className = "chapter-playlist-msg";
 
-	        // 챕터별로 각각 플레이리스트 호출
-	        loadPlaylist({
-	            moods: moods,
-	            targetList: list,
-	            targetMsg: msg
-	        });
+            const list = document.createElement("ul");
+            list.className = "chapter-playlist-list";
 
-	    });
-	} else {
+            chapterSection.appendChild(heading);
+            chapterSection.appendChild(msg);
+            chapterSection.appendChild(list);
+
+            container.appendChild(chapterSection);
+
+            // 챕터별로 각각 플레이리스트 호출
+            loadPlaylist({
+                moods: moods,
+                targetList: list,
+                targetMsg: msg
+            });
+
+        });
+    } else {
         // 2) 감정 분석
         loadMood(title);
 
@@ -525,8 +531,11 @@ function rememberBookPlaylistThumbnail(query, thumbnail) {
         // 저장 실패해도 현재 화면의 커버는 표시 가능
     }
 
-    document.querySelectorAll(
+    /*document.querySelectorAll(
         "#playlistList .music-playlist-cover[data-track-query]"
+    ).forEach(cover => {*/
+    document.querySelectorAll(
+        ".music-playlist-cover[data-track-query]"
     ).forEach(cover => {
         if (cover.dataset.trackQuery === query) {
             setBookCardCover(
@@ -535,13 +544,15 @@ function rememberBookPlaylistThumbnail(query, thumbnail) {
             );
         }
     });
+
 }
 
 // 커버가 없는 플레이리스트의 유튜브 썸네일 검색
 let bookCoverJob = Promise.resolve();
 let bookCoverSearchPausedUntil = 0;
-
-function loadMissingBookPlaylistCovers(queries, request) {
+/*
+function loadMissingBookPlaylistCovers(queries, request) {*/
+function loadMissingBookPlaylistCovers(queries, list) {
     bookCoverJob = bookCoverJob.then(async function() {
 
         let searched = false;
@@ -549,7 +560,7 @@ function loadMissingBookPlaylistCovers(queries, request) {
         for (const query of new Set(queries)) {
 
             if (
-                request !== playlistRequest ||
+                request !== playlistRequests.get(list) ||
                 Date.now() < bookCoverSearchPausedUntil
             ) {
                 return;
@@ -749,7 +760,7 @@ function loadPlaylist(options = {}) {
 
             if (request !== playlistRequests.get(list)) return;
 
-            loadMissingBookPlaylistCovers(coverQueries, request);
+            loadMissingBookPlaylistCovers(coverQueries, list);
 
             msg.textContent = error.message;
 
@@ -1096,14 +1107,38 @@ async function playBookTrack(songs, index) {
 
 
 
-
 // 장르를 변경하면 같은 감정으로 플리 다시 검색
 const genreSelect = document.getElementById("genreSelect");
 
-if (genreSelect) {
+/*if (genreSelect) {
     genreSelect.addEventListener("change", loadPlaylist);
 }
+*/
+genreSelect.addEventListener("change", function() {
 
+    if (mode.value === "chapter") {
+
+        document.querySelectorAll(".chapter-playlist-section")
+            .forEach((section, index) => {
+
+                const chapter = chapterData[index];
+
+                const list = section.querySelector(".chapter-playlist-list");
+                const msg = section.querySelector(".chapter-playlist-msg");
+
+                loadPlaylist({
+                    moods: chapter.moods,
+                    targetList: list,
+                    targetMsg: msg
+                });
+
+            });
+
+    } else {
+        loadPlaylist();
+    }
+
+});
 
 // 초기화 버튼 클릭 시 실행
 function resetSearch() {
