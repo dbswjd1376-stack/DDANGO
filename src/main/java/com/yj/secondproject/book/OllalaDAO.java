@@ -297,12 +297,28 @@ public class OllalaDAO {
     public List<List<MoodDTO>> extractRecommendations(String fileName)
             throws Exception {
 
+
+        // 기존 DB 등록 도서는 resources 파일을 읽어서 분석
         String text = readResource(fileName).trim();
 
-        if (text.length() > 5000) {
-            text = text.substring(0, 5000);
+        return extractRecommendationsFromText(text);
         }
 
+
+        // [5-5] 소개글 등 전달받은 문자열을 직접 분석
+        public List<List<MoodDTO>> extractRecommendationsFromText(String text)
+                throws Exception {
+
+        if(text == null || text.isEmpty()) {
+            throw new IllegalArgumentException("분석할 도서 소개글이 없습니다.");
+        }
+
+        text = text.trim();
+//             trim: 문자열 앞뒤에 있는 불필요한 공백과 줄바꿈을 제거
+
+            if (text.length() > 5000) {
+            text = text.substring(0, 5000);
+        }
         Map<String, MoodDTO> moods = loadMoods();
 
         String content = callRecommendationModel(text, moods);
@@ -404,5 +420,6 @@ public class OllalaDAO {
 
         return results;
     }
+
 
 }
