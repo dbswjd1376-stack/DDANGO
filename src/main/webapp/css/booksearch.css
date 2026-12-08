@@ -1,28 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
 
 /* =================================
-1. 기본 설정
+1. 기본 설정 (.page-container 내부 전용)
 ================================= */
-
-/* 기존 * { margin: 0; padding: 0; } 대신 아래처럼 수정 */
-.page-container,
-.page-container * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-.page-container button,
-.page-container input,
-.page-container textarea,
-.page-container select {
-    font: inherit;
-}
-
-.page-container a {
-    color: inherit;
-    text-decoration: none;
-}
 
 :root {
     --background: #f3f0e8;
@@ -48,26 +28,39 @@
     --transition: 0.22s ease;
 }
 
-body {
-    background: var(--background);
-    color: var(--dark);
-    font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
-    line-height: 1.6;
+.page-container,
+.page-container * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
+.page-container button,
+.page-container input,
+.page-container textarea,
+.page-container select {
+    font: inherit;
+}
+
+.page-container a {
+    color: inherit;
+    text-decoration: none;
+}
 
 /* =================================
 2. 메인 전체 레이아웃
 ================================= */
 
 .page-container {
-    width: calc(100% - 140px);
-    max-width: 1400px;
-    margin: 25px auto 80px;
+    width: min(1400px, calc(100% - 140px));
+    margin: 36px auto 80px;
+    color: var(--dark);
+    font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
+    line-height: 1.6;
 
     display: grid;
-    grid-template-columns: minmax(300px, 0.38fr) minmax(0, 1fr);
-    column-gap: 30px;
+    grid-template-columns: minmax(320px, 0.42fr) minmax(0, 1fr);
+    column-gap: 36px;
     row-gap: 42px;
     align-items: start;
 }
@@ -1460,8 +1453,8 @@ body {
 @media (max-width: 1000px) {
     .page-container {
         width: calc(100% - 60px);
-        grid-template-columns: minmax(260px, 0.4fr) minmax(0, 1fr);
-        column-gap: 22px;
+        grid-template-columns: minmax(260px, 0.42fr) minmax(0, 1fr);
+        column-gap: 24px;
     }
 
     .intro-area h1 {
