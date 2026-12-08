@@ -11,7 +11,7 @@ document.querySelector(".mood-section").style.display = "none";
 
 // 처음 접속했을 때 분석 중 안내 문구 숨기기
 document.getElementById("moodLoading").style.display = "none";
-
+const playlistRequests = new WeakMap();
 
 // 추천 방식 선택
 function selectMode(mode, button) {
@@ -100,22 +100,53 @@ document.getElementById("searchForm").addEventListener("submit", async function(
             console.log("검색 오류 : ", error);
         });
     // 3) 챕터별이면 db 저장된 이모션 조합으로 플리 추출
-    if (document.getElementById("mode").value == 'chapter') {
-        console.log(1111);
-        console.log(mode.value);
+	if (document.getElementById("mode").value == 'chapter') {
 
+	    const response = await fetch(
+	        `api/book?mode=chapter&title=${encodeURIComponent(title)}`
+	    );
 
-        const response = await fetch(`api/book?mode=chapter&title=${title}`)
-        const data = await response.json();
-        data.forEach((chapter) => {
-            console.log(chapter)
-            currentMoods = chapter.emotions.map(function(mood) {
-                return mood.nameEng;
-            });
-            loadPlaylist();
-        })
+	    const chapters = await response.json();
 
-    } else {
+	    const container = document.getElementById("chapterPlaylistContainer");
+
+	    container.innerHTML = "";
+
+	    document.getElementById("playlistBox").style.display = "block";
+
+	    chapters.forEach((chapter, index) => {
+			
+			console.log(chapter)
+	        const moods = chapter.emotions.map(mood => mood.nameEng);
+			
+	        // 챕터별 독립 영역 생성
+	        const chapterSection = document.createElement("section");
+	        chapterSection.className = "chapter-playlist-section";
+
+	        const heading = document.createElement("h3");
+	        heading.textContent = chapter.bcTitle || `Chapter ${index + 1}`;
+
+	        const msg = document.createElement("p");
+	        msg.className = "chapter-playlist-msg";
+
+	        const list = document.createElement("ul");
+	        list.className = "chapter-playlist-list";
+
+	        chapterSection.appendChild(heading);
+	        chapterSection.appendChild(msg);
+	        chapterSection.appendChild(list);
+
+	        container.appendChild(chapterSection);
+
+	        // 챕터별로 각각 플레이리스트 호출
+	        loadPlaylist({
+	            moods: moods,
+	            targetList: list,
+	            targetMsg: msg
+	        });
+
+	    });
+	} else {
         // 2) 감정 분석
         loadMood(title);
 
@@ -583,70 +614,78 @@ let trackRequest = 0;
 // 모드 판단 후 초기화여부 제어
 let clearOn = true;
 
-// 플레이리스트 목록 불러오기
-function loadPlaylist() {
+
+function loadPlaylist(options = {}) {
+
+    const isChapter = !!options.targetList;
+
     const box = document.getElementById("playlistBox");
+
     const listView = document.getElementById("book-playlist-list-view");
     const detail = document.getElementById("book-playlist-detail");
-    const msg = document.getElementById("playlistMsg");
-    const list = document.getElementById("playlistList");
+
+    const list = options.targetList ||
+        document.getElementById("playlistList");
+
+    const msg = options.targetMsg ||
+        document.getElementById("playlistMsg");
+
+    // 챕터별 감정 또는 기존 감정 사용
+    const moods = options.moods || currentMoods;
+
+    // 각 리스트마다 독립적인 요청 번호 관리
+    const request = (playlistRequests.get(list) || 0) + 1;
+    playlistRequests.set(list, request);
+
     const params = new URLSearchParams({
         genre: document.getElementById("genreSelect").value
     });
-    const request = ++playlistRequest;
-    if (mode.value != "chapter") {
-        // 이전 상세 화면 초기화
+
+    moods.forEach(function(code) {
+        params.append("mood", code);
+    });
+
+    if (!isChapter) {
         closeBookPlaylistDetail();
 
+        listView.hidden = false;
+        detail.hidden = true;
 
-
-        const params = new URLSearchParams({
-            genre: document.getElementById("genreSelect").value
-        });
-
-        currentMoods.forEach(function(code) {
-            params.append("mood", code);
-        });
-    } else {
-        // mode가 chapter면.
-        console.log("else 진입 ---")
-        params.set("genre", "pop");
-
-        currentMoods.forEach(function(code) {
-            params.append("mood", code);
-        });
+        list.innerHTML = "";
     }
-    list.innerHTML = "";
-    if (currentMoods.length === 0) {
+
+    if (moods.length === 0) {
         msg.textContent = "";
-        box.style.display = "none";
+        if (!isChapter) box.style.display = "none";
         return;
     }
-    console.log(currentMoods)
+
     box.style.display = "block";
-    listView.hidden = false;
-    detail.hidden = true;
 
     msg.textContent = "저장된 플리를 찾는 중…";
+
     const coverQueries = [];
+
     musicApi("/db-book-playlist", params)
         .then(function(results) {
-            if (request !== playlistRequest) return;
 
-            results.forEach(function(p) {
+            // 해당 리스트의 최신 요청인지 확인
+            if (request !== playlistRequests.get(list)) return;
+
+            list.innerHTML = "";
+
+            results.forEach(function(p, index) {
+
                 const li = document.createElement("li");
 
                 const btn = document.createElement("button");
                 btn.type = "button";
                 btn.className = "music-playlist-card";
 
-
-                // 앨범 커버
                 const cover = document.createElement("span");
                 cover.className = "music-playlist-cover";
 
-                // apiJs.js와 동일한 기본 커버 디자인
-                const slot = Number(p.displayOrder) || results.indexOf(p) + 1;
+                const slot = Number(p.displayOrder) || index + 1;
 
                 cover.style.setProperty(
                     "--cover-hue",
@@ -660,7 +699,6 @@ function loadPlaylist() {
 
                 cover.setAttribute("aria-hidden", "true");
 
-                // 첫 번째 수록곡을 기준으로 썸네일 검색
                 const trackQuery = p.firstArtist && p.firstTrackName
                     ? p.firstArtist + " " + p.firstTrackName
                     : "";
@@ -668,31 +706,28 @@ function loadPlaylist() {
                 cover.dataset.trackQuery = trackQuery;
                 cover.dataset.fallbackCover = p.coverUrl || "";
 
-                // 저장된 썸네일이 있으면 우선 사용
                 const cached = readBookPlaylistThumbnails().find(
                     entry => entry.query === trackQuery
                 );
 
-                // 저장된 썸네일 → DB 이미지 순서로 적용
                 setBookCardCover(
                     cover,
                     [cached?.url, p.coverUrl]
                 );
 
-
-                // 플레이리스트 제목
                 const title = document.createElement("div");
                 title.className = "music-playlist-title";
-                title.textContent = getBookPlaylistTitle(p, results.indexOf(p));
+                title.textContent = getBookPlaylistTitle(p, index);
 
-                // 장르
                 const genre = document.createElement("div");
                 genre.className = "music-playlist-genre";
+
                 genre.textContent =
                     document.getElementById("genreSelect")
                         .selectedOptions[0].textContent;
 
                 coverQueries.push(trackQuery);
+
                 btn.appendChild(cover);
                 btn.appendChild(title);
                 btn.appendChild(genre);
@@ -708,15 +743,16 @@ function loadPlaylist() {
             msg.textContent = results.length
                 ? "플리를 선택해 주세요."
                 : "이 감정과 장르 조합으로 저장된 플리가 없어요.";
+
         })
         .catch(function(error) {
-            if (request !== playlistRequest) return;
 
+            if (request !== playlistRequests.get(list)) return;
 
-            // 아직 커버가 없는 카드의 썸네일을 순서대로 검색
             loadMissingBookPlaylistCovers(coverQueries, request);
 
             msg.textContent = error.message;
+
             console.log("플리 검색 오류:", error);
         });
 }
