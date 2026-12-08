@@ -579,7 +579,7 @@
     cursor: pointer;
 }
 
-.my-playlist:is(:hover, :focus-within) button {
+.my-playlist button:is(:hover, :focus-visible) {
     background: #ab0412;
     color: #fff;
 }

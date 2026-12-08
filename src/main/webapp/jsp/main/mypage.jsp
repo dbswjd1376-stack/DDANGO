@@ -327,25 +327,13 @@
 
             <p>나만의 플레이리스트를 만나보세요.</p>
 
+            <!-- 내 플레이리스트 -->
             <button type="button"
                     onclick="location.href='/plUser-c'">
                 내 플레이리스트 보기 ↗
             </button>
 
-        </section>
-
-
-        <!-- 좋아요 누른 플레이리스트 -->
-        <section class="my-playlist">
-
-            <span class="mypage-kicker">
-                LIKED PLAYLIST
-            </span>
-
-            <h2>마음에 든 취향들.</h2>
-
-            <p>좋아요를 누른 플레이리스트를 모아보세요.</p>
-
+            <!-- 좋아요 누른 플레이리스트 -->
             <button type="button"
                     onclick="location.href='/plUserLike-c'">
                 좋아요 누른 플레이리스트 보기 ↗
