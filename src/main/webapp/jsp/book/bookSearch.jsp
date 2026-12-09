@@ -9,8 +9,6 @@
     <!-- 페이지 소개 -->
     <section class="intro-area">
 
-
-
         <span class="intro-label">BOOK TO MUSIC</span>
 
         <h1>
@@ -23,7 +21,6 @@
             나만의 플레이리스트를 만들어 보세요.
         </p>
 
-
         <a class="music-library-card" href="${pageContext.request.contextPath}/plUser-c">
             <span class="music-library-record" aria-hidden="true"></span>
             <span class="music-library-copy">
@@ -31,7 +28,6 @@
                 <span class="music-library-action">보러 가기 <span aria-hidden="true">↗</span></span>
             </span>
         </a>
-
 
         <!-- YOUR BOOK JOURNEY -->
         <section class="journey">
@@ -46,8 +42,6 @@
             </p>
 
         </section>
-
-
 
     </section>
 
@@ -67,7 +61,6 @@
                     <h2>어떤 책을 읽고 있나요?</h2>
                 </div>
 
-
                 <div class="input-group">
 
                     <label for="bookTitle">
@@ -79,12 +72,11 @@
                            id="bookTitle"
                            placeholder="예: 운수 좋은 날"
                            required>
-					<div class="book-search-result">
-							 <div class="book-list"></div>
-							<div class="book-preview"></div>
-					</div>
+                    <div class="book-search-result">
+                        <div class="book-list"></div>
+                        <div class="book-preview"></div>
+                    </div>
                 </div>
-
 
                 <div class="input-group">
 
@@ -110,12 +102,10 @@
                     <h2>어떤 방식으로 추천받을까요?</h2>
                 </div>
 
-
                 <input type="hidden"
                        name="mode"
                        id="mode"
                        value="all">
-
 
                 <div class="mode-buttons">
 
@@ -132,7 +122,6 @@
 
                     </button>
 
-
                     <button type="button"
                             class="mode-btn"
                             onclick="selectMode('chapter', this)">
@@ -147,7 +136,6 @@
                     </button>
 
                 </div>
-
 
                 <div class="supported-books">
 
@@ -179,14 +167,13 @@
                         onclick="resetSearch()">
                     선택 초기화
                 </button>
-<br>
+                <br>
                 <!-- 분석 중 안내 문구 전용 -->
                 <p id="moodLoading" style="display: none;">
                     책의 분위기를 분석하고 있어요... (최대 30초 정도 걸려요)
                 </p>
 
             </div>
-
 
         </form>
 
@@ -208,7 +195,6 @@
 
         </div>
 
-
         <div class="mood-example">
 
             <span class="sub-label">AI 감정 추천</span>
@@ -216,32 +202,30 @@
             <!-- 실제 AI 감정 분석 결과 출력 위치 -->
             <div id="moodResult" class="mood-tags"></div>
 
-
         </div>
-
 
         <div class="mood-custom">
 
             <h3>원하는 분위기로 바꿔볼까요?</h3>
 
             <div class="mood-options">
-    <span class="mood-option active">
-        <small>01</small>
-        <strong>AI PICK</strong>
-        <em>기본 감정 조합</em>
-    </span>
+                <span class="mood-option active">
+                    <small>01</small>
+                    <strong>AI PICK</strong>
+                    <em>기본 감정 조합</em>
+                </span>
 
                 <span class="mood-option">
-        <small>02</small>
-        <strong>ALTERNATIVE</strong>
-        <em>두 번째 감정 조합</em>
-    </span>
+                    <small>02</small>
+                    <strong>ALTERNATIVE</strong>
+                    <em>두 번째 감정 조합</em>
+                </span>
 
                 <span class="mood-option">
-        <small>03</small>
-        <strong>ALTERNATIVE</strong>
-        <em>세 번째 감정 조합</em>
-    </span>
+                    <small>03</small>
+                    <strong>ALTERNATIVE</strong>
+                    <em>세 번째 감정 조합</em>
+                </span>
             </div>
 
         </div>
@@ -249,22 +233,17 @@
     </section>
 
 
-    <!-- 04 GENRE + PLAYLIST -->
+    <!-- 04 GENRE -->
     <div id="playlistBox"
-             class="result-section playlist-section"
-             style="display: none;">
+         class="result-section playlist-section"
+         style="display: none;">
 
         <div class="section-heading">
-
             <span class="section-label">04 / GENRE</span>
-
             <h2>어떤 장르로 들을까요?</h2>
-
         </div>
 
-
         <div class="genre-area">
-
             <select id="genreSelect">
                 <option value="pop" selected>팝송</option>
                 <option value="jpop">J-pop</option>
@@ -272,66 +251,62 @@
                 <option value="hiphop">힙합</option>
                 <option value="ballad">발라드</option>
             </select>
-
         </div>
-
 
         <p class="input-notice">
             장르를 변경하면 선택한 감정은 유지하고
             해당 장르의 플리를 다시 검색해요.
         </p>
 
+    </div>
 
 
-        <div class="playlist-area">
+    <!-- 04 카드 밖으로 빠져나온 전체 너비 플레이리스트 결과 영역 -->
+    <section id="bookPlaylistResults"
+             class="book-results-section"
+             aria-live="polite"
+             style="display: none;">
 
-            <!-- 플레이리스트 목록 화면 -->
-            <div id="book-playlist-list-view">
+        <!-- 챕터별 추천 모드 출력 영역 -->
+        <div id="chapterPlaylistContainer"></div>
 
-                <p id="playlistMsg"></p>
+        <!-- 플레이리스트 목록 화면 -->
+        <div id="book-playlist-list-view">
+            <p id="playlistMsg"></p>
+            <ul id="playlistList"></ul>
+        </div>
 
-                <ul id="playlistList"></ul>
-<!-- 챕터별 플레이리스트 영역 -->
-<div id="chapterPlaylistContainer"></div>
-            </div>
+        <!-- 플레이리스트 상세 화면 -->
+        <div id="book-playlist-detail" hidden>
 
-            <!-- 플레이리스트 상세 화면 -->
-            <div id="book-playlist-detail" hidden>
+            <button type="button" id="book-back-to-playlists">
+                ← 전체 플레이리스트
+            </button>
 
-                <!-- 플레이리스트 목록으로 돌아가기 -->
-                <button type="button" id="book-back-to-playlists">
-                    <span class="back-icon" aria-hidden="true"></span>
-                    <span>전체 플레이리스트</span>
-                </button>
-                <div class="book-detail-layout">
+            <div class="book-detail-layout">
 
-                    <!-- 왼쪽: 유튜브 플레이어 + 플리 정보 -->
-                    <div class="book-detail-left">
-
-                        <div id="book-music-player-area">
-                            <div class="book-album-frame">
-                                <img id="book-playlist-cover" alt="" hidden>
-                                <iframe
-                                        id="book-music-player"
-                                        title="YouTube 음악 플레이어"
-                                        allow="autoplay; encrypted-media"
-                                        allowfullscreen
-                                        hidden>
-                                </iframe>
-                            </div>
-                            <p id="book-player-status" role="status"></p>
-
+                <!-- 왼쪽: 1:1 정사각형 유튜브 플레이어 + 플리 제목/장르 -->
+                <div class="book-detail-left">
+                    <div id="book-music-player-area">
+                        <div class="book-album-frame">
+                            <img id="book-playlist-cover" alt="" hidden>
+                            <iframe
+                                    id="book-music-player"
+                                    title="YouTube 음악 플레이어"
+                                    allow="autoplay; encrypted-media"
+                                    allowfullscreen
+                                    hidden>
+                            </iframe>
                         </div>
-
-                        <!-- 선택한 플레이리스트 정보 -->
-                        <div id="book-selected-playlist"></div>
-
                     </div>
 
+                    <!-- 선택한 플레이리스트 정보 -->
+                    <div id="book-selected-playlist"></div>
+                </div>
 
-                    <!-- 오른쪽: 수록곡 목록 -->
-                    <div class="book-detail-right">
-
+                <!-- 오른쪽: 수록곡 목록 -->
+                <div class="book-detail-right">
+                    <div class="book-track-heading">
                         <h2>수록곡</h2>
                     <!-- 저장할 내 플리 선택 + 전체 추가 버튼 -->
                         <div class="book-save-bar">
@@ -359,13 +334,17 @@
 
                         <ul id="trackList"></ul>
 
-                    </div>
+                    <!-- 현재 재생 중인 곡 표시 (수록곡 목록 바로 위) -->
+                    <p id="book-player-status" role="status"></p>
 
+                    <ul id="trackList"></ul>
                 </div>
 
             </div>
+
         </div>
 
+    </section>
     </div>
 
     <!-- 기존 도서 검색 결과 -->
