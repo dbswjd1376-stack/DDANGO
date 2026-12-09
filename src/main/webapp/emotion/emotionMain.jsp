@@ -28,7 +28,8 @@
     <div class="music-controls">
         <div class="music-filters" aria-describedby="music-help">
             <fieldset>
-                <legend>감정</legend>
+                <p class="music-filter-step">01 / EMOTION</p>
+                <legend class="music-filter-title">어떤 감정을 빼고 싶나요?</legend>
                 <div class="music-mood-groups">
                     <section class="music-mood-group" data-mood-group="joy" aria-labelledby="mood-label-joy">
                         <div class="music-mood-group-heading">
@@ -127,7 +128,8 @@
 
             </fieldset>
             <fieldset>
-                <legend>장르</legend>
+                <p class="music-filter-step">02 / GENRE</p>
+                <legend class="music-filter-title">어떤 장르가 좋나요?</legend>
                 <div class="music-chips music-genres">
                     <button type="button" aria-pressed="true" data-genre="pop">팝송</button>
                     <button type="button" aria-pressed="true" data-genre="jpop">J-pop</button>
@@ -202,5 +204,5 @@
             </div>
         </section>
     </div>
-    <p id="music-playlist-query"></p>
+    <p id="music-playlist-query" hidden></p>
 </section>
