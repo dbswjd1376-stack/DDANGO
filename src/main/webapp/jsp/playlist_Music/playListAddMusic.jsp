@@ -39,7 +39,7 @@
                 오늘의 랜덤 추천 10곡
             </c:when>
             <c:otherwise>
-                "<c:out value="${param.keyword}" />" 검색 결과
+                "<c:out value="${param.keyword}" />" 검색 결과 (총 ${totalCount}곡)
             </c:otherwise>
         </c:choose>
     </div>
@@ -56,7 +56,7 @@
                 <c:forEach items="${tracks}" var="t" varStatus="st">
                     <div class="pl-track-item">
                         <div class="pl-track-left">
-                            <strong class="pl-track-num">${st.count}</strong>
+                            <strong class="pl-track-num">${empty offset ? st.count : offset + st.count}</strong>
 
                             <c:choose>
                                 <c:when test="${not empty t.image_url}">
@@ -98,6 +98,39 @@
                     </div>
                 </c:forEach>
             </div>
+
+            <!-- 검색 결과 페이지네이션 (2페이지 이상일 때만 표시) -->
+            <c:if test="${not empty param.keyword and totalPage > 1}">
+                <nav class="pl-pagination" aria-label="검색 결과 페이지 이동">
+                    <c:if test="${startPage > 1}">
+                        <c:url var="prevUrl" value="/plMusicMain-c">
+                            <c:param name="p_id" value="${param.p_id}" />
+                            <c:param name="keyword" value="${param.keyword}" />
+                            <c:param name="page" value="${startPage - 1}" />
+                        </c:url>
+                        <a href="${prevUrl}" class="pl-page-btn">이전</a>
+                    </c:if>
+
+                    <c:forEach begin="${startPage}" end="${endPage}" var="p">
+                        <c:url var="pageUrl" value="/plMusicMain-c">
+                            <c:param name="p_id" value="${param.p_id}" />
+                            <c:param name="keyword" value="${param.keyword}" />
+                            <c:param name="page" value="${p}" />
+                        </c:url>
+                        <a href="${pageUrl}"
+                           class="pl-page-btn ${p == currentPage ? 'active' : ''}">${p}</a>
+                    </c:forEach>
+
+                    <c:if test="${endPage < totalPage}">
+                        <c:url var="nextUrl" value="/plMusicMain-c">
+                            <c:param name="p_id" value="${param.p_id}" />
+                            <c:param name="keyword" value="${param.keyword}" />
+                            <c:param name="page" value="${endPage + 1}" />
+                        </c:url>
+                        <a href="${nextUrl}" class="pl-page-btn">다음</a>
+                    </c:if>
+                </nav>
+            </c:if>
         </c:otherwise>
     </c:choose>
 </section>

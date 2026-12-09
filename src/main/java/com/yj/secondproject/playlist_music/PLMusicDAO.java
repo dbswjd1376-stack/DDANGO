@@ -27,7 +27,45 @@ public class PLMusicDAO {
             if (keyword == null || keyword.trim().isEmpty()) {
                 tracks = sqlSession.selectList("ddango_plm.selectRandomTracks");
             } else {
-                tracks = sqlSession.selectList("ddango_plm.searchSourceTracks", keyword.trim());
+                String trimmed = keyword.trim();
+                int pageSize = 10;   // 한 페이지당 10곡
+                int blockSize = 5;   // 하단 페이지 번호 5개씩 표시
+
+                int page = 1;
+                String pageParam = request.getParameter("page");
+                if (pageParam != null) {
+                    try {
+                        page = Integer.parseInt(pageParam);
+                    } catch (NumberFormatException e) {
+                        page = 1;
+                    }
+                }
+
+                int totalCount = sqlSession.selectOne("ddango_plm.countSourceTracks", trimmed);
+                int totalPage = (totalCount + pageSize - 1) / pageSize;
+                if (totalPage == 0) totalPage = 1;
+
+                if (page < 1) page = 1;
+                if (page > totalPage) page = totalPage;
+
+                int offset = (page - 1) * pageSize;
+
+                Map<String, Object> params = new HashMap<>();
+                params.put("keyword", trimmed);
+                params.put("offset", offset);
+                params.put("pageSize", pageSize);
+
+                tracks = sqlSession.selectList("ddango_plm.searchSourceTracks", params);
+
+                int startPage = ((page - 1) / blockSize) * blockSize + 1;
+                int endPage = Math.min(startPage + blockSize - 1, totalPage);
+
+                request.setAttribute("totalCount", totalCount);
+                request.setAttribute("currentPage", page);
+                request.setAttribute("totalPage", totalPage);
+                request.setAttribute("startPage", startPage);
+                request.setAttribute("endPage", endPage);
+                request.setAttribute("offset", offset);
             }
             request.setAttribute("tracks", tracks);
         } catch (Exception e) {
