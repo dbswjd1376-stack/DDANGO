@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
@@ -307,9 +308,31 @@
                 <div class="book-detail-right">
                     <div class="book-track-heading">
                         <h2>수록곡</h2>
-                    </div>
+                    <!-- 저장할 내 플리 선택 + 전체 추가 버튼 -->
+                        <div class="book-save-bar">
+                            <select id="book-my-playlist-select" aria-label="저장할 내 플레이리스트">
+                                <c:choose>
+                                    <c:when test="${empty sessionScope.loginUser}">
+                                        <option value="">로그인 후 이용하실 수 있습니다.</option>
+                                    </c:when>
+                                    <c:when test="${empty playLists}">
+                                        <option value="">먼저 플레이리스트를 만들어 주세요</option>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <c:forEach items="${playLists}" var="p">
+                                            <option value="${p.p_id}"><c:out value="${p.p_name}"/> </option>
+                                        </c:forEach>
+                                    </c:otherwise>
+                                </c:choose>
+                            </select>
 
-                    <p id="trackMsg"></p>
+                            <button type="button" id="book-add-all-tracks" class="book-add-all-btn">
+                                전체 담기 +
+                            </button>
+                        </div>
+                        <p id="trackMsg"></p>
+
+                        <ul id="trackList"></ul>
 
                     <!-- 현재 재생 중인 곡 표시 (수록곡 목록 바로 위) -->
                     <p id="book-player-status" role="status"></p>
@@ -322,6 +345,7 @@
         </div>
 
     </section>
+    </div>
 
     <!-- 기존 도서 검색 결과 -->
     <section id="searchResult"></section>
