@@ -5,12 +5,13 @@
 .book-results-section {
     --book-page: #f3f0e8;
     --book-brand: #ab0412;
-    --book-panel: #e8e2d7;
+    --book-panel: #eae4da;
     --book-surface: #f6f2eb;
     --book-border: #d4ccc0;
     --book-text: #20221e;
     --book-muted: #6d655b;
     --book-accent: #9a471c;
+    --book-olive: #6B754B;
     --book-peach: #f6d4bd;
     --book-peach-border: #cf7747;
 
@@ -218,29 +219,30 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-bottom: 18px;
-    padding: 8px 14px;
+    margin-bottom: 20px;
+    padding: 9px 16px;
     border: 1px solid var(--book-border);
     border-radius: 999px;
     background: var(--book-surface);
     color: var(--book-text);
     font: inherit;
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 #book-back-to-playlists:hover {
     background: var(--book-panel);
     border-color: var(--book-accent);
+    transform: translateY(-1px);
 }
 
 /* 좌우 2단 레이아웃 */
 .book-detail-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    gap: clamp(20px, 3vw, 40px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: clamp(24px, 3.5vw, 48px);
     align-items: start;
     width: 100%;
 }
@@ -260,8 +262,10 @@
     width: 100%;
     aspect-ratio: 1;
     overflow: hidden;
-    background: #000000;
-    border-radius: 0;
+    background: #141312;
+    border: 1px solid var(--book-border);
+    border-radius: 6px;
+    box-shadow: 0 12px 28px rgba(32, 34, 30, 0.08);
 }
 
 #book-playlist-cover,
@@ -278,22 +282,61 @@
     object-fit: cover;
 }
 
+/* 현재 재생 중인 곡 상태 표시 바 */
 #book-player-status {
-    margin: 10px 0 0;
-    color: var(--book-muted);
-    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 0;
+    padding: 12px 16px;
+    background: var(--book-surface);
+    border: 1px solid var(--book-border);
+    border-left: 3.5px solid var(--book-brand);
+    border-radius: 8px;
+    color: var(--book-text);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+    box-shadow: 0 3px 10px rgba(32, 34, 30, 0.04);
+}
+
+#book-player-status::before {
+    content: "♪";
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(171, 4, 18, 0.1);
+    color: var(--book-brand);
+    font-size: 0.85rem;
+    font-weight: 800;
 }
 
 #book-player-status:empty {
     display: none;
 }
 
-/* 플레이어 하단 플리 제목 & 장르 */
+/* 플레이어 하단 플리 제목 & 장르 영역 */
 #book-selected-playlist {
     margin-top: 14px;
-    padding: 0;
-    background: transparent;
-    border: none;
+    padding: 18px 20px;
+    background: var(--book-panel);
+    border: 1px solid var(--book-border);
+    border-top: 3px solid var(--book-olive);
+    border-radius: 10px;
+}
+
+#book-selected-playlist .music-playlist-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    cursor: default;
 }
 
 #book-selected-playlist h2,
@@ -301,19 +344,27 @@
 #book-selected-playlist .music-playlist-title {
     margin: 0;
     color: var(--book-text);
-    font-size: 1.05rem;
+    font-size: 1.35rem;
     font-weight: 800;
-    line-height: 1.4;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
 }
 
 #book-selected-playlist p,
 #book-selected-playlist span,
 #book-selected-playlist .music-playlist-genre {
-    display: block;
-    margin-top: 4px;
-    color: var(--book-muted);
-    font-size: 0.875rem;
-    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 4px 12px;
+    background: var(--book-surface);
+    border: 1px solid var(--book-border);
+    border-radius: 999px;
+    color: #515B38;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
 }
 
 /* ========================================
@@ -321,7 +372,7 @@
 ======================================== */
 
 .book-detail-right {
-    padding: 0;
+    padding: 4px 0 0;
     background: transparent;
     border: none;
 }
@@ -330,21 +381,22 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 12px;
+    margin-bottom: 6px;
 }
 
 .book-detail-right h2 {
     margin: 0;
     color: var(--book-text);
-    font-size: 1.45rem;
+    font-size: 1.5rem;
     font-weight: 800;
     letter-spacing: -0.02em;
 }
 
 #trackMsg {
-    margin: 0 0 10px;
+    margin: 0 0 14px;
     color: var(--book-muted);
     font-size: 0.875rem;
+    font-weight: 500;
 }
 
 #trackMsg:empty {
@@ -355,7 +407,7 @@
 #trackList {
     margin: 12px 0;
     padding-inline: 2em 8px;
-    max-height: 430px;
+    max-height: 480px;
     overflow-y: auto;
     list-style: decimal;
     scrollbar-width: thin;
@@ -363,7 +415,7 @@
 }
 
 #trackList > li {
-    padding: 6px 0;
+    padding: 4px 0;
     color: var(--book-text);
     font-size: 0.9375rem;
 }
@@ -377,25 +429,31 @@
     align-items: center;
     gap: 12px;
     width: 100%;
-    padding: 8px 6px;
+    min-height: 44px;
+    padding: 8px 10px;
     border: 0;
+    border-radius: 6px;
     background: transparent;
     color: inherit;
     text-align: left;
     font: inherit;
     cursor: pointer;
     overflow-wrap: anywhere;
+    transition: background 0.18s ease, color 0.18s ease;
 }
 
 #trackList button:not(.music-add-button):hover {
     background: var(--book-panel);
+    color: var(--book-brand);
 }
 
 #trackList img {
     flex: none;
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
+    border-radius: 4px;
     object-fit: cover;
+    background: var(--book-panel);
 }
 
 /* ========================================
@@ -413,7 +471,7 @@
     }
 
     .book-detail-left {
-        width: min(100%, 380px);
+        width: min(100%, 400px);
     }
 }
 
@@ -425,5 +483,15 @@
 
     .chapter-playlist-section {
         padding: 18px 16px;
+    }
+
+    #book-selected-playlist {
+        padding: 15px 16px;
+    }
+
+    #book-selected-playlist h2,
+    #book-selected-playlist h3,
+    #book-selected-playlist .music-playlist-title {
+        font-size: 1.2rem;
     }
 }
