@@ -156,8 +156,11 @@
     </update>
 
 
-	<select id="searchChapterMusic" resultType="map">
-SELECT bc.B_ID, bc.BC_ID, bc.BC_NUMBER, bc.BC_TITLE, mt.M_NAME_KOR, mt.M_NAME_ENG  FROM BOOK_CHAPTER bc, BOOK b, CHAPTER_EMOTION ce, MOOD_TEST mt 
-WHERE b.B_ID = bc.B_ID AND ce.BC_ID = bc.BC_ID AND ce.E_ID = mt.M_ID  AND b.B_ID =14 ORDER  BY bc.BC_NUMBER
-	</select>
+
+    <select id="searchChapterMusic" parameterType="int" resultType="map">
+        SELECT
+        bc.B_ID, bc.BC_ID, bc.BC_NUMBER, bc.BC_TITLE, mt.M_NAME_KOR, mt.M_NAME_ENG FROM BOOK_CHAPTER bc JOIN BOOK b ON b.B_ID = bc.B_ID JOIN CHAPTER_EMOTION ce ON ce.BC_ID = bc.BC_ID JOIN MOOD_TEST mt ON ce.E_ID = mt.M_ID WHERE b.B_ID = #{bId}
+        ORDER BY bc.BC_NUMBER
+    </select>
+
 </mapper>
