@@ -258,7 +258,7 @@ async function loadStoredPlaylists(selectedMoods, genreCode) {
         }
 
         playlistStatus.textContent = playlistCount
-            ? "플리를 선택해 주세요."
+            ? "이런 플리는 어때요?"
             : "남겨 둔 감정과 장르에 맞는 곡이 없어요.";
         loadMissingPlaylistCovers(coverQueries, request);
     } catch (error) {
