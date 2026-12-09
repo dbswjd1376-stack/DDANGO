@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
@@ -332,7 +333,28 @@
                     <div class="book-detail-right">
 
                         <h2>수록곡</h2>
+                    <!-- 저장할 내 플리 선택 + 전체 추가 버튼 -->
+                        <div class="book-save-bar">
+                            <select id="book-my-playlist-select" aria-label="저장할 내 플레이리스트">
+                                <c:choose>
+                                    <c:when test="${empty sessionScope.loginUser}">
+                                        <option value="">로그인 후 이용하실 수 있습니다.</option>
+                                    </c:when>
+                                    <c:when test="${empty playLists}">
+                                        <option value="">먼저 플레이리스트를 만들어 주세요</option>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <c:forEach items="${playLists}" var="p">
+                                            <option value="${p.p_id}"><c:out value="${p.p_name}"/> </option>
+                                        </c:forEach>
+                                    </c:otherwise>
+                                </c:choose>
+                            </select>
 
+                            <button type="button" id="book-add-all-tracks" class="book-add-all-btn">
+                                전체 담기 +
+                            </button>
+                        </div>
                         <p id="trackMsg"></p>
 
                         <ul id="trackList"></ul>
