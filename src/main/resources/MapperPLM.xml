@@ -14,16 +14,22 @@
         where rownum &lt;= 10
     </select>
 
-    <!-- 검색어가 있을 때 제목 또는 가수명으로 최대 30곡 검색 -->
-    <select id="searchSourceTracks" resultType="com.yj.secondproject.playlist_music.PLMusicDTO">
-        select * from (
-            select TRACK_KEY, TRACK_NAME, ARTIST_NAME, IMAGE_URL, LASTFM_URL
-            from REC_SOURCE_TRACK
-            where lower(TRACK_NAME) like '%' || lower(#{keyword}) || '%'
-               or lower(ARTIST_NAME) like '%' || lower(#{keyword}) || '%'
-            order by TRACK_NAME asc
-        )
-        where rownum &lt;= 30
+    <!-- 검색어에 해당하는 전체 곡 수 조회 (페이징 계산용) -->
+    <select id="countSourceTracks" parameterType="string" resultType="int">
+        select count(*)
+        from REC_SOURCE_TRACK
+        where lower(TRACK_NAME) like '%' || lower(#{keyword}) || '%'
+           or lower(ARTIST_NAME) like '%' || lower(#{keyword}) || '%'
+    </select>
+
+    <!-- 검색어가 있을 때 제목 또는 가수명으로 페이지 단위 조회 -->
+    <select id="searchSourceTracks" parameterType="map" resultType="com.yj.secondproject.playlist_music.PLMusicDTO">
+        select TRACK_KEY, TRACK_NAME, ARTIST_NAME, IMAGE_URL, LASTFM_URL
+        from REC_SOURCE_TRACK
+        where lower(TRACK_NAME) like '%' || lower(#{keyword}) || '%'
+           or lower(ARTIST_NAME) like '%' || lower(#{keyword}) || '%'
+        order by TRACK_NAME asc, TRACK_KEY asc
+        offset #{offset} rows fetch next #{pageSize} rows only
     </select>
 
     <!-- 플레이리스트에 노래 1곡 추가 (같은 플리에 동일 곡 중복 저장 방지) -->

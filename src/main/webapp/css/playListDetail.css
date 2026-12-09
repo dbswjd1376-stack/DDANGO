@@ -330,7 +330,45 @@
     font-weight: 700;
 }
 
-/* 5. 반응형 */
+/* 5. 노래 검색 페이지네이션 */
+.pl-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+}
+
+.pl-page-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fffdf7;
+    border: 1px solid #d3cdc2;
+    border-radius: 999px;
+    color: #222222;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.pl-page-btn:hover {
+    border-color: #AB0412;
+    color: #AB0412;
+}
+
+.pl-page-btn.active {
+    background-color: #AB0412;
+    border-color: #AB0412;
+    color: #fffdf7;
+}
+
+/* 6. 반응형 */
 @media (max-width: 768px) {
     .pl-detail-hero {
         grid-template-columns: 1fr;
