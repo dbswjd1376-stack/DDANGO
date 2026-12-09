@@ -10,6 +10,7 @@ let currentRecommendations = [];
 // 현재 선택한 감정의 한글 이름
 let currentMoodLabel = "";
 let chapterData = [];
+let currentBookTracks = [];
 
 // 처음 접속했을 때 감정 분석 영역 숨기기
 document.querySelector(".mood-section").style.display = "none";
@@ -1059,6 +1060,8 @@ function loadTracks(playlist) {
                 };
             });
 
+            currentBookTracks = songs;
+
             if (songs.length) {
                 searchBookVideo(songs[0]).then(({ thumbnail }) => {
                     if (request === trackRequest && thumbnail) {
@@ -1075,6 +1078,7 @@ function loadTracks(playlist) {
                 const btn = document.createElement("button");
 
                 btn.type = "button";
+                btn.className = "book-track-play-btn";
 
                 // 곡 썸네일
                 if (song.imageUrl) {
@@ -1095,33 +1099,20 @@ function loadTracks(playlist) {
                     playBookTrack(songs, index);
                 });
 
-                li.appendChild(btn);
+                // 개별 1곡 추가 버튼
+                const addBtn = document.createElement("button");
+                addBtn.type = "button";
+                addBtn.className = "book-track-add-btn";
+                addBtn.textContent = "+";
+                addBtn.title = "내 플레이리스트에 추가";
+                addBtn.setAttribute("aria-label", song.name + " 내 플레이리스트에 추가");
 
-                // 개별 곡 내 플레이리스트 추가 버튼
-                if (typeof createBookTrackAddButton === "function") {
+                addBtn.addEventListener("click", function(e) {
+                    e.stopPropagation();
+                    addBookTracksToMyPlayList([song.trackKey], addBtn, false);
+                });
 
-                    li.appendChild(createBookTrackAddButton(song));
-
-                } else {
-
-                    const addBtn = document.createElement("button");
-
-                    addBtn.type = "button";
-                    addBtn.className = "book-track-add-btn";
-                    addBtn.textContent = "+";
-                    addBtn.title = "내 플레이리스트에 추가";
-
-                    addBtn.addEventListener("click", function(e) {
-                        e.stopPropagation();
-
-                        if (typeof addTrackToMyBookPlaylist === "function") {
-                            addTrackToMyBookPlaylist(song, addBtn);
-                        }
-                    });
-
-                    li.appendChild(addBtn);
-                }
-
+                li.append(btn, addBtn);
                 list.appendChild(li);
             });
 
@@ -1138,6 +1129,61 @@ function loadTracks(playlist) {
             console.log("곡 목록 조회 오류:", error);
         });
 }
+
+// 내 플리에 1곡 또는 전체 추가하기
+async function addBookTracksToMyPlayList(rawKeys, triggerBtn, isAll) {
+    const select = document.getElementById("book-my-playlist-select");
+    const msg = document.getElementById("trackMsg");
+    const destinationPlaylistId = Number(select ? select.value : "");
+    const trackKeys = (rawKeys || []).filter(Boolean);
+
+    if (!Number.isSafeInteger(destinationPlaylistId) || destinationPlaylistId < 1 || trackKeys.length === 0) {
+        msg.textContent = "저장할 내 플레이리스트나 수록곡을 확인해주세요.";
+        return;
+    }
+
+    const base = document.getElementById("searchForm").action.replace("/book-search", "");
+    const payload = isAll
+        ? { playlistId: destinationPlaylistId, trackKeys: trackKeys }
+        : { playlistId: destinationPlaylistId, trackKey: trackKeys[0] };
+
+    triggerBtn.disabled = true;
+
+    try {
+        const response = await fetch(base + "/plMApi-c", {
+            method: "POST",
+            headers: { "Content-Type": "application/json; charset=UTF-8" },
+            body: JSON.stringify(payload)
+        });
+
+        if (response.status === 401) {
+            alert("로그인이 필요합니다.");
+            location.href = base + "/login";
+            return;
+        }
+        if (!response.ok) {
+            throw new Error("플레이리스트 추가 실패 (HTTP " + response.status + ")");
+        }
+
+        if (isAll) {
+            msg.textContent = "수록곡 전체(" + trackKeys.length + "곡)를 내 플레이리스트에 추가했어요.";
+        } else {
+            triggerBtn.textContent = "✓";
+            msg.textContent = "선택한 곡을 내 플레이리스트에 추가했어요.";
+        }
+    } catch (error) {
+        msg.textContent = error.message;
+        triggerBtn.disabled = false;
+    } finally {
+        if (isAll) triggerBtn.disabled = false;
+    }
+}
+
+// 전체 담기 버튼 이벤트 연결
+document.getElementById("book-add-all-tracks")?.addEventListener("click", function() {
+    const trackKeys = currentBookTracks.map((song) => song.trackKey);
+    addBookTracksToMyPlayList(trackKeys, this, true);
+});
 
 
 // ========================================
