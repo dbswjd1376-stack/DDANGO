@@ -211,19 +211,19 @@
             <div class="mood-options">
                 <span class="mood-option active">
                     <small>01</small>
-                    <strong>AI PICK</strong>
+                    <strong>BASIC</strong>
                     <em>기본 감정 조합</em>
                 </span>
 
                 <span class="mood-option">
                     <small>02</small>
-                    <strong>ALTERNATIVE</strong>
+                    <strong>ALTERNATIVE1</strong>
                     <em>두 번째 감정 조합</em>
                 </span>
 
                 <span class="mood-option">
                     <small>03</small>
-                    <strong>ALTERNATIVE</strong>
+                    <strong>ALTERNATIVE2</strong>
                     <em>세 번째 감정 조합</em>
                 </span>
             </div>
@@ -260,12 +260,14 @@
 
     </div>
 
-
     <!-- 04 카드 밖으로 빠져나온 전체 너비 플레이리스트 결과 영역 -->
     <section id="bookPlaylistResults"
              class="book-results-section"
              aria-live="polite"
              style="display: none;">
+
+        <!-- 챕터별 플리 안내 문구 -->
+        <p id="playlist-status"></p>
 
         <!-- 챕터별 추천 모드 출력 영역 -->
         <div id="chapterPlaylistContainer"></div>
