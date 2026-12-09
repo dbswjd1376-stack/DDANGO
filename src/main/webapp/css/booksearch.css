@@ -964,7 +964,7 @@
 }
 
 /* =================================
-13. 04 / GENRE — 올리브 셀렉트 & 버건디 광택 스윕 플리
+13. 04 / GENRE — 올리브 셀렉트
 ================================= */
 
 /* 장르 셀렉트 박스 (왼쪽 올리브 포인트 카드 스타일) */
@@ -1020,6 +1020,8 @@
     box-shadow: 0 0 0 3px rgba(107, 117, 75, 0.14);
 }
 
+/* =================================
+14. 도서 검색 결과 & 하단 안내
 /* 플레이리스트 그리드 */
 #book-playlist-list-view {
     margin-top: 24px;
@@ -1225,7 +1227,6 @@
 
 /* =================================
 14. 플레이리스트 상세 화면 & 트랙 리스트
-================================= */
 
 #book-playlist-detail {
     margin-top: 26px;
@@ -1429,7 +1430,7 @@
 
 #searchResult {
     grid-column: 2;
-    grid-row: 5;
+    grid-row: 6;
     width: 100%;
     min-width: 0;
 }
@@ -1440,14 +1441,14 @@
 
 .demo-notice {
     grid-column: 2;
-    grid-row: 6;
+    grid-row: 7;
     color: #a39a8e;
     font-size: 10px;
     text-align: center;
 }
 
 /* =================================
-16. 반응형 (태블릿 / 모바일)
+15. 반응형 (태블릿 / 모바일)
 ================================= */
 
 @media (max-width: 1000px) {
@@ -1466,12 +1467,6 @@
     }
 
     .mode-buttons {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 900px) {
-    .book-detail-layout {
         grid-template-columns: 1fr;
     }
 }

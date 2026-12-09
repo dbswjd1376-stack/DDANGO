@@ -1,51 +1,150 @@
+/* ==================================================
+   BOOK PLAYLIST RESULTS (전체 플리 & 챕터별 플리 공용)
+================================================== */
 
-/* ========================================
-   BOOK PLAYLIST
-======================================== */
+.book-results-section {
+    --book-page: #f3f0e8;
+    --book-brand: #ab0412;
+    --book-panel: #eae4da;
+    --book-surface: #f6f2eb;
+    --book-border: #d4ccc0;
+    --book-text: #20221e;
+    --book-muted: #6d655b;
+    --book-accent: #9a471c;
+    --book-olive: #6B754B;
+    --book-peach: #f6d4bd;
+    --book-peach-border: #cf7747;
 
-/* 플레이리스트 영역 */
-#playlistBox .playlist-area {
+    grid-column: 1 / -1;
     width: 100%;
-    margin-top: 30px;
+    min-width: 0;
+    margin-top: 8px;
+    color: var(--book-text);
 }
 
-/* 플레이리스트 목록 */
-#playlistBox #playlistList {
+.book-results-section [hidden] {
+    display: none !important;
+}
+
+.book-results-section :is(img, video) {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ========================================
+   0. 챕터별 추천 섹션
+======================================== */
+
+#chapterPlaylistContainer {
+    display: grid;
+    gap: 28px;
+    width: 100%;
+}
+
+.chapter-playlist-section {
+    padding: 24px 28px;
+    background: var(--book-panel);
+    border: 1px solid var(--book-border);
+    border-radius: 18px;
+}
+
+.chapter-playlist-section h3 {
+    margin: 0 0 8px;
+    color: var(--book-text);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.chapter-playlist-msg {
+    margin: 0 0 16px;
+    color: var(--book-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.chapter-playlist-msg:empty {
+    display: none;
+}
+
+/* ========================================
+   1. 플레이리스트 4열 그리드 목록 (전체 & 챕터 공통)
+======================================== */
+
+#playlistMsg {
+    margin: 0 0 16px;
+    color: var(--book-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+#playlistMsg:empty {
+    display: none;
+}
+
+#playlistList,
+.chapter-playlist-list {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 22px;
+    gap: clamp(14px, 2vw, 24px);
+    margin: 0;
     padding: 0;
-    margin: 25px 0;
     list-style: none;
 }
 
-/* 플레이리스트 카드 */
-#playlistBox #playlistList li {
-    min-width: 0;
+#playlistList:empty,
+.chapter-playlist-list:empty {
+    display: none;
 }
 
-#playlistBox .music-playlist-card {
-    display: flex;
-    flex-direction: column;
+#playlistList > li,
+.chapter-playlist-list > li {
+    min-width: 0;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.book-results-section .music-playlist-card {
+    display: block;
     width: 100%;
     padding: 0;
-    border: none;
+    border: 0;
     background: transparent;
+    color: inherit;
     text-align: left;
+    font: inherit;
     cursor: pointer;
 }
 
-/* 앨범 커버 */
-#playlistBox .music-playlist-cover {
+/* 1:1 정사각형 앨범 커버 */
+.book-results-section .music-playlist-cover {
     position: relative;
+    display: block;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 1;
     overflow: hidden;
-    border-radius: 15px;
-    background: #e9e9e9;
+    border: 1px solid var(--book-border);
+    border-radius: 0;
+    background:
+            radial-gradient(ellipse at 23% 20%, hsl(20 82% 74%), transparent 48%),
+            repeating-linear-gradient(135deg, transparent 0 18px, #ffffff17 19px 20px),
+            linear-gradient(135deg, hsl(20 62% 48%), hsl(20 48% 19%));
+    transition: border-color 0.22s ease;
 }
 
-#playlistBox .music-playlist-cover img {
+.book-results-section .music-playlist-cover::before {
+    content: "";
+    position: absolute;
+    inset: 16%;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, #ffffff2e 0 1px, transparent 2px 8px);
+    transform: translate(22%, 33%) scale(1.45);
+    pointer-events: none;
+}
+
+.book-results-section .music-playlist-cover img {
+    position: relative;
     display: block;
     width: 100%;
     height: 100%;
@@ -53,459 +152,99 @@
     transition: transform 0.3s ease;
 }
 
-#playlistBox .music-playlist-card:hover
-.music-playlist-cover img {
-    transform: scale(1.05);
+.book-results-section .music-playlist-card:hover .music-playlist-cover {
+    border-color: var(--book-accent);
 }
 
-/* 커버 이미지가 없을 때 */
-#playlistBox .music-playlist-cover::before {
-    content: "♪";
+.book-results-section .music-playlist-card:hover .music-playlist-cover img {
+    transform: scale(1.03);
+}
+
+/* 우측 하단 원형 재생 아이콘 */
+.book-results-section .music-playlist-cover::after {
+    content: "\25B6";
     position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 48px;
-    background: linear-gradient(135deg, #9bc5c8, #a9a4c9);
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #17141f;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #17141f;
+    font: 18px/1 Arial, sans-serif;
+    box-shadow: 0 2px 8px #0004;
 }
 
-/* 이미지가 있을 때 기본 배경 기호 숨기기 */
-#playlistBox .music-playlist-cover:has(img)::before {
-    display: none;
+.book-results-section .music-playlist-card:focus-visible {
+    outline: 2px solid var(--book-accent);
+    outline-offset: 4px;
 }
 
-/* 플레이리스트 제목 */
-#playlistBox .music-playlist-title {
-    margin-top: 13px;
-    color: #333;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.5;
-}
-
-/* 장르 표시 */
-#playlistBox .music-playlist-genre {
-    margin-top: 5px;
-    color: #888;
-    font-size: 13px;
-}
-
-/* ========================================
-   PLAYLIST DETAIL
-======================================== */
-
-/* 목록으로 돌아가기 */
-#playlistBox #book-back-to-playlists {
-    margin-bottom: 25px;
-    padding: 9px 16px;
-    border: 1px solid rgba(80, 100, 100, 0.25);
-    border-radius: 30px;
-    background: transparent;
-    color: #555;
-    font-size: 14px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-#playlistBox #book-back-to-playlists:hover {
-    background: rgba(130, 170, 170, 0.12);
-}
-
-/* 선택한 플레이리스트 */
-#playlistBox #book-selected-playlist {
-    max-width: 320px;
-    margin-bottom: 30px;
-}
-
-/* 상세 화면의 커버 */
-#playlistBox #book-selected-playlist
-.music-playlist-cover {
-    border-radius: 18px;
-}
-
-/* 수록곡 목록 */
-#playlistBox #trackList {
-    padding: 0;
-    margin: 20px 0;
-    list-style: none;
-}
-
-#playlistBox #trackList li {
-    padding: 14px 12px;
-    border-bottom: 1px solid rgba(100, 120, 120, 0.15);
-}
-
-#playlistBox #trackList button {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0;
-    border: none;
-    background: transparent;
-    color: #333;
-    text-align: left;
-    cursor: pointer;
-}
-
-#playlistBox #trackList button:hover {
-    color: #6b9999;
-}
-
-/* 곡 썸네일 */
-#playlistBox #trackList img {
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    border-radius: 8px;
-    object-fit: cover;
-}
-
-/* 유튜브 플레이어 */
-#playlistBox #book-music-player-area {
-    margin-top: 30px;
-}
-
-#playlistBox #book-player-status {
-    margin-bottom: 12px;
-    color: #777;
-    font-size: 14px;
-}
-
-#playlistBox #book-music-player {
+/* 카드 제목 & 장르 */
+.book-results-section .music-playlist-title {
     display: block;
-    width: 100%;
-    max-width: 640px;
-    border: none;
-    border-radius: 14px;
-}
-
-#playlistBox #book-music-player[hidden] {
-    display: none;
-}
-
-/* ========================================
-   RESPONSIVE
-======================================== */
-
-@media (max-width: 900px) {
-    #playlistBox #playlistList {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 500px) {
-    #playlistBox #playlistList {
-        grid-template-columns: 1fr;
-    }
-
-    #playlistBox #book-selected-playlist {
-        max-width: 100%;
-    }
-}
-
-/* ========================================
-   BOOK PLAYLIST DETAIL LAYOUT
-======================================== */
-
-#playlistBox .book-detail-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    gap: 50px;
-    align-items: start;
-    width: 100%;
-    margin-top: 20px;
-}
-
-/* 왼쪽 영역 */
-#playlistBox .book-detail-left {
-    min-width: 0;
-}
-
-/* 유튜브 플레이어 */
-#playlistBox #book-music-player-area {
-    width: 100%;
-}
-
-#playlistBox #book-music-player {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    height: auto;
-    border: none;
-    border-radius: 0;
-}
-
-#playlistBox #book-music-player[hidden] {
-    display: none;
-}
-
-/* 선택한 플리 정보 */
-#playlistBox #book-selected-playlist {
-    width: 100%;
-    max-width: none;
-    margin-top: 20px;
-}
-
-/* 오른쪽 영역 */
-#playlistBox .book-detail-right {
-    min-width: 0;
-}
-
-#playlistBox .book-detail-right h2 {
-    margin: 0 0 12px;
-    font-size: 27px;
+    margin-top: 10px;
+    color: var(--book-text);
+    font-size: 1rem;
     font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
-/* 수록곡 목록 */
-#playlistBox #trackList {
-    max-height: 600px;
-    overflow-y: auto;
-    padding: 0;
-    margin: 20px 0;
-    list-style: none;
+.book-results-section .music-playlist-genre {
+    display: block;
+    margin-top: 4px;
+    color: var(--book-muted);
+    font-size: 0.8125rem;
 }
 
-#playlistBox #trackList li {
-    padding: 14px 10px;
-    border-bottom: 1px solid rgba(100, 120, 120, 0.2);
-}
-
-/* 모바일 */
-@media (max-width: 800px) {
-    #playlistBox .book-detail-layout {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-}
-
-/* 첫 곡 커버와 재생 화면을 같은 앨범 프레임에 배치 */
-#playlistBox .book-album-frame {
-    position: relative;
-    aspect-ratio: 1;
-    overflow: hidden;
-    border-radius: 14px;
-    background: #252e2d;
-}
-
-#playlistBox .book-album-frame #book-playlist-cover,
-#playlistBox .book-album-frame #book-music-player {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-}
-
-#playlistBox .book-album-frame #book-playlist-cover { object-fit: cover; }
-#playlistBox .book-album-frame [hidden] { display: none; }
-
-
-
-
-.chapter-playlist-section {
-    margin-top: 35px;
-    padding: 24px;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-}
-
-.chapter-playlist-section h3 {
-    margin-bottom: 10px;
-}
-
-.chapter-playlist-list {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fill,
-        minmax(160px, 1fr)
-    );
-    gap: 16px;
-    padding: 0;
-    list-style: none;
-}
-
-.chapter-playlist-msg {
-    margin-bottom: 15px;
-    color: #777;
-}
-
-/* ==================================================
-   DDANGO PLAYLIST DETAIL
-   Deep Brown / Burgundy / Olive
-================================================== */
-
-:root {
-    --detail-brown: #6B574B;
-    --detail-brown-dark: #302722;
-    --detail-brown-deep: #211C1B;
-
-    --detail-burgundy: #85030E;
-    --detail-red: #AB0412;
-
-    --detail-olive: #6B754B;
-
-    --detail-white: #F5F0E9;
-    --detail-muted: #B9ACA2;
-    --detail-line: rgba(235, 222, 210, 0.13);
-}
-
-/* =========================================
-   1. DETAIL BACKGROUND
-========================================= */
+/* ========================================
+   2. 플레이리스트 상세 화면
+======================================== */
 
 #book-playlist-detail {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-
-    margin-top: 24px;
-    padding: 26px;
-
-    background:
-            radial-gradient(
-                    ellipse at 8% 5%,
-                    rgba(107, 87, 75, 0.72),
-                    transparent 43%
-            ),
-            radial-gradient(
-                    ellipse at 92% 90%,
-                    rgba(133, 3, 14, 0.34),
-                    transparent 48%
-            ),
-            linear-gradient(
-                    135deg,
-                    #302722 0%,
-                    #211C1B 55%,
-                    #342329 100%
-            );
-
-    border: 1px solid rgba(230, 215, 202, 0.16);
-    border-radius: 17px;
-
-    box-shadow:
-            0 18px 45px rgba(28, 19, 17, 0.22),
-            inset 0 1px 0 rgba(255, 255, 255, 0.055);
+    width: 100%;
+    margin-top: 8px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
 
-/* 배경에 은은한 빛 효과 */
-#book-playlist-detail::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-
-    width: 380px;
-    height: 380px;
-    top: -210px;
-    right: -100px;
-
-    background: rgba(171, 4, 18, 0.17);
-    filter: blur(85px);
-    pointer-events: none;
-}
-
-#book-playlist-detail::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-
-    width: 300px;
-    height: 300px;
-    bottom: -180px;
-    left: 15%;
-
-    background: rgba(107, 117, 75, 0.17);
-    filter: blur(90px);
-    pointer-events: none;
-}
-
-/* =========================================
-   2. BACK BUTTON
-========================================= */
-
+/* ← 전체 플레이리스트 버튼 */
 #book-back-to-playlists {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-
-    width: auto;
-    min-height: 34px;
-
-    margin: 0 0 23px;
-    padding: 6px 12px 6px 8px;
-
-    background: rgba(255, 255, 255, 0.055);
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-radius: 7px;
-
-    color: #D8CBC0;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1px;
-
+    gap: 6px;
+    margin-bottom: 20px;
+    padding: 9px 16px;
+    border: 1px solid var(--book-border);
+    border-radius: 999px;
+    background: var(--book-surface);
+    color: var(--book-text);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
     cursor: pointer;
-
-    transition:
-            background 0.25s ease,
-            border-color 0.25s ease,
-            color 0.25s ease,
-            transform 0.25s ease;
-}
-
-/* 원형이 아닌 작은 사각형 화살표 */
-#book-back-to-playlists .back-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 22px;
-    height: 22px;
-    flex-shrink: 0;
-
-    background: rgba(171, 4, 18, 0.22);
-    border: 1px solid rgba(171, 4, 18, 0.42);
-    border-radius: 5px;
-
-    transition: all 0.25s ease;
-}
-
-#book-back-to-playlists .back-icon::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-
-    border-left: 1.7px solid #F2DCD5;
-    border-bottom: 1.7px solid #F2DCD5;
-
-    transform: rotate(45deg);
-    margin-left: 3px;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 #book-back-to-playlists:hover {
-    background: rgba(171, 4, 18, 0.2);
-    border-color: rgba(171, 4, 18, 0.55);
-
-    color: #fff;
-    transform: translateX(-3px);
+    background: var(--book-panel);
+    border-color: var(--book-accent);
+    transform: translateY(-1px);
 }
 
-#book-back-to-playlists:hover .back-icon {
-    background: #85030E;
-    border-color: #AB0412;
-}
-
-/* =========================================
-   3. DETAIL TWO-COLUMN LAYOUT
-========================================= */
-
+/* 좌우 2단 레이아웃 */
 .book-detail-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
-    gap: 19px;
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: clamp(24px, 3.5vw, 48px);
+    align-items: start;
+    width: 100%;
 }
 
 .book-detail-left,
@@ -513,271 +252,234 @@
     min-width: 0;
 }
 
-/* =========================================
-   4. VIDEO PANEL
-========================================= */
-
-.book-detail-left {
-    padding: 17px;
-
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid var(--detail-line);
-    border-radius: 13px;
-
-    box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.035);
+/* 왼쪽: 1:1 정사각형 플레이어 스테이지 */
+#book-music-player-area {
+    width: 100%;
 }
 
 .book-album-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
     overflow: hidden;
-    border-radius: 10px;
-
-    background: #171414;
-
-    box-shadow:
-            0 12px 28px rgba(0, 0, 0, 0.25);
-
-    transition:
-            transform 0.35s ease,
-            box-shadow 0.35s ease;
+    background: #141312;
+    border: 1px solid var(--book-border);
+    border-radius: 6px;
+    box-shadow: 0 12px 28px rgba(32, 34, 30, 0.08);
 }
 
-.book-album-frame:hover {
-    transform: translateY(-3px);
-
-    box-shadow:
-            0 16px 34px rgba(0, 0, 0, 0.32),
-            0 0 20px rgba(171, 4, 18, 0.12);
+#book-playlist-cover,
+#book-music-player {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
 }
 
+#book-playlist-cover {
+    object-fit: cover;
+}
+
+/* 현재 재생 중인 곡 상태 표시 바 */
 #book-player-status {
-    color: var(--detail-muted);
-}
-
-/* =========================================
-   5. PLAYLIST TITLE BELOW VIDEO
-========================================= */
-
-#book-selected-playlist {
-    margin-top: 15px;
-    padding: 19px 20px;
-
-    background:
-            linear-gradient(
-                    120deg,
-                    rgba(107, 87, 75, 0.47),
-                    rgba(61, 43, 42, 0.72)
-            );
-
-    border: 1px solid rgba(235, 222, 210, 0.12);
-    border-left: 3px solid var(--detail-red);
-    border-radius: 10px;
-
-    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.12);
-
-    transition:
-            border-color 0.3s ease,
-            background 0.3s ease;
-}
-
-#book-selected-playlist:hover {
-    border-left-color: #C64B50;
-
-    background:
-            linear-gradient(
-                    120deg,
-                    rgba(107, 87, 75, 0.6),
-                    rgba(73, 39, 42, 0.8)
-            );
-}
-
-/* 제목 */
-#book-selected-playlist h2,
-#book-selected-playlist h3 {
-    margin: 0 0 9px;
-
-    color: var(--detail-white);
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: -0.6px;
-    line-height: 1.4;
-}
-
-/* 설명 */
-#book-selected-playlist p {
-    margin: 5px 0;
-
-    color: #C3B6AC;
-    font-size: 12px;
-    line-height: 1.8;
-}
-
-/* 장르 및 메타 정보 */
-#book-selected-playlist span {
-    display: inline-flex;
-    align-items: center;
-
-    margin: 5px 5px 0 0;
-    padding: 5px 10px;
-
-    background: rgba(107, 117, 75, 0.2);
-    border: 1px solid rgba(140, 155, 104, 0.28);
-    border-radius: 5px;
-
-    color: #D4D9C6;
-    font-size: 10px;
-    font-weight: 700;
-}
-
-/* =========================================
-   6. TRACK PANEL
-========================================= */
-
-.book-detail-right {
-    padding: 20px;
-
-    background:
-            linear-gradient(
-                    155deg,
-                    rgba(107, 87, 75, 0.34),
-                    rgba(42, 34, 33, 0.78)
-            );
-
-    border: 1px solid var(--detail-line);
-    border-radius: 13px;
-
-    box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.035);
-}
-
-/* 수록곡 제목 */
-.book-detail-right h2 {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-
-    margin: 0 0 14px;
-    padding-bottom: 15px;
-
-    color: var(--detail-white);
-    border-bottom: 1px solid rgba(235, 222, 210, 0.18);
-
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: -0.3px;
+    gap: 10px;
+    margin: 14px 0 0;
+    padding: 12px 16px;
+    background: var(--book-surface);
+    border: 1px solid var(--book-border);
+    border-left: 3.5px solid var(--book-brand);
+    border-radius: 8px;
+    color: var(--book-text);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+    box-shadow: 0 3px 10px rgba(32, 34, 30, 0.04);
 }
 
-.book-detail-right h2::after {
-    content: "TRACK LIST";
-
-    color: #B79D8F;
-    font-size: 9px;
+#book-player-status::before {
+    content: "♪";
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(171, 4, 18, 0.1);
+    color: var(--book-brand);
+    font-size: 0.85rem;
     font-weight: 800;
-    letter-spacing: 1.6px;
+}
+
+#book-player-status:empty {
+    display: none;
+}
+
+/* 플레이어 하단 플리 제목 & 장르 영역 */
+#book-selected-playlist {
+    margin-top: 14px;
+    padding: 18px 20px;
+    background: var(--book-panel);
+    border: 1px solid var(--book-border);
+    border-top: 3px solid var(--book-olive);
+    border-radius: 10px;
+}
+
+#book-selected-playlist .music-playlist-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    cursor: default;
+}
+
+#book-selected-playlist h2,
+#book-selected-playlist h3,
+#book-selected-playlist .music-playlist-title {
+    margin: 0;
+    color: var(--book-text);
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+}
+
+#book-selected-playlist p,
+#book-selected-playlist span,
+#book-selected-playlist .music-playlist-genre {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 4px 12px;
+    background: var(--book-surface);
+    border: 1px solid var(--book-border);
+    border-radius: 999px;
+    color: #515B38;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+/* ========================================
+   3. 오른쪽: 수록곡 리스트
+======================================== */
+
+.book-detail-right {
+    padding: 4px 0 0;
+    background: transparent;
+    border: none;
+}
+
+.book-track-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.book-detail-right h2 {
+    margin: 0;
+    color: var(--book-text);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
 }
 
 #trackMsg {
-    color: var(--detail-muted);
+    margin: 0 0 14px;
+    color: var(--book-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
 }
 
-/* 트랙 목록 */
+#trackMsg:empty {
+    display: none;
+}
+
+/* 트랙 스크롤 목록 */
 #trackList {
-    padding: 0;
-    margin: 0;
-
-    list-style: none;
-    counter-reset: track-number;
+    margin: 12px 0;
+    padding-inline: 2em 8px;
+    max-height: 480px;
+    overflow-y: auto;
+    list-style: decimal;
+    scrollbar-width: thin;
+    scrollbar-color: var(--book-accent) var(--book-panel);
 }
 
-/* 각 트랙 */
 #trackList > li {
+    padding: 4px 0;
+    color: var(--book-text);
+    font-size: 0.9375rem;
+}
+
+#trackList > li + li {
+    border-top: 1px solid var(--book-border);
+}
+
+#trackList button:not(.music-add-button) {
     display: flex;
     align-items: center;
     gap: 12px;
-
-    min-height: 57px;
-    margin: 3px 0;
-    padding: 10px 11px;
-
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 6px;
     background: transparent;
-    border: 1px solid transparent;
-    border-radius: 8px;
-
-    transition:
-            background 0.25s ease,
-            border-color 0.25s ease,
-            transform 0.25s ease;
+    color: inherit;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: background 0.18s ease, color 0.18s ease;
 }
 
-/* 트랙 번호 */
-#trackList > li::before {
-    counter-increment: track-number;
-    content: counter(track-number, decimal-leading-zero);
-
-    min-width: 23px;
-
-    color: #A9978C;
-    font-size: 11px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
+#trackList button:not(.music-add-button):hover {
+    background: var(--book-panel);
+    color: var(--book-brand);
 }
 
-/* 트랙 Hover */
-#trackList > li:hover {
-    background: rgba(107, 117, 75, 0.19);
-    border-color: rgba(139, 151, 106, 0.2);
-
-    transform: translateX(4px);
+#trackList img {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 4px;
+    object-fit: cover;
+    background: var(--book-panel);
 }
 
-#trackList > li:hover::before {
-    color: #D3DCC0;
+/* ========================================
+   4. 반응형
+======================================== */
+
+@media (max-width: 900px) {
+    #playlistList,
+    .chapter-playlist-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .book-detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .book-detail-left {
+        width: min(100%, 400px);
+    }
 }
 
-/* 곡 제목 */
-#trackList > li strong {
-    color: #F1EAE3;
-    font-size: 13px;
-    font-weight: 700;
-
-    transition: color 0.25s ease;
-}
-
-#trackList > li:hover strong {
-    color: #FFFFFF;
-}
-
-/* 아티스트 */
-#trackList > li span {
-    color: #B6A79D;
-    font-size: 11px;
-}
-
-/* =========================================
-   7. PLAYLIST LIST CARDS
-========================================= */
-
-#playlistList > li {
-    background: #F5F1E9;
-    border: 1px solid #D9D1C5;
-    border-radius: 12px;
-
-    transition:
-            transform 0.3s ease,
-            box-shadow 0.3s ease,
-            border-color 0.3s ease;
-}
-
-#playlistList > li:hover {
-    transform: translateY(-5px);
-
-    border-color: #6B574B;
-
-    box-shadow:
-            0 10px 25px rgba(48, 39, 34, 0.15),
-            0 0 0 1px rgba(107, 87, 75, 0.08);
-}
-
+@media (max-width: 520px) {
+    #playlistList,
+    .chapter-playlist-list {
+        grid-template-columns: 1fr;
+    }
 /* 내 플레이리스트 저장 바 (드롭다운 + 전체 담기) */
 .book-save-bar {
     display: flex;
@@ -850,21 +552,18 @@
 }
 /* =========================================
    8. RESPONSIVE
-========================================= */
 
-@media (max-width: 850px) {
-    #book-playlist-detail {
-        padding: 17px;
+    .chapter-playlist-section {
+        padding: 18px 16px;
     }
 
-    .book-detail-layout {
-        grid-template-columns: 1fr;
+    #book-selected-playlist {
+        padding: 15px 16px;
     }
 
-    .book-detail-left,
-    .book-detail-right {
-        padding: 15px;
+    #book-selected-playlist h2,
+    #book-selected-playlist h3,
+    #book-selected-playlist .music-playlist-title {
+        font-size: 1.2rem;
     }
 }
-
-
