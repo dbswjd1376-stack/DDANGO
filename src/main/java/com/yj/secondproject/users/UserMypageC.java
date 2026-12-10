@@ -59,7 +59,7 @@ public class UserMypageC extends HttpServlet {
 
         // 실행할 기능 가져오기
         String action = request.getParameter("action");
-        String message;
+        String message = "";
         boolean success = false;
 
 
@@ -148,6 +148,10 @@ public class UserMypageC extends HttpServlet {
             }
 
         }
+
+        // 회원정보 변경 결과를 Session에 저장
+        session.setAttribute("mypageMessage", message);
+        session.setAttribute("mypageSuccess", success);
 
         // 마이페이지 다시 조회
         response.sendRedirect(request.getContextPath() + "/mypage");
